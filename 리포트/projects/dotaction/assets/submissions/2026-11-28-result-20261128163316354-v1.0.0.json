@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "TTS 샘플 최근 10개 유지 및 생성 폴더 Git 제외",
+    "summary": "추가 생성 시 오래된 샘플 폴더부터 삭제해 새 샘플을 포함한 최근 10개만 유지합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "시스템 임시 경로에서 14개 샘플 중 가장 오래된 5개 삭제, 새 항목 추가 후 정확히 10개, 최신 항목·관련 없는 폴더 보존 및 제한 이하 추가 삭제 없음 확인. 생성 파일 추적 0개, git check-ignore로 제외 확인. 진행 중 작업이 없는 상태에서 실서버 재시작. 기능 브랜치 64455e0661c924dcf359a362fd662c50787ce375 원격 반영 확인.",
+    "remaining": "main 통합 대기. 보관 정리는 다음 정상 생성 요청부터 실행합니다. Markdown·문서 관계도 변경 없음.",
+    "outcome": "샘플 MP3·대본·설정·생성 로그를 폴더 단위로 정리하고 메모리 캐시와 화면 목록에서도 제거합니다. UUID 형식의 직접 하위 폴더만 정리하며 관련 없는 폴더·심볼릭 링크·현재 활성 작업은 보호합니다. 실제 저장 경로 /.private-snsmanager/output/tts-lab/를 중앙 .gitignore에 명시했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

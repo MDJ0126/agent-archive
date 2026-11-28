@@ -28,3 +28,6 @@ tools/affinity-cli/.cache/
 tools/affinity-cli/output/
 tools/affinity-cli/node_modules/
 tools/affinity-cli/*.local.json
+
+# Local TTS test samples
+/.private-snsmanager/output/tts-lab/
