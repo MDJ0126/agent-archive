@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "대시보드 저장과 제작 결과를 작업별 로컬 커밋으로 전환",
+    "summary": "공통 저장과 제작 종료·직접 등록에 프로젝트 파일 전용 로컬 커밋을 연결했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "임시 저장소의 메모장 HTTP 저장으로 원격 없는 상태의 로컬 커밋 성공과 별도 스테이징 보존을 확인했습니다. 제작 취소 진입점에서 새 결과 추가와 이전 결과 삭제가 한 커밋에 포함되는 것을 확인했습니다. 코드 및 Git 검증으로 커밋 경계를 확인하는 작업입니다.",
+    "remaining": "실서비스 트레이에는 재시작 후 적용됩니다. 변경 전 미커밋 파일은 이번 코드 작업에 포함하지 않았습니다.",
+    "outcome": "캠프 가디언 원격 main 4d64f964 확인.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
