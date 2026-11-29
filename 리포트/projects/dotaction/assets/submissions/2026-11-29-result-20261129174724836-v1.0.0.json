@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "대시보드 푸시 상태 회전 아이콘",
+    "summary": "푸시 진행 문구 앞에 회전하는 로딩 아이콘을 추가했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "Chrome 동작 감소 상태에서 테스트 진행 응답으로 아이콘의 실제 회전과 종료 후 제거를 확인했습니다. [화면](../assets/dashboard-20261130/push-loading-spinner.png)",
+    "remaining": "",
+    "outcome": "8084628f43fb6e338d6825e628a73771bdfe5abf",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
