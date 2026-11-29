@@ -125,5 +125,7 @@
       dialog.querySelector('button').focus();
     }
   });
+  const viewport = board.closest('.relations-scroll');
+  viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
   new ResizeObserver(draw).observe(board);
 })();
