@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {readMarkdownTree} from '../tools/markdown-tree.mjs';
 import {readMarkdownTags,stripMarkdownTags} from '../tools/markdown-tags.mjs';
 import { escapeHTML as escape, renderMarkdown } from './render.mjs';
@@ -35,11 +36,6 @@ async function readDocumentTree(root, source) {
 export async function buildRelationships(root, _projects, shell) {
   const instructions = await readFile(path.join(root, '../AGENTS.md'), 'utf8');
   const nodes = await readDocumentTree(root, instructions);
-  const exceptionRoot = nodes.find(node => node.file === exceptionFile);
-  if (!exceptionRoot || exceptionRoot.depth !== 1) throw Error('Reporting exceptions must be a direct child of AGENTS.md');
-  const exceptionNodes = nodes.filter(node => node.parent === exceptionRoot.id);
-  const sidebar = new Set([exceptionRoot.id, ...exceptionNodes.map(node => node.id)]);
-  if (nodes.some(node => sidebar.has(node.parent) && !sidebar.has(node.id))) throw Error('Only direct children are supported in the reporting exception branch');
   const byTarget = new Map(nodes.map(node => [node.target, node]));
   function documentFooter(raw) {
     const tree = readMarkdownTree(raw);
@@ -72,35 +68,54 @@ export async function buildRelationships(root, _projects, shell) {
     const card = `<button type="button" class="relations-node" data-node="${escape(id)}" data-preview="${escape(base)}" data-source="${escape(link)}" data-title="${escape(title)}"><strong>${escape(title)}</strong><small>${escape(description)}</small></button>`;
     return { ...node, card, preview: `<template id="preview-${escape(id)}">${contents}${html}${documentFooter(raw)}</template>` };
   }));
-  const rows = [];
+
+  const byParent = new Map();
   for (const entry of entries) {
-    if (!sidebar.has(entry.id)) (rows[entry.depth] ??= []).push(entry.card);
+    const children = byParent.get(entry.parent) || [];
+    children.push(entry);
+    byParent.set(entry.parent, children);
   }
-  const rowHtml = rows.map(row => `<div class="relations-row">${row.join('')}</div>`);
-  const exceptionCards = entries.filter(entry => sidebar.has(entry.id));
-  const edges = nodes.slice(1).map(({ parent, id, depth }) => {
-    const kind = depth === 1 ? 'required' : parent === exceptionRoot.id ? 'branch' : 'reference';
-    return `<span data-from="${escape(parent)}" data-to="${escape(id)}" data-kind="${kind}"></span>`;
+  function branch(entry) {
+    const children = byParent.get(entry.id) || [];
+    const disclosure = children.length ? '<details class="relations-branch"><summary>하위 문서 ' + children.length +
+      '개</summary><ul class="relations-children">' + children.map(branch).join('') + '</ul></details>' : '';
+    return '<li>' + entry.card + disclosure + '</li>';
+  }
+
+  const rootEntry = entries[0];
+  const topics = byParent.get(rootEntry.id) || [];
+  const branches = topics.map(entry => {
+    const count = byParent.get(entry.id)?.length;
+    const button = count ? '<button type="button" class="relations-expand" aria-expanded="false" aria-controls="branch-' +
+      escape(entry.id) + '">하위 문서 ' + count + '개</button>' : '';
+    return '<li>' + entry.card + button + '</li>';
   }).join('');
+  const selections = topics.filter(entry => byParent.has(entry.id)).map(entry =>
+    '<section class="relations-selection" id="branch-' + escape(entry.id) + '" hidden><h2>' + escape(entry.label)
+      + '</h2><ul class="relations-children">' + byParent.get(entry.id).map(branch).join('') + '</ul></section>'
+  ).join('');
+  const versions = await Promise.all(['relationships.css','relationships.js'].map(async file =>
+    createHash('sha256').update(await readFile(path.join(root, 'assets', file))).digest('hex').slice(0,12)));
+  const [cssVersion, scriptVersion] = versions;
   const body = `<main class="relations-page">
-    <div class="relations-heading"><h1>AGENTS.md 관계도</h1><p>전역 AGENTS.md의 문서 트리에서 공통 가이드와 프로젝트별 보고 예외를 확인하세요.<br>관련 페이지: <a href="index.html">작성 가이드</a> · <a href="../manuals/index.html">작업 메뉴얼 목록</a> · <a href="updates.html">업데이트 이력</a></p></div>
+    <div class="relations-heading">
+      <h1>AGENTS.md 관계도</h1>
+      <p>제목을 누르면 문서가 열립니다. 하위 문서는 주제별로 펼쳐 볼 수 있습니다.</p>
+      <nav class="relations-shortcuts" aria-label="관련 페이지"><a href="index.html">작성 가이드</a><a href="../manuals/index.html">작업 메뉴얼</a><a href="updates.html">업데이트 이력</a></nav>
+    </div>
     <section class="relations-panel" aria-label="AGENTS.md 관계도">
-      <div class="relations-toolbar"><div class="relations-legend"><span>적용 지침</span><span>참조 문서</span></div></div>
-      <div class="relations-scroll" tabindex="0" aria-label="AGENTS.md 관계도, 가로 스크롤 가능">
-        <div class="relations-board"><canvas aria-hidden="true"></canvas>${rowHtml[0]}
-          <div class="relations-main-branch">${rowHtml.slice(1).join('')}</div>
-          <div class="relations-exception-branch">${exceptionCards[0].card}<div class="relations-exceptions">${exceptionCards.slice(1).map(entry => entry.card).join('')}</div></div>
-        </div>
-      </div>
+      <div class="relations-root">${rootEntry.card}</div>
+      <ul class="relations-branches" aria-label="AGENTS.md 하위 문서">${branches}</ul>
+      ${selections}
     </section>
     <dialog class="relations-dialog" aria-labelledby="relations-title">
       <div class="relations-dialog-bar"><div><strong id="relations-title"></strong><small id="relations-location"></small></div>
       <a class="relations-source" target="_blank" rel="noopener">Markdown 원문 ↗</a><form method="dialog"><button autofocus>닫기 <span aria-hidden="true">×</span></button></form></div>
       <article class="relations-document"></article>
     </dialog>
-    <template id="relations-edges">${edges}</template>${entries.map(entry => entry.preview).join('')}
-  </main><script defer src="../assets/relationships.js"></script>`;
+${entries.map(entry => entry.preview).join('')}
+  </main><script defer src="../assets/relationships.js?v=${scriptVersion}"></script>`;
   const html = shell('AGENTS.md 관계도', body, '../').replace('</head>',
-    '<link rel="stylesheet" href="../assets/relationships.css"></head>');
+    `<link rel="stylesheet" href="../assets/relationships.css?v=${cssVersion}"></head>`);
   await writeFile(path.join(root, 'guide/relationships.html'), html);
 }
