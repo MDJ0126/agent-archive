@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "대시보드 푸시 진행률 표시",
+    "summary": "Git의 전송 진행률과 대기 작업 처리 수를 푸시 상태의 퍼센트로 표시합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "임시 Git 원격으로 실제 푸시해 진행 중 66%를 API에서 확인했고 Chrome에서 99%와 성공 확인 후 100% 표시를 확인했습니다. [화면](../assets/dashboard-20261130/push-progress.png)",
+    "remaining": "기존 트레이 서버는 재시작 후 적용됩니다.",
+    "outcome": "468c4a87f74a669257cf716dd59f64a962cff185",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
