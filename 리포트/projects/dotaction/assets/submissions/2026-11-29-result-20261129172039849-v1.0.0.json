@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "모바일에서 푸시 대기 패널과 공간 제거",
+    "summary": "모바일 너비에서는 패널과 전용 열을 숨겼습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "Chrome 모바일 390픽셀에서 패널 폭 0, 본문 폭 390 확인. [실제 화면](../assets/dashboard-20261130/push-panel-mobile.png)",
+    "remaining": "",
+    "outcome": "캠프 가디언 원격 main 6bc77913 확인.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
