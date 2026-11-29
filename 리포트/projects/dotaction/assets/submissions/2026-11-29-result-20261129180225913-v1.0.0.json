@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "이전 푸시 대기열 충돌 정리",
+    "summary": "원격 현재 제작본을 기준으로 이전 방식 대기 항목 41개를 복구 가능한 로컬 폴더에 이동했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "백업 JSON 41개와 실제 대시보드 API 응답을 확인했습니다. 정리 전후 원격 main 3ef625fb 일치. 프로젝트 추적 파일 변경 없음.",
+    "remaining": "",
+    "outcome": "활성 푸시 대기열 0개, 미커밋 0개, 오류 없음.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
