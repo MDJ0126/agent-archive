@@ -166,19 +166,19 @@ GitHub로 접수한 글은 TF-이슈번호로 표시됩니다. 수정 시 새 �
 
 최종 답변 전에 프로젝트 변경의 원격 반영을 확인하고, 새 보고와 근거·공개 범위가 확인된 누락분을 커밋·푸시합니다. 프로젝트 원격 반영과 중앙 보고 푸시는 각각 확인합니다. 대기열 상태라면 원인을 조사하고 재시도합니다. 남은 누락과 차단 사유는 최종 답변에 미완료로 기록합니다. Pages 게시와 공개 HTTPS 확인은 기다리지 않습니다.
 
-<!-- 문서 관계도
-상위 문서: AGENTS.md
-문서 역할: 중앙 아카이브의 작성, 등록, 관계도와 검색 태그 기준을 확인합니다.
-하위 문서 1: README.md
-문서 역할 1: 중앙 아카이브의 구성, 운영 방식과 저장소 안내를 확인합니다.
-하위 문서 2: 리포트/guide/execution.md
-문서 역할 2: 작업 시작과 반복 QA 메뉴얼 작성 절차를 확인합니다.
-하위 문서 3: 리포트/guide/workflow.md
-문서 역할 3: 보고서 분류, 단계, 재개와 종료 기준을 확인합니다.
-하위 문서 4: 리포트/guide/template-report.md
-문서 역할 4: 결과 보고서 작성 예시를 확인합니다.
-하위 문서 5: 리포트/guide/template-bug.md
-문서 역할 5: 버그 보고서 작성 예시를 확인합니다.
--->
+## 문서 관계
+
+- 상위 문서: [AGENTS.md](https://github.com/MDJ0126/agent-archive/blob/main/AGENTS.md)
+- 문서 역할: 중앙 아카이브의 작성, 등록, 관계도와 검색 태그 기준을 확인합니다.
+- 하위 문서 1: [Codex 전역 지침](https://github.com/MDJ0126/agent-archive/blob/main/README.md)
+- 문서 역할 1: 중앙 아카이브의 구성, 운영 방식과 저장소 안내를 확인합니다.
+- 하위 문서 2: [작업 시작과 반복 QA 메뉴얼](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/execution.md)
+- 문서 역할 2: 작업 시작과 반복 QA 메뉴얼 작성 절차를 확인합니다.
+- 하위 문서 3: [결과·버그 보고서 작성과 5단계 처리](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/workflow.md)
+- 문서 역할 3: 보고서 분류, 단계, 재개와 종료 기준을 확인합니다.
+- 하위 문서 4: [작업 결과](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/template-report.md)
+- 문서 역할 4: 결과 보고서 작성 예시를 확인합니다.
+- 하위 문서 5: [작업 결과](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/template-bug.md)
+- 문서 역할 5: 버그 보고서 작성 예시를 확인합니다.
 
 #Tracefolio #보고서-작성 #문서-관계도 #검색-태그 #해시태그 #JSON-v2 #Tracefolio-게시물-작성-가이드 #Markdown-관계와-검색-태그 #분류와-단계 #사람이-작성하는-방법

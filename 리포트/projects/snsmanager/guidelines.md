@@ -49,9 +49,9 @@
 
 개별 작업 보고서는 [SNSManager 프로젝트](../../index.html?project=snsmanager)에서 확인합니다. SNS 게시문 원본, 작업 초안, 계정 활동과 영상 편집 자료는 SNSManager의 비공개 보관소에서 관리합니다.
 
-<!-- 문서 관계도
-상위 문서: README.md
-문서 역할: snsmanager 프로젝트의 운영과 보고 지침을 확인합니다.
--->
+## 문서 관계
+
+- 상위 문서: [Codex 전역 지침](https://github.com/MDJ0126/agent-archive/blob/main/README.md)
+- 문서 역할: snsmanager 프로젝트의 운영과 보고 지침을 확인합니다.
 
 #snsmanager #프로젝트-지침 #SNSManager-작업-지침 #개발-소식-게시와-보관-2026-11-18-확정 #중앙-아카이브 #결과-보고 #문서-관리 #프로젝트-자료

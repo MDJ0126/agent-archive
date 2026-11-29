@@ -63,65 +63,65 @@ Pull은 fast-forward만 허용하며 로컬 변경을 보존합니다. Push는 �
 
 설치 정본과 복원 명령은 [tools/skills](tools/skills/README.md)에 있습니다. Pull 시 누락을 설치하고 Push 시 스킬 스냅샷을 갱신합니다. 파일이 다르면 보존하며 .system·공식 플러그인은 앱·계정에서 관리합니다.
 
-<!-- 문서 관계도
-상위 문서: 리포트/guide/authoring.md
-문서 역할: 중앙 아카이브의 구성, 운영 방식과 저장소 안내를 확인합니다.
-하위 문서 1: tools/skills/README.md
-문서 역할 1: 전역 스킬 복원 문서의 기준과 사용 방법을 확인합니다.
-하위 문서 2: 리포트/projects/dotaction/guidelines.md
-문서 역할 2: dotaction 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 3: 리포트/projects/snsmanager/guidelines.md
-문서 역할 3: snsmanager 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 4: .github/ISSUE_TEMPLATE/tracefolio.md
-문서 역할 4: tracefolio 문서의 기준과 사용 방법을 확인합니다.
-하위 문서 5: tools/affinity-cli/README.md
-문서 역할 5: Affinity CLI 문서의 기준과 사용 방법을 확인합니다.
-하위 문서 6: tools/affinity-cli/VALIDATION.md
-문서 역할 6: 검증 상태 문서의 기준과 사용 방법을 확인합니다.
-하위 문서 7: 리포트/README.md
-문서 역할 7: Tracefolio — Reports & Issues 문서의 기준과 사용 방법을 확인합니다.
-하위 문서 8: 리포트/projects/affinity-cli/guidelines.md
-문서 역할 8: affinity-cli 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 9: 리포트/projects/afternoon-pause/guidelines.md
-문서 역할 9: afternoon-pause 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 10: 리포트/projects/blog-manager/guidelines.md
-문서 역할 10: blog-manager 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 11: 리포트/projects/codeassist/guidelines.md
-문서 역할 11: codeassist 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 12: 리포트/projects/codex-config/guidelines.md
-문서 역할 12: codex-config 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 13: 리포트/projects/designdatatable/guidelines.md
-문서 역할 13: designdatatable 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 14: 리포트/projects/enginemigrator/guidelines.md
-문서 역할 14: enginemigrator 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 15: 리포트/projects/entityforge/guidelines.md
-문서 역할 15: entityforge 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 16: 리포트/projects/fantasya/guidelines.md
-문서 역할 16: fantasya 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 17: 리포트/projects/github-blog/guidelines.md
-문서 역할 17: github-blog 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 18: 리포트/projects/growingcity/guidelines.md
-문서 역할 18: growingcity 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 19: 리포트/projects/last37n/guidelines.md
-문서 역할 19: last37n 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 20: 리포트/projects/moa/guidelines.md
-문서 역할 20: moa 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 21: 리포트/projects/pengutown/guidelines.md
-문서 역할 21: pengutown 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 22: 리포트/projects/pixelcamera/guidelines.md
-문서 역할 22: pixelcamera 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 23: 리포트/projects/pixelfoliage/guidelines.md
-문서 역할 23: pixelfoliage 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 24: 리포트/projects/pixora/guidelines.md
-문서 역할 24: pixora 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 25: 리포트/projects/sampleprojectforunity/guidelines.md
-문서 역할 25: sampleprojectforunity 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 26: 리포트/projects/turnroom/guidelines.md
-문서 역할 26: turnroom 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 27: 리포트/projects/windowsfoldersize/guidelines.md
-문서 역할 27: windowsfoldersize 프로젝트의 운영과 보고 지침을 확인합니다.
-하위 문서 28: 리포트/projects/overdox/guidelines.md
-문서 역할 28: OVERDOX 복원 프로젝트의 작업 기록과 검증 기준을 확인합니다.
--->
+## 문서 관계
+
+- 상위 문서: [Tracefolio 게시물 작성 가이드](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/authoring.md)
+- 문서 역할: 중앙 아카이브의 구성, 운영 방식과 저장소 안내를 확인합니다.
+- 하위 문서 1: [전역 스킬 복원](https://github.com/MDJ0126/agent-archive/blob/main/tools/skills/README.md)
+- 문서 역할 1: 전역 스킬 복원 문서의 기준과 사용 방법을 확인합니다.
+- 하위 문서 2: [2026-11-21 · PixelLab 제출 승인과 작업 실수 보고](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/dotaction/guidelines.md)
+- 문서 역할 2: dotaction 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 3: [SNSManager 작업 지침](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/snsmanager/guidelines.md)
+- 문서 역할 3: snsmanager 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 4: [tracefolio.md](https://github.com/MDJ0126/agent-archive/blob/main/.github/ISSUE_TEMPLATE/tracefolio.md)
+- 문서 역할 4: tracefolio 문서의 기준과 사용 방법을 확인합니다.
+- 하위 문서 5: [Affinity CLI](https://github.com/MDJ0126/agent-archive/blob/main/tools/affinity-cli/README.md)
+- 문서 역할 5: Affinity CLI 문서의 기준과 사용 방법을 확인합니다.
+- 하위 문서 6: [검증 상태](https://github.com/MDJ0126/agent-archive/blob/main/tools/affinity-cli/VALIDATION.md)
+- 문서 역할 6: 검증 상태 문서의 기준과 사용 방법을 확인합니다.
+- 하위 문서 7: [Tracefolio — Reports & Issues](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/README.md)
+- 문서 역할 7: Tracefolio — Reports & Issues 문서의 기준과 사용 방법을 확인합니다.
+- 하위 문서 8: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/affinity-cli/guidelines.md)
+- 문서 역할 8: affinity-cli 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 9: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/afternoon-pause/guidelines.md)
+- 문서 역할 9: afternoon-pause 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 10: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/blog-manager/guidelines.md)
+- 문서 역할 10: blog-manager 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 11: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/codeassist/guidelines.md)
+- 문서 역할 11: codeassist 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 12: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/codex-config/guidelines.md)
+- 문서 역할 12: codex-config 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 13: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/designdatatable/guidelines.md)
+- 문서 역할 13: designdatatable 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 14: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/enginemigrator/guidelines.md)
+- 문서 역할 14: enginemigrator 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 15: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/entityforge/guidelines.md)
+- 문서 역할 15: entityforge 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 16: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/fantasya/guidelines.md)
+- 문서 역할 16: fantasya 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 17: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/github-blog/guidelines.md)
+- 문서 역할 17: github-blog 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 18: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/growingcity/guidelines.md)
+- 문서 역할 18: growingcity 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 19: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/last37n/guidelines.md)
+- 문서 역할 19: last37n 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 20: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/moa/guidelines.md)
+- 문서 역할 20: moa 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 21: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/pengutown/guidelines.md)
+- 문서 역할 21: pengutown 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 22: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/pixelcamera/guidelines.md)
+- 문서 역할 22: pixelcamera 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 23: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/pixelfoliage/guidelines.md)
+- 문서 역할 23: pixelfoliage 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 24: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/pixora/guidelines.md)
+- 문서 역할 24: pixora 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 25: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/sampleprojectforunity/guidelines.md)
+- 문서 역할 25: sampleprojectforunity 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 26: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/turnroom/guidelines.md)
+- 문서 역할 26: turnroom 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 27: [작업 시 참고 사항](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/windowsfoldersize/guidelines.md)
+- 문서 역할 27: windowsfoldersize 프로젝트의 운영과 보고 지침을 확인합니다.
+- 하위 문서 28: [OVERDOX 복원 프로젝트 지침](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/projects/overdox/guidelines.md)
+- 문서 역할 28: OVERDOX 복원 프로젝트의 작업 기록과 검증 기준을 확인합니다.
 
 #Codex-전역-지침 #외부-보고서-사이트 #Affinity-전용-CLI #결과-보고서-사이트 #새-PC-연결 #이-README를-읽는-Codex에-대한-설치-지시 #수정-및-푸시 #스킬-CLI의-다른-PC-복원 #QA #검증

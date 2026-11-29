@@ -7,13 +7,13 @@
 
 [커밋·보고 상세](../agent-execution.md#커밋과-중앙-보고) · [보고서 작성](../authoring.md) · [프로젝트별 예외](../관계도/보고%20예외%20프로젝트.md) · [SNS 가이드](../관계도/SNS%20글쓰기%20가이드.md)
 
-<!-- 문서 관계도
-상위 문서: 리포트/guide/agent-guide-tree.md
-문서 역할: 작업 보고, 게시, 증거와 공개 조건을 확인합니다.
-하위 문서 1: 리포트/guide/관계도/결과 보고 기준.md
-문서 역할 1: 결과 보고 범위와 공개 상태 확인 기준을 안내합니다.
-하위 문서 2: 리포트/guide/관계도/SNS 글쓰기 가이드.md
-문서 역할 2: SNS 게시물과 개발 소식의 문체 및 작성 기준을 확인합니다.
--->
+## 문서 관계
+
+- 상위 문서: [전역 작업별 지침 트리](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/agent-guide-tree.md)
+- 문서 역할: 작업 보고, 게시, 증거와 공개 조건을 확인합니다.
+- 하위 문서 1: [결과 보고 기준](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/%EA%B4%80%EA%B3%84%EB%8F%84/%EA%B2%B0%EA%B3%BC%20%EB%B3%B4%EA%B3%A0%20%EA%B8%B0%EC%A4%80.md)
+- 문서 역할 1: 결과 보고 범위와 공개 상태 확인 기준을 안내합니다.
+- 하위 문서 2: [SNS 글쓰기 가이드](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/%EA%B4%80%EA%B3%84%EB%8F%84/SNS%20%EA%B8%80%EC%93%B0%EA%B8%B0%20%EA%B0%80%EC%9D%B4%EB%93%9C.md)
+- 문서 역할 2: SNS 게시물과 개발 소식의 문체 및 작성 기준을 확인합니다.
 
 #보고와-게시 #중앙-아카이브 #결과-보고 #작업-지침 #Codex

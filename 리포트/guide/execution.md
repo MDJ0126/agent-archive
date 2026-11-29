@@ -109,9 +109,9 @@ qaRuns는 id·kind(step/regression/final)·실제 at·summary·results를 기록
 
 [작성 가이드](index.html)의 대화 기록 절에서 JSON 내 위치와 분리 경로를 확인합니다.
 
-<!-- 문서 관계도
-상위 문서: 리포트/guide/authoring.md
-문서 역할: 작업 시작과 반복 QA 메뉴얼 작성 절차를 확인합니다.
--->
+## 문서 관계
+
+- 상위 문서: [Tracefolio 게시물 작성 가이드](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/authoring.md)
+- 문서 역할: 작업 시작과 반복 QA 메뉴얼 작성 절차를 확인합니다.
 
 #작업-시작과-반복-QA-메뉴얼 #시작-전에-정할-내용 #Unity-샘플-프로젝트-참조와-환류 #순차-실행-규칙 #소수-작업으로-반복하기 #전체-최종-QA와-종료 #사람이-쓰는-방법 #AI가-쓰는-방법 #앞으로-적용할-기준 #작업에서-배운-교훈을-다음-작업에-반영하기

@@ -31,9 +31,9 @@
 
 - Cloudflare Pages Functions에서 fetch의 redirect 옵션은 manual 또는 follow를 사용합니다. 댓글 처리 변경 시 실제 운영에서 확인용 댓글 등록·조회·비밀번호 삭제를 확인하고 확인용 댓글만 정리합니다.
 
-<!-- 문서 관계도
-상위 문서: README.md
-문서 역할: github-blog 프로젝트의 운영과 보고 지침을 확인합니다.
--->
+## 문서 관계
+
+- 상위 문서: [Codex 전역 지침](https://github.com/MDJ0126/agent-archive/blob/main/README.md)
+- 문서 역할: github-blog 프로젝트의 운영과 보고 지침을 확인합니다.
 
 #github-blog #프로젝트-지침 #작업-시-참고-사항 #근거가-된-작업 #문서-관리 #프로젝트-자료

@@ -54,9 +54,9 @@ format: tracefolio-v1
 - 실제로 완료된 시간: 실제 소요·완료 시각·시간대. 미완료라면 완료로 쓰지 않습니다.
 - XERJ: 사용 / 미사용 / 실패 — 근거 또는 대체 사유.
 
-<!-- 문서 관계도
-상위 문서: 리포트/guide/authoring.md
-문서 역할: 버그 보고서 작성 예시를 확인합니다.
--->
+## 문서 관계
+
+- 상위 문서: [Tracefolio 게시물 작성 가이드](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/authoring.md)
+- 문서 역할: 버그 보고서 작성 예시를 확인합니다.
 
 #작업-결과 #변경-내용 #재현-조건 #기대-동작 #실제-동작 #원인 #수정-내용 #검증 #남은-사항 #작업-시간

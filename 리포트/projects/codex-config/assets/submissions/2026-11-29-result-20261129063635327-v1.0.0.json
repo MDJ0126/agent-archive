@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "codex-config",
+    "kind": "result",
+    "title": "GitHub Preview에 상·하위 문서 관계 표시",
+    "summary": "Unity와 중앙 아카이브의 관리 문서 100개에서 숨겨졌던 관계를 Markdown 링크로 표시했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "Unity 38개와 중앙 아카이브 관리 대상 62개를 전환하고 기존 관계도와 갱신 작업도 같은 내용을 읽도록 수정했습니다.",
+    "verification": "기존 관계와 새 파싱 결과를 전체 비교했습니다. Unity의 GitHub 렌더링 응답에서 상위 문서, 하위 문서와 문서 관리 지침 링크를 확인했습니다. [Unity GitHub Preview](https://github.com/MDJ0126/SampleProjectForUnity/blob/d596296/AGENTS.md)\n\n![Unity GitHub Preview 문서 관계](../assets/20261129-github-markdown-relations.png)",
+    "remaining": "Pages 배포와 Unity 게임 실행은 확인하지 않았습니다.",
+    "outcome": "기존 상·하위 관계와 역할은 같은 데이터로 유지하고 GitHub Preview의 본문에서 링크를 클릭할 수 있도록 바꿨습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "GitHub 렌더링 응답과 문서 빌드 결과를 직접 확인했습니다.",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}

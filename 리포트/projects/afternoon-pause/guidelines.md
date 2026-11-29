@@ -8,9 +8,9 @@
 - [제공 Standing-Jump 원본 복원](reports/2026-11-04-result-20261104104726537-v1.0.0.html)
 - [나무 충돌 및 이동 경로 재베이크](reports/2026-11-04-result-20261104122017378-v1.0.0.html)
 
-<!-- 문서 관계도
-상위 문서: README.md
-문서 역할: afternoon-pause 프로젝트의 운영과 보고 지침을 확인합니다.
--->
+## 문서 관계
+
+- 상위 문서: [Codex 전역 지침](https://github.com/MDJ0126/agent-archive/blob/main/README.md)
+- 문서 역할: afternoon-pause 프로젝트의 운영과 보고 지침을 확인합니다.
 
 #afternoon-pause #프로젝트-지침 #작업-시-참고-사항 #근거가-된-작업 #문서-관리 #프로젝트-자료

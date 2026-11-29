@@ -7,9 +7,9 @@
 
 - [실제 실행 QA와 엔진 왕복의 범위](reports/2026-10-30-%EC%8B%A4%ED%96%89-QA-%EB%B2%94%EC%9C%84-%EC%9E%AC%ED%99%95%EC%9D%B8-v1.0.1.html)
 
-<!-- 문서 관계도
-상위 문서: README.md
-문서 역할: enginemigrator 프로젝트의 운영과 보고 지침을 확인합니다.
--->
+## 문서 관계
+
+- 상위 문서: [Codex 전역 지침](https://github.com/MDJ0126/agent-archive/blob/main/README.md)
+- 문서 역할: enginemigrator 프로젝트의 운영과 보고 지침을 확인합니다.
 
 #enginemigrator #프로젝트-지침 #작업-시-참고-사항 #근거가-된-작업 #QA #검증 #문서-관리 #프로젝트-자료

@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "latest": "2026-11-29-004",
+  "latest": "2026-11-29-005",
   "entries": [
+    {
+      "id": "2026-11-29-005",
+      "date": "2026-11-29",
+      "title": "GitHub Preview 문서 관계 표시",
+      "scope": "중앙 아카이브와 Unity 샘플",
+      "source": "AGENTS.md",
+      "summary": "Markdown 본문 하단에 보이는 상위·하위 문서 링크와 역할을 두고, 같은 데이터를 자체 관계도에서도 읽습니다."
+    },
     {
       "id": "2026-11-29-004",
       "date": "2026-11-29",

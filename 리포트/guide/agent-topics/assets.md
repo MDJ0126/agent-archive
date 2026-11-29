@@ -5,11 +5,11 @@
 
 [결과 증거 상세](../agent-execution.md#결과-증거) · [품질 점검](../관계도/품질%20점검%20절차.md) · [검수 증거](../관계도/검수%20증거.md)
 
-<!-- 문서 관계도
-상위 문서: 리포트/guide/agent-guide-tree.md
-문서 역할: 에셋 제작과 결과 검수 기준을 확인합니다.
-하위 문서 1: 리포트/guide/관계도/품질 점검 절차.md
-문서 역할 1: 검수, 실패 처리와 최종 확인 순서를 안내합니다.
--->
+## 문서 관계
+
+- 상위 문서: [전역 작업별 지침 트리](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/agent-guide-tree.md)
+- 문서 역할: 에셋 제작과 결과 검수 기준을 확인합니다.
+- 하위 문서 1: [품질 점검 절차](https://github.com/MDJ0126/agent-archive/blob/main/%EB%A6%AC%ED%8F%AC%ED%8A%B8/guide/%EA%B4%80%EA%B3%84%EB%8F%84/%ED%92%88%EC%A7%88%20%EC%A0%90%EA%B2%80%20%EC%A0%88%EC%B0%A8.md)
+- 문서 역할 1: 검수, 실패 처리와 최종 확인 순서를 안내합니다.
 
 #에셋-제작과-검수 #QA #검증 #작업-지침 #Codex
