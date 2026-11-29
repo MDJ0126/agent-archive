@@ -1,112 +1,85 @@
 .relations-page {
-  --relations-surface: #fff;
-  --relations-root: #edf3fa;
-  --relations-accent: #315f99;
-  width: min(1120px, calc(100% - 36px));
-  margin: clamp(24px, 4vw, 48px) auto 56px;
+  width: min(1440px, calc(100% - 40px));
+  max-width: none;
+  margin: 38px auto 56px;
 }
-html[data-theme=dark] .relations-page {
-  --relations-surface: #1b2330;
-  --relations-root: #202e43;
-  --relations-accent: #a9c9fa;
+.relations-heading h1 { margin: 0 0 6px; font-size: clamp(1.7rem, 3vw, 2.35rem); }
+.relations-heading p { margin: 0 0 24px; opacity: .8; }
+.relations-panel {
+  overflow: hidden;
+  color: #edf2fb;
+  background: #141820;
+  border: 1px solid #3a4353;
+  border-radius: 14px;
+  color-scheme: dark;
 }
-.relations-heading h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 3vw, 2.25rem); }
-.relations-heading p { margin: 0; color: var(--muted); line-height: 1.6; }
-.relations-shortcuts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
-.relations-shortcuts a { color: var(--relations-accent); text-decoration: underline; text-underline-offset: 3px; }
-.relations-panel { margin-top: 28px; }
-.relations-root {
-  background: var(--relations-root);
-  border: 1px solid var(--line);
-  border-inline-start: 3px solid var(--relations-accent);
-  border-radius: 12px;
-  margin-bottom: 16px;
+.relations-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  align-items: center;
+  padding: 14px 22px;
+  border-bottom: 1px solid #353e4d;
+  font-size: .875rem;
 }
-.relations-root .relations-node { padding: 18px 22px; }
-.relations-root .relations-node strong { font-size: 1.12rem; }
-.relations-branches {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 12px;
+.relations-legend { display: flex; gap: 18px; }
+.relations-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  margin-right: 7px;
+  vertical-align: middle;
+  border-top: 2px solid #d4c08b;
 }
-.relations-branches, .relations-children { list-style: none; margin: 0; padding: 0; }
-.relations-branches > li {
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--relations-surface);
+.relations-legend span + span::before { border-top: 2px dashed #8193ad; }
+.relations-scroll { overflow: auto; }
+.relations-board {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  padding: 34px 24px 40px;
+  background-image: linear-gradient(#242b37 1px, transparent 1px), linear-gradient(90deg, #242b37 1px, transparent 1px);
+  background-size: 24px 24px;
 }
+.relations-board canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.relations-root { width: 190px; margin: 0 0 48px clamp(0px, calc(50vw - 125px), 520px); }
+.relations-lanes, .relations-descendants { display: flex; align-items: flex-start; justify-content: center; gap: 24px; }
+.relations-lanes { justify-content: flex-start; gap: 48px; }
+.relations-subtree { display: grid; justify-items: center; gap: 42px; }
+.relations-subtree > .relations-node { width: 190px; height: 108px; }
+.relations-exception-branch { display: grid; gap: 30px; }
+.relations-exception-branch > .relations-node { width: 190px; height: 108px; }
+.relations-exceptions { display: grid; gap: 12px; padding-left: 24px; width: 214px; }
 .relations-node {
+  position: relative;
   display: grid;
-  gap: 4px;
+  align-content: center;
+  gap: 3px;
   width: 100%;
-  min-width: 0;
-  padding: 14px 15px;
-  border: 0;
-  border-radius: 8px;
-  color: var(--ink);
-  background: transparent;
-  font: inherit;
-  line-height: 1.45;
-  text-align: start;
+  min-height: 57px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  text-align: left;
+  word-break: keep-all;
   overflow-wrap: anywhere;
-  cursor: pointer;
-}
-.relations-branches > li > .relations-node { padding: 16px 18px; }
-.relations-node strong { font-size: .98rem; }
-.relations-node small { color: var(--muted); font-size: .84rem; }
-.relations-node:hover strong { color: var(--relations-accent); text-decoration: underline; text-underline-offset: 3px; }
-.relations-node:focus-visible, .relations-branch > summary:focus-visible {
-  outline: 2px solid var(--relations-accent);
-  outline-offset: -2px;
-}
-.relations-branch { margin: 0 14px 12px; }
-.relations-branch > summary {
-  padding: 8px 5px;
+  text-decoration: none;
+  color: #edf2fb;
+  background: #212733;
+  border: 1px solid #4a566b;
   border-radius: 6px;
-  color: var(--relations-accent);
-  font-size: .84rem;
-  cursor: pointer;
-}
-.relations-branch > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
-.relations-children {
-  border-inline-start: 1px solid var(--line);
-  margin-inline-start: 8px;
-  padding-inline-start: 8px;
-}
-.relations-children > li + li { border-top: 1px solid var(--line); }
-.relations-children .relations-node { padding: 9px 10px; }
-.relations-children .relations-branch { margin-inline: 6px; }
-@media (max-width: 600px) {
-  .relations-branches { grid-template-columns: minmax(0, 1fr); }
-  .relations-children { margin-inline-start: 3px; padding-inline-start: 4px; }
-}
-.relations-expand {
-  margin: 0 12px 12px;
-  padding: 7px 8px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--relations-accent);
-  text-align: start;
   font: inherit;
-  font-size: .84rem;
+  font-size: .9rem;
   cursor: pointer;
 }
-.relations-expand::before { content: '▸'; display: inline-block; margin-inline-end: 6px; }
-.relations-expand[aria-expanded=true] { background: var(--relations-root); font-weight: 600; }
-.relations-expand[aria-expanded=true]::before { content: '▾'; }
-.relations-expand:hover { text-decoration: underline; text-underline-offset: 3px; }
-.relations-expand:focus-visible { outline: 2px solid var(--relations-accent); outline-offset: 1px; }
-.relations-selection {
-  margin-top: 16px;
-  padding: 16px clamp(12px, 3vw, 22px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--relations-surface);
+.relations-node small { color: #b9c6db; }
+.relations-root .relations-node, .relations-lanes > div > .relations-node { background: #2b271d; border-color: #76633f; }
+.relations-root .relations-node small, .relations-lanes > div > .relations-node small { color: #decb9d; }
+.relations-node:hover, .relations-node:focus-visible {
+  color: #fff;
+  outline: 2px solid #ffc46e;
+  outline-offset: 2px;
 }
-.relations-selection h2 { margin: 0 0 12px; font-size: 1rem; }
 .relations-dialog {
   width: min(820px, calc(100% - 32px));
   max-height: min(82vh, 820px);

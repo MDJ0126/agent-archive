@@ -1,5 +1,5 @@
 (() => {
-  const board = document.querySelector('.relations-panel');
+  const board = document.querySelector('.relations-board');
   const nodes = new Map([...board.querySelectorAll('[data-node]')].map(node => [node.dataset.node, node]));
   const dialog = document.querySelector('.relations-dialog');
   const article = dialog.querySelector('.relations-document');
@@ -8,6 +8,77 @@
     [new URL(node.dataset.preview, location.href).href, node],
     [node.dataset.source, node],
   ]));
+
+
+  const canvas = board.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  const branches = new Map();
+  for (const edge of document.querySelector('#relations-edges').content.children) {
+    const {from, to, kind} = edge.dataset;
+    const branch = branches.get(from) ?? {kind, targets: []};
+    branch.targets.push(nodes.get(to));
+    branches.set(from, branch);
+  }
+
+  function draw() {
+    const bounds = board.getBoundingClientRect();
+    const scale = window.devicePixelRatio || 1;
+    canvas.width = Math.ceil(bounds.width * scale);
+    canvas.height = Math.ceil(bounds.height * scale);
+    context.scale(scale, scale);
+    context.lineWidth = 1.5;
+    const box = node => {
+      const rect = node.getBoundingClientRect();
+      return {left: rect.left - bounds.left, center: rect.left + rect.width / 2 - bounds.left,
+        top: rect.top - bounds.top, bottom: rect.bottom - bounds.top, mid: rect.top + rect.height / 2 - bounds.top};
+    };
+    for (const [parent, {kind, targets}] of branches) {
+      const start = box(nodes.get(parent));
+      const ends = targets.map(box);
+      const required = kind === 'required';
+      context.strokeStyle = context.fillStyle = required ? '#d4c08b' : '#8193ad';
+      context.setLineDash(required ? [] : [5, 5]);
+      context.beginPath();
+      if (targets[0].parentElement.classList.contains('relations-exceptions')) {
+        const trunk = ends[0].left - 12;
+        context.moveTo(trunk, start.bottom);
+        context.lineTo(trunk, ends.at(-1).mid);
+        for (const end of ends) {
+          context.moveTo(trunk, end.mid);
+          context.lineTo(end.left - 7, end.mid);
+        }
+        context.stroke();
+        for (const end of ends) arrow(end.left - 3, end.mid, true);
+        continue;
+      }
+      const bus = (start.bottom + Math.min(...ends.map(end => end.top))) / 2;
+      const xs = [start.center, ...ends.map(end => end.center)];
+      context.moveTo(start.center, start.bottom);
+      context.lineTo(start.center, bus);
+      context.moveTo(Math.min(...xs), bus);
+      context.lineTo(Math.max(...xs), bus);
+      for (const end of ends) {
+        context.moveTo(end.center, bus);
+        context.lineTo(end.center, end.top - 7);
+      }
+      context.stroke();
+      for (const end of ends) arrow(end.center, end.top - 3, false);
+    }
+  }
+
+  function arrow(x, y, right) {
+    context.beginPath();
+    context.moveTo(x, y);
+    if (right) {
+      context.lineTo(x - 6, y - 3);
+      context.lineTo(x - 6, y + 3);
+    } else {
+      context.lineTo(x - 3, y - 6);
+      context.lineTo(x + 3, y - 6);
+    }
+    context.closePath();
+    context.fill();
+  }
 
   function showDocument(node) {
     const { preview, title } = node.dataset;
@@ -26,17 +97,7 @@
     if (!dialog.open) dialog.showModal();
     article.scrollTop = 0;
   }
-board.addEventListener('click', event => {
-    const expand = event.target.closest('.relations-expand');
-    if (expand) {
-      const opening = expand.getAttribute('aria-expanded') === 'false';
-      for (const control of board.querySelectorAll('.relations-expand')) {
-        const selected = control === expand && opening;
-        control.setAttribute('aria-expanded', String(selected));
-        document.getElementById(control.getAttribute('aria-controls')).hidden = !selected;
-      }
-      return;
-    }
+  board.addEventListener('click', event => {
     const node = event.target.closest('button[data-preview]');
     if (node) showDocument(node);
   });
@@ -64,4 +125,5 @@ board.addEventListener('click', event => {
       dialog.querySelector('button').focus();
     }
   });
+  new ResizeObserver(draw).observe(board);
 })();
