@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {readMarkdownTree} from '../tools/markdown-tree.mjs';
+import {readMarkdownTags,stripMarkdownTags} from '../tools/markdown-tags.mjs';
 import { escapeHTML as escape, renderMarkdown } from './render.mjs';
 
 const repository = 'https://github.com/MDJ0126/codex-config/blob/main/';
@@ -17,7 +18,7 @@ async function readDocumentTree(root, source) {
     if (!relation || (parent && relation.parent !== parent.target)) throw Error('Invalid document parent: ' + target);
     const file = target === 'AGENTS.md' ? null : target.slice('리포트/guide/'.length);
     const id = !file ? 'global' : file === exceptionFile ? 'reporting-exceptions' : 'doc-' + nodes.length;
-    const label = file ? path.posix.basename(file, '.md') : 'AGENTS';
+    const label = file ? (raw.match(/^# ([^\r\n]+)/m)?.[1] || path.posix.basename(file, '.md')) : 'AGENTS';
     const link = repository + target.split('/').map(encodeURIComponent).join('/');
     const node = {id, label, link, description: role || relation.role, file, depth, parent: parent?.id, target};
     nodes.push(node);
@@ -39,20 +40,37 @@ export async function buildRelationships(root, _projects, shell) {
   const exceptionNodes = nodes.filter(node => node.parent === exceptionRoot.id);
   const sidebar = new Set([exceptionRoot.id, ...exceptionNodes.map(node => node.id)]);
   if (nodes.some(node => sidebar.has(node.parent) && !sidebar.has(node.id))) throw Error('Only direct children are supported in the reporting exception branch');
+  const byTarget = new Map(nodes.map(node => [node.target, node]));
+  function documentFooter(raw) {
+    const tree = readMarkdownTree(raw);
+    const tags = readMarkdownTags(raw);
+    function item(file, role) {
+      const node = byTarget.get(file);
+      const label = node?.label || file.split('/').at(-1);
+      const href = node?.link || (file.endsWith('.md') ? repository + file.split('/').map(encodeURIComponent).join('/') : '');
+      const description = role || node?.description;
+      return '<li>' + (href ? '<a class="report-link" href="' + escape(href) + '">' + escape(label) + '</a>' : escape(label)) + (description ? ' — ' + escape(description) : '') + '</li>';
+    }
+    const relations = tree ? '<section aria-label="문서 관계"><h2>문서 관계</h2>'
+      + (tree.parent ? '<h3>상위 문서</h3><ul>' + item(tree.parent) + '</ul>' : '')
+      + (tree.role ? '<p>문서 역할 — ' + escape(tree.role) + '</p>' : '')
+      + (tree.children.length ? '<h3>하위 문서</h3><ul>' + tree.children.map(child => item(child, tree.childRoles.get(child))).join('') + '</ul>' : '') + '</section>' : '';
+    return relations + (tags.length ? '<p>' + escape(tags.map(tag => '#' + tag).join(' ')) + '</p>' : '');
+  }
   const entries = await Promise.all(nodes.map(async node => {
     const { id, file, label, link, description } = node;
     const raw = file ? await readFile(path.join(root, 'guide', file), 'utf8') : instructions;
     const markdown = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n\s*/, '');
     const base = file ? file.split('/').map(encodeURIComponent).join('/') : link;
     const title = `${label}.md`;
-    const { html, toc } = renderMarkdown(markdown, { bodyMode: true });
+    const { html, toc } = renderMarkdown(stripMarkdownTags(markdown), { bodyMode: true });
     const sections = /^#\s/.test(markdown) ? toc.slice(1) : toc;
     const contents = file && sections.length > 3
       ? `<details class="relations-contents"><summary>이 문서의 목차</summary><ul>${sections.map(({ id, label }) =>
         `<li><a href="#${id}" data-jump="${id}">${label}</a></li>`).join('')}</ul></details>`
       : '';
     const card = `<button type="button" class="relations-node" data-node="${escape(id)}" data-preview="${escape(base)}" data-source="${escape(link)}" data-title="${escape(title)}"><strong>${escape(title)}</strong><small>${escape(description)}</small></button>`;
-    return { ...node, card, preview: `<template id="preview-${escape(id)}">${contents}${html}</template>` };
+    return { ...node, card, preview: `<template id="preview-${escape(id)}">${contents}${html}${documentFooter(raw)}</template>` };
   }));
   const rows = [];
   for (const entry of entries) {
