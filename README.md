@@ -120,6 +120,8 @@ Pull은 fast-forward만 허용하며 로컬 변경을 보존합니다. Push는 �
 문서 역할 26: turnroom 프로젝트의 운영과 보고 지침을 확인합니다.
 하위 문서 27: 리포트/projects/windowsfoldersize/guidelines.md
 문서 역할 27: windowsfoldersize 프로젝트의 운영과 보고 지침을 확인합니다.
+하위 문서 28: 리포트/projects/overdox/guidelines.md
+문서 역할 28: OVERDOX 복원 프로젝트의 작업 기록과 검증 기준을 확인합니다.
 -->
 
 #Codex-전역-지침 #외부-보고서-사이트 #Affinity-전용-CLI #결과-보고서-사이트 #새-PC-연결 #이-README를-읽는-Codex에-대한-설치-지시 #수정-및-푸시 #스킬-CLI의-다른-PC-복원 #QA #검증

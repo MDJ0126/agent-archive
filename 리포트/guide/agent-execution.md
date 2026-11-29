@@ -42,6 +42,10 @@
 - When mandatory local evidence is unavailable or its content is unverified, report implementation and evidence status separately, with the blocker and remaining capture. Treat the overall result and report as incomplete until the required evidence is verified. Pure text or configuration work with no visual result may use file or configuration comparisons with the reason recorded. This exception does not apply to web, app, game, or sound results. Apply the user's workspace and focus rules during capture.
 - Display each requested character or art output directly, including illustrations, T-poses and separated equipment, and eight-direction artwork as applicable. Display a separate actual animated GIF for each requested PixelLab motion. Collages and archive UI screenshots are supplementary. Include the same individual media in the archive. Use real-sound video when evaluating audio.
 
+## 중앙 보고의 완료 기준
+
+- 구현 → QA → 수정·재검증을 마칩니다. 중앙 보고 대상은 최종 답변 전에 프로젝트 원격 반영 확인, 같은 프로젝트의 실패·누락 대조, 새 보고와 확인된 누락의 증거 포함 JSON v2 커밋·푸시를 마칩니다. 대기열에서 막히면 원인을 확인해 재시도하고, 남은 항목과 사유를 미완료로 명시합니다. Pages 게시·공개 접근은 기다리지 않습니다.
+
 <!-- 문서 관계도
 상위 문서: 리포트/guide/agent-topics/implementation.md
 문서 역할: 실행, 검수, 커밋과 결과 보고 절차를 확인합니다.

@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "codex-config",
+    "kind": "result",
+    "title": "Unity와 중앙 아카이브 진입 지침 축소 및 Markdown 전수 검사",
+    "summary": "Unity 진입 문서를 1,269바이트로 줄이고 관리 대상 100개 문서의 관계와 태그를 확인했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "중앙 아카이브의 보고와 지침 수정 원문은 담당 문서로 옮겼습니다. 원격에 있던 OVERDOX 지침에도 상위 관계와 태그를 추가했습니다.",
+    "verification": "Unity 38개와 중앙 아카이브의 직접 관리 대상 62개에서 상·하위 경로, 역할 및 태그를 검사했습니다. Unity HTML 32개, 로컬 링크 1,303개와 브라우저 미리보기를 확인했습니다.\n\n![Unity 루트 문서 미리보기](../assets/20261129-unity-compact-routing.png)\n\n![중앙 아카이브 루트 문서 미리보기](../assets/20261129-central-compact-routing.png)",
+    "remaining": "생성 게시물과 해시 보존 원문은 검색 시 태그를 계산합니다. Pages 배포와 Unity 게임 실행은 미확인입니다.",
+    "outcome": "Unity 루트에는 검색 방법, 조건별 개발 지침과 직속 두 문서를 남겼습니다. 상세 C# 규칙과 검증 규칙은 기존 담당 문서로 옮겼습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "Git 파일 목록과 프로젝트의 Markdown 관계도 파서를 직접 검사했습니다.",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
