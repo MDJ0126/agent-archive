@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "sampleprojectforunity",
+    "kind": "result",
+    "title": "Unity 문서 관계도 모달 배경 스크롤 잠금",
+    "summary": "모달이 열려 있을 때 페이지는 고정되고 모달 본문만 스크롤됩니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "문서 관계도 모달의 열림과 닫힘 상태에 맞춰 CSS 잠금을 적용합니다.",
+    "verification": "데스크톱 1,280px와 모바일 폭 390px에서 바깥 휠, 모달 끝까지 스크롤, Esc로 닫은 뒤 페이지 위치를 검사했습니다. 1,024px 캡처에서는 배경 y=145px를 유지하며 모달 내부만 390px 움직였습니다. [Unity 커밋](https://github.com/MDJ0126/SampleProjectForUnity/commit/50dca96f9afd74c722c370a88a7a175f4d3d2770)\n\n![문서 모달 스크롤 검증](../assets/20261129-unity-modal-scroll-lock.gif)",
+    "remaining": "실기기와 Unity 게임 실행은 확인하지 않았습니다.",
+    "outcome": "문서 미리보기 열림 상태에서 배경 스크롤을 잠그고 모달 내부의 스크롤 전파를 차단했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "배포 패키지의 Chromium 스크롤 위치를 직접 측정했습니다.",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
