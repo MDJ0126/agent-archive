@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "푸시 패널 전용 열과 커밋 파일 내역",
+    "summary": "대시보드 푸시 패널을 전용 열로 옮기고 커밋별 추가·삭제 수, 변경 경로, 마지막 푸시 시간 표시를 추가했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "Chrome에서 아카이브와 문서 관계도 스크롤 영역이 패널과 겹치지 않는 것을 확인했습니다. 임시 Git 원격으로 +2, −4, 여섯 경로와 푸시 시각 저장을 검증했습니다. [실제 화면](../assets/dashboard-20261130/push-panel-reserved.png)",
+    "remaining": "기존 트레이 서버에는 재시작 후 적용됩니다.",
+    "outcome": "캠프 가디언 원격 main d92302c5779a2a9492d50ddd25734bad23b0c286",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
