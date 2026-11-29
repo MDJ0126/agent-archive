@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "푸시 대기 패널에 미커밋 파일 수 표시",
+    "summary": "작업 트리에 남은 수정·삭제·새 파일 수를 푸시 대기 커밋과 별도로 표시합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "임시 저장소에서 수정·삭제·미추적 3개 집계 확인. 실제 트레이 서버 재시작 후 Chrome에서 미커밋 파일 0개 표시 확인. [실제 화면](../assets/dashboard-20261130/pending-uncommitted-count.png)",
+    "remaining": "",
+    "outcome": "캠프 가디언 원격 main 7d25ee4a 확인.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
