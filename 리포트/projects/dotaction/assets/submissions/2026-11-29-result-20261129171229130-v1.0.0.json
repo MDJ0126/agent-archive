@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "밝은 테마 용량 카드 가시성 개선",
+    "summary": "용량 카드 제목과 보조 수치에 테마별 대비를 적용했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "실제 Chrome 밝은 테마에서 카드의 계산된 글자색 및 화면 표시 확인.\n\n[실제 화면](../assets/dashboard-20261130/project-size-contrast.png)",
+    "remaining": "",
+    "outcome": "캠프 가디언 원격 main 확인 e23c343e",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
