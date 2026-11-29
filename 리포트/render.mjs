@@ -1,3 +1,4 @@
+import {stripMarkdownTree} from '../tools/markdown-tree.mjs';
 import {Marked} from './vendor/marked/marked.esm.js';
 export const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function safeURL(value){
@@ -15,5 +16,5 @@ export function renderMarkdown(source,{bodyMode=false}={}){
   image({href,text,title}){const url=safeURL(href);return url?`<figure><img class="report-image" src="${escapeHTML(url)}" alt="${escapeHTML(text)}" loading="lazy">${text?`<figcaption>${escapeHTML(text)}</figcaption>`:''}</figure>`:`<span>${escapeHTML(text)}</span>`;},
   table(token){return `<div class="table-scroll">${Object.getPrototypeOf(this).table.call(this,token)}</div>`;}
  }});
- return {html:parser.parse(source),toc};
+ return {html:parser.parse(stripMarkdownTree(source)),toc};
 }

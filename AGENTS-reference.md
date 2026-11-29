@@ -121,3 +121,10 @@ For a visual overview, see the [global instruction map](https://mdj0126.github.i
 - For a new install, modification, upgrade, or intentional removal, run `Export-Skills.ps1` to update the manifest, snapshots, and hashes. Record and publish related instructions, the update board entry, and the individual result together. Keep manifest entries for other PCs unless removal was expressly requested.
 - Preserve and review differing local skill content and CLI versions before merging. Do not copy `.system` skills, official plugin caches, login data, or tokens. Use Plugin Management to find and connect a missing app-managed plugin. Record authentication requirements as pending, and distinguish cache presence from connection.
 - After installation, verify source hashes, CLI versions, and new-chat discovery separately. Apply the SkillEvaluator rule above. Treat any restoration not executed on the other PC as unverified. Do not claim that background synchronization exists unless demonstrated.
+
+<!-- 문서 관계도
+상위 문서: 리포트/guide/agent-guide-tree.md
+문서 역할: 전역 지침의 이전 전문과 상세 예외를 확인합니다.
+-->
+
+#Codex-Global-Instructions #Document-Tree #Start-Here #First-reads-by-task-작업-유형별-먼저-읽을-문서 #Execution-and-Communication #Updates-and-Synchronization #Project-Commits-and-Central-Reports #Evidence-and-Media #Skill-and-Tool-Selection #QA

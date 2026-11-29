@@ -38,3 +38,10 @@ node --test 리포트/tests/*.test.mjs
 공통 렌더러는 표·코드·이미지 설명·인용·목록·목차를 지원하며 raw HTML과 실행 URL은 비활성 처리합니다. HTML·CSS를 게시물마다 별도로 만들지 않습니다. Marked 17.0.5는 vendor/marked에 라이선스와 함께 보관합니다.
 
 검증 후 승인된 변경을 main에 푸시하면 GitHub Actions가 빌드·검사·포장·Pages 배포를 수행합니다. 푸시와 배포 성공을 구분하고 공개 URL까지 확인합니다. 모든 작업 결과는 이 사이트에 기록하고 채팅에는 핵심 결과와 HTML 링크를 안내합니다.
+
+<!-- 문서 관계도
+상위 문서: README.md
+문서 역할: Tracefolio — Reports & Issues 문서의 기준과 사용 방법을 확인합니다.
+-->
+
+#Tracefolio-Reports-Issues #프로젝트별-파일 #작성-검증-배포 #QA #검증 #문서-관리 #프로젝트-자료

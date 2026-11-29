@@ -7,3 +7,10 @@
 
 - [공통 초기화 프리팹과 A/B 직접 Play](reports/2026-11-01-result-20261101084552999-v1.0.0.html)
 - [한글 커밋 기준](reports/2026-11-01-result-20261101220456873-v1.0.0.html)
+
+<!-- 문서 관계도
+상위 문서: README.md
+문서 역할: sampleprojectforunity 프로젝트의 운영과 보고 지침을 확인합니다.
+-->
+
+#sampleprojectforunity #프로젝트-지침 #작업-시-참고-사항 #근거가-된-작업 #문서-관리 #프로젝트-자료

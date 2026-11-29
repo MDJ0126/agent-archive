@@ -130,3 +130,10 @@ node --test tools/affinity-cli/test/*.test.mjs
 - [공식 JavaScript API](https://sdk.affinity.studio/latest/js/)
 - [Affinity 스크립팅](https://www.affinity.studio/features/scripting)
 - [Canva 제작 Affinity 커넥터의 도구 목록](https://claude.com/marketplace/connectors/affinity-106b90)
+
+<!-- 문서 관계도
+상위 문서: README.md
+문서 역할: Affinity CLI 문서의 기준과 사용 방법을 확인합니다.
+-->
+
+#Affinity-CLI #실행 #Affinity-연결 #일상-작업-순서 #실제-버전-문서-SDK-도구-확인 #status-결과의-문서-세션-ID를-명시적으로-사용 #JSON-작업 #SDK-스크립트와-네이티브-도구 #결과-종료-코드 #QA

@@ -1,49 +1,39 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import {readMarkdownTree} from '../tools/markdown-tree.mjs';
 import { escapeHTML as escape, renderMarkdown } from './render.mjs';
 
 const repository = 'https://github.com/MDJ0126/codex-config/blob/main/';
-const treeHeading = '\n## Document Tree\n';
 const exceptionFile = '관계도/보고 예외 프로젝트.md';
 
-function readDocumentTree(source) {
-  const normalized = source.replaceAll('\r\n', '\n');
-  const start = normalized.indexOf(treeHeading);
-  if (start < 0) throw Error('Missing Document Tree in AGENTS-reference.md');
-  const body = normalized.slice(start + treeHeading.length).split(/\n## /, 1)[0];
-  const nodes = [];
-  const ancestors = [];
+async function readDocumentTree(root, source) {
+  const repo = path.resolve(root, '..');
   const seen = new Set();
-  for (const line of body.split('\n').filter(line => line.trim())) {
-    const match = /^( *)- \[([^\]]+)\]\(([^)]+)\) — (.+)$/.exec(line);
-    if (!match || match[1].length % 2 || !match[3].startsWith(repository)) throw Error('Invalid Document Tree line: ' + line);
-    const [, indentation, label, link, description] = match;
-    const source = decodeURIComponent(link.slice(repository.length));
-    const depth = indentation.length / 2;
-    const guide = '리포트/guide/';
-    const isRoot = nodes.length === 0;
-    if (seen.has(source) || (isRoot
-      ? depth !== 0 || source !== 'AGENTS.md'
-      : depth === 0 || depth > ancestors.length || !source.startsWith(guide)
-        || source.split('/').includes('..') || source.includes('\\') || !source.endsWith('.md'))) {
-      throw Error('Invalid Document Tree parent or source: ' + source);
+  const nodes = [];
+  async function visit(target, raw, parent, depth, role) {
+    if (seen.has(target)) throw Error('Duplicate relationship source: ' + target);
+    seen.add(target);
+    const relation = readMarkdownTree(raw);
+    if (!relation || (parent && relation.parent !== parent.target)) throw Error('Invalid document parent: ' + target);
+    const file = target === 'AGENTS.md' ? null : target.slice('리포트/guide/'.length);
+    const id = !file ? 'global' : file === exceptionFile ? 'reporting-exceptions' : 'doc-' + nodes.length;
+    const label = file ? path.posix.basename(file, '.md') : 'AGENTS';
+    const link = repository + target.split('/').map(encodeURIComponent).join('/');
+    const node = {id, label, link, description: role || relation.role, file, depth, parent: parent?.id, target};
+    nodes.push(node);
+    for (const child of relation.children) {
+      if (!child.startsWith('리포트/guide/')) continue;
+      if (child.includes('\\') || child.split('/').includes('..') || !child.endsWith('.md')) throw Error('Invalid guide path: ' + child);
+      await visit(child, await readFile(path.join(repo, child), 'utf8'), node, depth + 1, relation.childRoles.get(child));
     }
-    const file = isRoot ? null : source.slice(guide.length);
-    const id = isRoot ? 'global' : file === exceptionFile ? 'reporting-exceptions' : `doc-${nodes.length}`;
-    const parent = ancestors[depth - 1];
-    nodes.push({ id, label, link, description, file, depth, parent });
-    ancestors.length = depth;
-    ancestors.push(id);
-    seen.add(source);
   }
-  if (!nodes.length) throw Error('Empty Document Tree');
+  await visit('AGENTS.md', source, null, 0);
   return nodes;
 }
 
 export async function buildRelationships(root, _projects, shell) {
   const instructions = await readFile(path.join(root, '../AGENTS.md'), 'utf8');
-  const reference = await readFile(path.join(root, '../AGENTS-reference.md'), 'utf8');
-  const nodes = readDocumentTree(reference);
+  const nodes = await readDocumentTree(root, instructions);
   const exceptionRoot = nodes.find(node => node.file === exceptionFile);
   if (!exceptionRoot || exceptionRoot.depth !== 1) throw Error('Reporting exceptions must be a direct child of AGENTS.md');
   const exceptionNodes = nodes.filter(node => node.parent === exceptionRoot.id);

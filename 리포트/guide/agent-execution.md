@@ -41,3 +41,10 @@
 - Verify that the required local files exist and contain the actual result. A GIF must have meaningful changing frames, and a sound video must have audible sound and show the target action. Record the target, capture time, and scope. Label mockups and old captures accurately. Exclude personal information, secrets, and unrelated user screens.
 - When mandatory local evidence is unavailable or its content is unverified, report implementation and evidence status separately, with the blocker and remaining capture. Treat the overall result and report as incomplete until the required evidence is verified. Pure text or configuration work with no visual result may use file or configuration comparisons with the reason recorded. This exception does not apply to web, app, game, or sound results. Apply the user's workspace and focus rules during capture.
 - Display each requested character or art output directly, including illustrations, T-poses and separated equipment, and eight-direction artwork as applicable. Display a separate actual animated GIF for each requested PixelLab motion. Collages and archive UI screenshots are supplementary. Include the same individual media in the archive. Use real-sound video when evaluating audio.
+
+<!-- 문서 관계도
+상위 문서: 리포트/guide/agent-topics/implementation.md
+문서 역할: 실행, 검수, 커밋과 결과 보고 절차를 확인합니다.
+-->
+
+#작업-수행과-결과-확인 #작업과-소통 #작업-공간-보호 #커밋과-중앙-보고 #결과-증거 #중앙-아카이브 #결과-보고 #작업-지침 #Codex #QA
