@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "대시보드 AGENTS.md 원문 열기 오류 수정",
+    "summary": "로컬 서버 경로 검사에서 누락된 프로젝트 루트 AGENTS.md를 허용했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "로컬 서버에서 HEAD 200과 수정일 헤더, 탐색기 실행 단계 도달, 다른 루트 및 상위 경로 차단을 확인했습니다.",
+    "remaining": "실제 탐색기 창과 실행 중인 기존 트레이 서버 재시작은 미확인.",
+    "outcome": "캠프 가디언 원격 main 커밋 4282a892 반영 확인.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "partial"
+  }
+}
