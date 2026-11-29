@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "캠프 가디언에 작업별 커밋·푸시 규칙 명시",
+    "summary": "전역 AGENTS.md의 규칙을 캠프 가디언 AGENTS.md 첫 항목에도 추가했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "전역 및 프로젝트 AGENTS.md의 3행에서 동일 문구 확인. 원격 main 커밋 확인.",
+    "remaining": "",
+    "outcome": "프로젝트 main의 원격 커밋 4b612914를 확인했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
