@@ -1,0 +1,13 @@
+{
+  "report": {
+    "kind": "result",
+    "title": "미라 5시 장비 이미지 도트 변환",
+    "verification": "128×128, 활과 화살통, 5시 구도와 불투명 회색 배경을 확인했습니다. \n\n![미라 5시 도트](../assets/mira-pixel-conversion-20261130.png)",
+    "state": "complete",
+    "project": "dotaction",
+    "schemaVersion": 2,
+    "outcome": "캠프 가디언 main d510cb52 푸시 완료.",
+    "actual": "PixelLab POST /v2/image-to-pixelart, fixer 및 init_image_strength 200, Image to pixel art. 1회 차감, 잔량 1,579 / 2,000회.",
+    "summary": "기존 미라 512px 장비 이미지를 128px 도트 한 장으로 변환해 라이브러리에 보관했습니다."
+  }
+}
