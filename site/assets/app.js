@@ -1,3 +1,4 @@
+import {finishPageLoading} from './page-loading.mjs';
 import {createActivityGrass} from './activity-grass.js';
 import {exactTime} from './relative-time.mjs';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs';
@@ -48,7 +49,7 @@ try {
       if (day === date && title.dataset.project === project) board.textContent = '게시물 목록을 불러오지 못했습니다.';
     }
   });
-  fetch(reportSourceURL('tracker-activity.json'), {cache:'no-cache'})
+  const activityReady = fetch(reportSourceURL('tracker-activity.json'), {cache:'no-cache', signal:AbortSignal.timeout(5000)})
     .then(response => response.ok ? response.json() : Promise.reject())
     .then(data => {
       if (!data.all || !data.projects) throw new Error('Invalid activity data');
@@ -176,6 +177,7 @@ try {
   };
   window.addEventListener('popstate', restore);
   restore();
+  await activityReady;
 } catch {
   board.textContent = '보고서 목록을 불러오지 못했습니다.';
-}
+} finally { void finishPageLoading(); }

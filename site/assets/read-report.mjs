@@ -1,10 +1,11 @@
+import {finishPageLoading} from './page-loading.mjs';
 import {Marked} from '../vendor/marked/marked.esm.js';
 import {reportMarkdownURL,projectIcon} from './report-source.mjs';
 
 const title = document.querySelector('#report-title');
 try {
   const source = reportMarkdownURL(new URL(location.href).searchParams.get('report'));
-  const response = await fetch(source, {cache: 'no-cache'});
+  const response = await fetch(source, {cache: 'no-cache', signal: AbortSignal.timeout(10000)});
   if (!response.ok) throw new Error(`Report HTTP ${response.status}`);
   const markdown = await response.text();
   const sections = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(markdown);
@@ -27,7 +28,7 @@ try {
   document.title = title.textContent + ' · 에이전트 아카이브';
   document.querySelector('#report-body').replaceChildren(template.content);
   const project = source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1];
-  fetch(new URL('./project-registry.json', import.meta.url))
+  await fetch(new URL('./project-registry.json', import.meta.url), {signal:AbortSignal.timeout(5000)})
     .then(response => response.ok ? response.json() : {})
     .then(registry => {
       const info = registry[project];
@@ -38,4 +39,4 @@ try {
   original.hidden = false;
 } catch {
   title.textContent = '보고서를 불러오지 못했습니다.';
-}
+} finally { void finishPageLoading(); }
