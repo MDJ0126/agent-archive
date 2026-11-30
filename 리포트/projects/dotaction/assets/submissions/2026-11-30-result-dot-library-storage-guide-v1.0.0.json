@@ -1,0 +1,12 @@
+{
+  "report": {
+    "title": "PixelLab 가이드에 도트 라이브러리 저장 규칙 추가",
+    "verification": "현재 브람과 오르카 폴더의 단일 PNG 및 8방향 세트 경로와 대조했습니다. git diff --check를 통과했습니다.",
+    "state": "complete",
+    "kind": "result",
+    "outcome": "캠프 가디언 main bd1169c2 푸시 완료.",
+    "project": "dotaction",
+    "summary": "도트 라이브러리 경로와 캐릭터별·방향 세트별 분류 및 모든 도트 저장 기준을 문서화했습니다.",
+    "schemaVersion": 2
+  }
+}
