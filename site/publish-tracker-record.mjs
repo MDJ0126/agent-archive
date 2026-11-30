@@ -1,3 +1,4 @@
+import {countReportActivity} from './activity-index.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {trackerRecords} from './tracker-page.mjs';
@@ -31,6 +32,7 @@ export async function publishTrackerRecord(root,site,post,projects) {
     });
     await writeFile(index,JSON.stringify(next,null,2)+'\n');
     await writeFile(path.join(root,'tracker-summary.json'),JSON.stringify(summary,null,2)+'\n');
+    await writeFile(path.join(root,'tracker-activity.json'),JSON.stringify(countReportActivity(next))+'\n');
     return;
   }
   await writeFile(index,JSON.stringify([record,...records.filter(row=>row.href!==record.href && !(meta.issue && row.ticket===record.ticket && row.project===record.project))])+'\n');

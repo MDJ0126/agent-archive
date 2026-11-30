@@ -1,5 +1,6 @@
+import {createActivityGrass} from './activity-grass.js';
 import {exactTime} from './relative-time.mjs';
-import {fetchReportRecords,mergeReportRecords,projectIcon} from './report-source.mjs';
+import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs';
 
 const board = document.querySelector('#project-reports');
 const nav = document.querySelector('#project-nav');
@@ -21,6 +22,39 @@ try {
     projects.get(report.project).push(report);
   }
   const expanded = new Map();
+  const activitySection = document.querySelector('.activity-board');
+  let activity;
+  let day = '';
+  function updateActivity(project) {
+    if (!activity) return;
+    const reports = project ? projects.get(project) || [] : recentReports;
+    updateGrass(reports,day,project ? activity.projects[project] || emptyCounts : activity.all);
+  }
+  const emptyCounts = {};
+  const updateGrass = createActivityGrass(activitySection, async date => {
+    search.value = '';
+    const project = title.dataset.project;
+    day = date;
+    show(project);
+    if (!date) return;
+    board.textContent = '해당 날짜의 게시물을 불러오는 중입니다.';
+    try {
+      const reports = await loadAllReports();
+      if (day !== date || title.dataset.project !== project || search.value.trim()) return;
+      const matches = reports.filter(report => report.date === date && (!project || report.project === project));
+      if (matches.length) renderRows(matches);
+      else board.textContent = '이 날짜에 작성된 게시물이 없습니다.';
+    } catch {
+      if (day === date && title.dataset.project === project) board.textContent = '게시물 목록을 불러오지 못했습니다.';
+    }
+  });
+  fetch(reportSourceURL('tracker-activity.json'), {cache:'no-cache'})
+    .then(response => response.ok ? response.json() : Promise.reject())
+    .then(data => {
+      if (!data.all || !data.projects) throw new Error('Invalid activity data');
+      activity = data;
+      updateActivity(title.dataset.project || '');
+    }).catch(() => { activitySection.hidden = true; });
   let allReports;
   function loadAllReports() {
     return allReports ||= fetchReportRecords().then(decorate).catch(error => {
@@ -34,7 +68,7 @@ try {
     more.disabled = true;
     try {
       expanded.set(project, (await loadAllReports()).filter(report => !project || report.project === project));
-      if (!search.value.trim()) show(title.dataset.project);
+      if (!search.value.trim() && !day) show(title.dataset.project);
     } catch {
       more.textContent = '다시 불러오기';
     } finally {
@@ -62,7 +96,7 @@ try {
     const id = projects.has(project) ? project : '';
     const reports = expanded.get(id) || (id ? projects.get(id) : recentReports);
     title.dataset.project = id || '';
-    more.hidden = expanded.has(id) || (id ? reports.length < 20 : [...projects.values()].every(rows => rows.length < 20));
+    more.hidden = !!day || expanded.has(id) || (id ? reports.length < 20 : [...projects.values()].every(rows => rows.length < 20));
     more.textContent = '더보기';
     title.textContent = id ? reports[0].projectName : '전체';
     for (const [key, button] of buttons) {
@@ -70,6 +104,7 @@ try {
       button.setAttribute('aria-pressed', String(key === id));
     }
     renderRows(reports);
+    updateActivity(id);
   }
 
   function renderRows(reports) {
@@ -97,6 +132,8 @@ try {
       show(title.dataset.project);
       return;
     }
+    day = '';
+    updateActivity(title.dataset.project);
     title.textContent = '제목 검색 결과';
     more.hidden = true;
     board.textContent = '전체 게시물에서 검색 중입니다.';
@@ -122,6 +159,7 @@ try {
       const url = new URL(location.href);
       if (project) url.searchParams.set('project', project); else url.searchParams.delete('project');
       search.value = '';
+      day = '';
       history.pushState(null, '', url);
       show(project);
     });
@@ -131,6 +169,7 @@ try {
   if (projectEntries.length > visibleProjectLimit) nav.append(toggle, extraProjects);
   const restore = () => {
     search.value = '';
+    day = '';
     const project = new URL(location.href).searchParams.get('project');
     if (extraProjects.contains(buttons.get(project) || null)) showExtra(true);
     show(project);
