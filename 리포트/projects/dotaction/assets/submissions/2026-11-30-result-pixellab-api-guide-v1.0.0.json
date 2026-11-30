@@ -1,0 +1,15 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "PixelLab API 사용 가이드 추가",
+    "summary": "AGENTS.md 아래에 로컬 인증과 모델 선택, 제출 전후 잔량, 작업별 사용량 및 결과 검수 절차를 연결했습니다.",
+    "changes": "기존 작업 4건의 입력, 차감량 및 검수 결과와 공식 API 140개 경로, 164개 메서드를 문서화했습니다.",
+    "verification": "공식 OpenAPI 명세와 목록을 비교하고 PowerShell 예제 구문, 문서 링크, 키 파일의 Git 제외 여부를 확인했습니다. 기존 인증으로 잔량 조회 성공. 문서 작업에서 생성 요청은 0건입니다.",
+    "outcome": "캠프 가디언 main에 57b033ab 푸시 완료.",
+    "remaining": "최근 PixelLab 기존 기록을 대조했습니다. 별도 요청의 웹 편집은 사용자 중단 시점의 상태를 유지합니다.",
+    "actualTime": "2026-11-30 KST",
+    "state": "complete"
+  }
+}
