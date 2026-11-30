@@ -1,3 +1,4 @@
+import {exactTime} from './relative-time.mjs';
 import {fetchReportRecords,mergeReportRecords,projectIcon} from './report-source.mjs';
 
 const board = document.querySelector('#project-reports');
@@ -80,8 +81,9 @@ try {
       link.className = 'report-list-row';
       link.href = report.href;
       label.textContent = report.title;
-      date.dateTime = report.date;
-      date.textContent = report.date;
+      date.dateTime = report.updated;
+      date.dataset.exactTime = exactTime(report.updated);
+      date.textContent = date.dataset.exactTime;
       link.append(projectIcon(registry[report.project],report.projectName),label,date);
       rows.append(link);
     }
