@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "codex-config",
+    "kind": "result",
+    "title": "공통 푸터의 날짜 및 버전 문구 제거",
+    "summary": "Tracefolio 공통 푸터에서 날짜 및 버전별 기록 문구를 제거했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "게시판, 작성 화면, 관계도, 보고서 상세의 빌드 결과와 Chrome 화면을 확인했습니다.\n\n![문구를 정리한 푸터](../assets/2026-11-30-footer-cleanup/footer-label-removed.png)",
+    "remaining": "",
+    "outcome": "공통 푸터에는 Tracefolio 이름이 표시됩니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
