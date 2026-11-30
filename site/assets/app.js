@@ -35,6 +35,22 @@ try {
       more.disabled = false;
     }
   });
+  const visibleProjectLimit = 5;
+  const projectEntries = [...projects].sort(([, left], [, right]) => Date.parse(right[0].updated) - Date.parse(left[0].updated));
+  const extraProjects = document.createElement('div');
+  extraProjects.id = 'project-extra';
+  extraProjects.hidden = true;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'project-more-toggle';
+  toggle.setAttribute('aria-controls', extraProjects.id);
+  function showExtra(open) {
+    extraProjects.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '프로젝트 접기' : '프로젝트 더보기';
+  }
+  showExtra(false);
+  toggle.addEventListener('click', () => showExtra(extraProjects.hidden));
   const buttons = new Map();
   function show(project) {
     const id = projects.has(project) ? project : '';
@@ -63,7 +79,7 @@ try {
     board.replaceChildren(rows);
   }
 
-  for (const [project, reports] of [['', []], ...projects]) {
+  for (const [index, [project, reports]] of [['', []], ...projectEntries].entries()) {
     const button = document.createElement('button');
     button.type = 'button';
     const label = document.createElement('span');
@@ -77,9 +93,14 @@ try {
       show(project);
     });
     buttons.set(project, button);
-    nav.append(button);
+    (index <= visibleProjectLimit ? nav : extraProjects).append(button);
   }
-  const restore = () => show(new URL(location.href).searchParams.get('project'));
+  if (projectEntries.length > visibleProjectLimit) nav.append(toggle, extraProjects);
+  const restore = () => {
+    const project = new URL(location.href).searchParams.get('project');
+    if (extraProjects.contains(buttons.get(project) || null)) showExtra(true);
+    show(project);
+  };
   window.addEventListener('popstate', restore);
   restore();
 } catch {
