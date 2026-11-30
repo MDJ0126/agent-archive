@@ -93,6 +93,8 @@ await writeFile(path.join(root,'assets/manual-registry.json'),JSON.stringify(pos
 await writeFile(path.join(root,'assets/report-catalog.json'),JSON.stringify(posts.map(({title,summary,project,reportPath,date,report_kind,type,related_report,reply_to,topic,discussion_state})=>({title,summary,project,reportPath,date,kind:report_kind||(type==='버그'?'bug':'result'),relatedReport:related_report||'',replyTo:reply_to||'',topic,discussionState:discussion_state})),null,2));
 await mkdir(path.join(root,'write'),{recursive:true});
 await writeFile(path.join(root,'write/index.html'),shell('보고서 작성',formPage(projects,projectGroups),'../'));
+await mkdir(path.join(root,'read'),{recursive:true});
+await writeFile(path.join(root,'read/index.html'),shell('보고서 읽기','<main class="detail"><article class="post"><a class="back" href="../index.html">← 프로젝트 보고서</a><h1 id="report-title">보고서를 불러오는 중입니다</h1><div id="report-body" class="post-body"></div><a id="report-source" hidden>Markdown 원본</a></article></main><script type="module" src="../assets/read-report.mjs"></script>','../'));
 await writeFile(path.join(root,'assets/project-registry.json'),JSON.stringify(projects,null,2));
 console.log(`Built ${posts.length} reports across ${activeProjects.length} projects and index.html`);
 

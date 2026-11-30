@@ -2,7 +2,13 @@ import {createActivityGrass} from './activity-grass.js?v=full-weeks-1';
 import {recordHTML} from './tracker-record-view.mjs';
 import {trackerCounts} from './tracker-counts.mjs';
 import {matchesRecord} from './filter-core.mjs?v=project-tree-1';
-const buttons=[...document.querySelectorAll('[data-filter]')],projectButtons=[...document.querySelectorAll('[data-project-filter]')],groupButtons=[...document.querySelectorAll('[data-group-filter]')],records=(await fetch(new URL(document.querySelector('script[data-records-url]')?.dataset.recordsUrl||'./tracker-data.json',import.meta.url)).then(response=>{if(!response.ok)throw new Error('보고서 목록을 불러오지 못했습니다.');return response.json();})).map(data=>{data.search=[data.title,data.summary,data.category,data.version,data.projectName,data.type,data.ticket].join(' ').toLowerCase();return {dataset:data};});
+import {fetchReportRecords,mergeReportRecords} from './report-source.mjs';
+const localIndex = fetch(new URL(document.querySelector('script[data-records-url]')?.dataset.recordsUrl || './tracker-data.json', import.meta.url)).then(response => {
+ if (!response.ok) throw new Error('보고서 목록을 불러오지 못했습니다.');
+ return response.json();
+});
+const remoteIndex = fetchReportRecords().catch(() => []);
+const buttons=[...document.querySelectorAll('[data-filter]')],projectButtons=[...document.querySelectorAll('[data-project-filter]')],groupButtons=[...document.querySelectorAll('[data-group-filter]')],records=mergeReportRecords(await localIndex, await remoteIndex).map(data=>{data.search=[data.title,data.summary,data.category,data.version,data.projectName,data.type,data.ticket].join(' ').toLowerCase();return {dataset:data};});
 let currentPage=1,previousScope='',matching=[];
 function renderPage(){const pages=Math.max(1,Math.ceil(matching.length/50));currentPage=Math.min(currentPage,pages);document.querySelector('#records').innerHTML=matching.slice((currentPage-1)*50,currentPage*50).map(r=>recordHTML(r.dataset)).join('');document.querySelector('#page-status').textContent=currentPage+' / '+pages+' 페이지 · 50개씩';document.querySelector('#page-prev').disabled=currentPage===1;document.querySelector('#page-next').disabled=currentPage===pages;}
 document.querySelector('#page-prev').addEventListener('click',()=>{currentPage--;renderPage();});
