@@ -1,0 +1,13 @@
+{
+  "report": {
+    "actual": "PixelLab edit-images-v2, edit_with_text, Edit images (Pro), 작업 dab1b4b0-bd7d-456b-9dba-cacc51d4b348. 실제 10회 차감, 잔량 1,549 / 2,000회.",
+    "summary": "미라 5시 원본 한 장을 SD로 재해석한 128px 투명 도트를 제작했습니다.",
+    "project": "dotaction",
+    "outcome": "캠프 가디언 main c252bfc5 푸시 완료.",
+    "state": "complete",
+    "kind": "result",
+    "schemaVersion": 2,
+    "title": "미라 5시 전신 SD 128px 도트",
+    "verification": "양쪽 부츠와 활이 프레임 안에 있습니다. 실루엣 x22~104, y7~119. 머리가 요청한 4등신보다 큽니다. \n\n![미라 5시 SD 도트](../assets/mira-sd128-20261130.png)"
+  }
+}
