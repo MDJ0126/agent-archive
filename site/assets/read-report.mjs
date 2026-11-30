@@ -6,13 +6,6 @@ try {
   const source = reportMarkdownURL(new URL(location.href).searchParams.get('report'));
   const response = await fetch(source, {cache: 'no-cache'});
   if (!response.ok) throw new Error(`Report HTTP ${response.status}`);
-  const project = source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1];
-  fetch(new URL('./project-registry.json', import.meta.url))
-    .then(response => response.ok ? response.json() : {})
-    .then(registry => {
-      const info = registry[project];
-      if (info) title.prepend(projectIcon(info,info.name));
-    }).catch(() => {});
   const markdown = await response.text();
   const sections = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(markdown);
   if (!sections) throw new Error('Report metadata missing');
@@ -33,6 +26,13 @@ try {
   title.textContent = /^title:\s*(.+)$/m.exec(sections[1])?.[1].trim() || '보고서';
   document.title = title.textContent + ' · 에이전트 아카이브';
   document.querySelector('#report-body').replaceChildren(template.content);
+  const project = source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1];
+  fetch(new URL('./project-registry.json', import.meta.url))
+    .then(response => response.ok ? response.json() : {})
+    .then(registry => {
+      const info = registry[project];
+      if (info) title.prepend(projectIcon(info,info.name));
+    }).catch(() => {});
   const original = document.querySelector('#report-source');
   original.href = source.href;
   original.hidden = false;
