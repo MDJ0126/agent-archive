@@ -1,0 +1,13 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "remaining": "Windows WebView2에서 기본 브라우저가 열리는 실제 동작은 미확인입니다.",
+    "outcome": "캠프 가디언 main ba32d4d2 푸시 완료. 동시 생성된 UI 가이드 HTML도 같은 커밋에 포함됐습니다.",
+    "kind": "result",
+    "title": "캐릭터 제작 페이지 PixelLab 문서 버튼 추가",
+    "state": "complete",
+    "project": "dotaction",
+    "verification": "로컬 브라우저에서 버튼 1개, 새 탭의 문서 주소, 기존 필터 선택 유지 확인. \n\n![PixelLab 문서 버튼](../assets/pixellab-docs-button-20261130.png)",
+    "summary": "제작대 탭 오른쪽에서 PixelLab 공식 문서를 새 브라우저 탭으로 엽니다."
+  }
+}
