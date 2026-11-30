@@ -21,7 +21,16 @@ export async function publishTrackerRecord(root,site,post,projects) {
   if (records.length && records.every(entry => typeof entry === 'string' || typeof entry?.path === 'string')) {
     const source = path.relative(root,post).split(path.sep).join('/');
     const input = records.filter(entry => (typeof entry === 'string' ? entry : entry.path) !== source);
-    await writeFile(index,JSON.stringify([{path:source,title:meta.title,date:meta.date},...input],null,2)+'\n');
+    const next = [{path:source,title:meta.title,date:meta.date},...input];
+    const counts = new Map();
+    const summary = next.filter(entry => typeof entry === 'object').sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(entry => {
+      const project = entry.path.split('/')[1];
+      const count = (counts.get(project) || 0) + 1;
+      counts.set(project,count);
+      return count <= 20;
+    });
+    await writeFile(index,JSON.stringify(next,null,2)+'\n');
+    await writeFile(path.join(root,'tracker-summary.json'),JSON.stringify(summary,null,2)+'\n');
     return;
   }
   await writeFile(index,JSON.stringify([record,...records.filter(row=>row.href!==record.href && !(meta.issue && row.ticket===record.ticket && row.project===record.project))])+'\n');

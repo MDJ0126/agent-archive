@@ -4,20 +4,43 @@ const board = document.querySelector('#project-reports');
 const nav = document.querySelector('#project-nav');
 const title = document.querySelector('#project-title');
 try {
-  const url = new URL(document.querySelector('script[data-records-url]').dataset.recordsUrl, import.meta.url);
-  const response = await fetch(url);
-  if (!response.ok) throw new Error('Report list unavailable');
-  const local = await response.json();
-  const remote = await fetchReportRecords(local).catch(() => []);
+  const labelsURL = new URL('./project-registry.json', import.meta.url);
+  const [registry, recent] = await Promise.all([
+    fetch(labelsURL).then(response => response.ok ? response.json() : {}),
+    fetchReportRecords([], 'tracker-summary.json'),
+  ]);
+  const decorate = reports => mergeReportRecords([],reports).map(report => ({
+    ...report, projectName: registry[report.project]?.name || report.project,
+  }));
   const projects = new Map();
-  for (const report of mergeReportRecords(local, remote)) {
+  for (const report of decorate(recent)) {
     if (!projects.has(report.project)) projects.set(report.project, []);
     projects.get(report.project).push(report);
   }
-
+  const expanded = new Map();
+  let allReports;
+  const more = document.querySelector('#report-more');
+  more.addEventListener('click', async () => {
+    const project = title.dataset.project;
+    more.disabled = true;
+    try {
+      allReports ||= fetchReportRecords().then(decorate);
+      expanded.set(project, (await allReports).filter(report => report.project === project));
+      show(title.dataset.project);
+    } catch {
+      allReports = undefined;
+      more.textContent = '다시 불러오기';
+    } finally {
+      more.disabled = false;
+    }
+  });
   const buttons = new Map();
   function show(project) {
-    const reports = projects.get(project) || projects.values().next().value || [];
+    const id = projects.has(project) ? project : projects.keys().next().value;
+    const reports = expanded.get(id) || projects.get(id) || [];
+    title.dataset.project = id || '';
+    more.hidden = !id || expanded.has(id) || reports.length < 20;
+    more.textContent = '더보기';
     title.textContent = reports[0]?.projectName || '프로젝트 보고서';
     for (const [id, button] of buttons) {
       button.classList.toggle('active', id === reports[0]?.project);
@@ -44,13 +67,6 @@ try {
     button.type = 'button';
     const label = document.createElement('span');
     label.textContent = reports[0].projectName;
-    if (reports[0].logo) {
-      const logo = document.createElement('img');
-      logo.className = 'project-logo';
-      logo.src = reports[0].logo;
-      logo.alt = '';
-      button.append(logo);
-    }
     button.append(label);
     button.addEventListener('click', () => {
       const url = new URL(location.href);

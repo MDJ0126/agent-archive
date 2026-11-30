@@ -10,5 +10,5 @@ export function trackerRecords(posts,projects,projectGroups={}){
 }
 export function trackerPage(posts,projects,projectIcon,projectGroups={}) {
   const dataVersion=createHash('sha256').update(JSON.stringify(trackerRecords(posts,projects,projectGroups))).digest('hex').slice(0,12);
-  return `<main class="tracker"><nav class="project-sidebar" aria-label="프로젝트" id="project-nav"></nav><section class="tracker-content"><div class="tracker-heading"><h1 id="project-title">프로젝트 보고서</h1></div><div id="project-reports" class="archive" aria-live="polite">보고서를 불러오는 중입니다.</div></section></main><script type="module" data-records-url="./tracker-data.json?v=${dataVersion}" src="assets/app.js?v=${appVersion}"></script>`;
+  return `<main class="tracker"><nav class="project-sidebar" aria-label="프로젝트" id="project-nav"></nav><section class="tracker-content"><div class="tracker-heading"><h1 id="project-title">프로젝트 보고서</h1></div><div id="project-reports" class="archive" aria-live="polite">보고서를 불러오는 중입니다.</div><button type="button" id="report-more" hidden>더보기</button></section></main><script type="module" data-records-url="./tracker-data.json?v=${dataVersion}" src="assets/app.js?v=${appVersion}"></script>`;
 }

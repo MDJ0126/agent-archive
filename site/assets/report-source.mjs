@@ -8,8 +8,8 @@ export function reportSourceURL(path) {
   return new URL(segments.map(encodeURIComponent).join('/'), reportRoot);
 }
 
-export async function fetchReportRecords(localRecords = []) {
-  const response = await fetch(reportSourceURL('tracker-data.json'), {cache: 'no-cache', signal: AbortSignal.timeout(5000)});
+export async function fetchReportRecords(localRecords = [], indexPath = 'tracker-data.json') {
+  const response = await fetch(reportSourceURL(indexPath), {cache: 'no-cache', signal: AbortSignal.timeout(5000)});
   if (!response.ok) throw new Error(`Report index HTTP ${response.status}`);
   const index = await response.json();
   if (Array.isArray(index) && index.every(entry => typeof entry === 'string' || typeof entry?.path === 'string')) {

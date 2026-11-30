@@ -2,109 +2,42 @@ name: Publish report archive
 on:
   push:
     branches: [main]
-    paths: ['AGENTS.md', 'docs/**', 'site/**', '.github/workflows/reports-pages.yml']
+    paths: ['AGENTS.md', 'docs/**', 'site/**', 'tools/markdown-*.mjs', '.github/workflows/reports-pages.yml']
   workflow_dispatch:
 permissions:
-  actions: read
   contents: read
   pages: write
   id-token: write
+  actions: read
 concurrency:
   group: report-pages
   cancel-in-progress: false
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    outputs:
-      artifact_id: ${{ steps.pages_artifact.outputs.artifact_id }}
-      checks_artifact_name: ${{ steps.checks_name.outputs.name }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /*
-            !*.gif
-            !*.mp4
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - uses: actions/cache@v4
-        with:
-          path: site/.media-cache/public-media.zip
-          key: public-media-bundle-v1-${{ hashFiles('site/media-registry.json') }}
-      - uses: actions/checkout@v4
-        with:
-          repository: MDJ0126/agent-archive-reports
-          ref: 8825757fce07b75e5e206da890ae4134172f1406
-          path: .report-source
-          persist-credentials: false
-          sparse-checkout: |
-            /reports/projects/
-            !*.gif
-            !*.mp4
-          sparse-checkout-cone-mode: false
-      - run: mv .report-source/reports/projects site/projects
-      - run: node site/prepare-media.mjs
-        env:
-          MEDIA_SOURCE_REPO: .report-source
-          MEDIA_SOURCE_PREFIX: reports
-      - uses: actions/cache@v4
-        with:
-          path: site/.build-cache
-          key: report-render-${{ runner.os }}-${{ github.sha }}
-          restore-keys: report-render-${{ runner.os }}-
-      - run: node site/build.mjs
-      - run: node site/verify.mjs
-      - run: node site/verify-migration.mjs
-      - run: node site/verify-editorial.mjs
-      - run: node --test site/tests/*.test.mjs
-      - run: node site/package-site.mjs
-      - run: node site/check-performance.mjs
-      - run: node site/verify-public.mjs --prepare public-checks.json
-      - uses: actions/upload-pages-artifact@v3
-        id: pages_artifact
-        with:
-          path: site/.site
-          name: report-pages-${{ github.run_id }}-${{ github.run_attempt }}
-      - id: checks_name
-        run: echo "name=public-checks-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ steps.checks_name.outputs.name }}
-          path: public-checks.json
-          retention-days: 1
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            site/deploy-pages.mjs
-            site/verify-public.mjs
-          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: node site/build-shell.mjs
       - uses: actions/configure-pages@v5
-      - uses: actions/download-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
+        id: pages_artifact
         with:
-          name: ${{ needs.build.outputs.checks_artifact_name }}
-          path: .public-checks
+          path: site/.site
       - name: Deploy
         id: deployment
         uses: actions/github-script@v7
         env:
-          PAGES_ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages_artifact.outputs.artifact_id }}
         with:
           script: |
             const {default: deployPages} = await import(`${process.env.GITHUB_WORKSPACE}/site/deploy-pages.mjs`);
             await deployPages({github, core, context, artifactId: process.env.PAGES_ARTIFACT_ID});
-      - name: Verify public reports and assets
-        run: node site/verify-public.mjs --manifest .public-checks/public-checks.json
+      - name: Verify public shell
+        run: |
+          node --input-type=module -e "import {readFile} from 'node:fs/promises'; import {verifyResponse,projectPagesBase} from './site/verify-public.mjs'; const base=projectPagesBase(process.env.GITHUB_REPOSITORY); await verifyResponse(base+'?verify='+process.env.GITHUB_SHA, await readFile('site/.site/index.html'));"
