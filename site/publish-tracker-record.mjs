@@ -32,8 +32,8 @@ export async function publishTrackerRecord(root,site,post,projects) {
     });
     await writeFile(index,JSON.stringify(next,null,2)+'\n');
     await writeFile(path.join(root,'tracker-summary.json'),JSON.stringify(summary,null,2)+'\n');
-    await writeFile(path.join(root,'tracker-activity.json'),JSON.stringify(countReportActivity(next))+'\n');
+    await writeFile(path.join(root,'tracker-activity.json'),JSON.stringify(countReportActivity(next),null,2)+'\n');
     return;
   }
-  await writeFile(index,JSON.stringify([record,...records.filter(row=>row.href!==record.href && !(meta.issue && row.ticket===record.ticket && row.project===record.project))])+'\n');
+  await writeFile(index,JSON.stringify([record,...records.filter(row=>row.href!==record.href && !(meta.issue && row.ticket===record.ticket && row.project===record.project))],null,2)+'\n');
 }
