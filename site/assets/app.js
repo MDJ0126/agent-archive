@@ -1,4 +1,4 @@
-import {fetchReportRecords,mergeReportRecords} from './report-source.mjs';
+import {fetchReportRecords,mergeReportRecords,reportSourceURL} from './report-source.mjs';
 
 const board = document.querySelector('#project-reports');
 const nav = document.querySelector('#project-nav');
@@ -67,6 +67,20 @@ try {
     button.type = 'button';
     const label = document.createElement('span');
     label.textContent = reports[0].projectName;
+    const logo = registry[project]?.logo;
+    if (logo) {
+      const icon = document.createElement('img');
+      icon.className = 'project-logo';
+      icon.alt = '';
+      icon.src = logo.startsWith('projects/') ? reportSourceURL(logo).href : logo;
+      button.append(icon);
+    } else {
+      const fallback = document.createElement('span');
+      fallback.className = 'project-fallback';
+      fallback.setAttribute('aria-hidden', 'true');
+      fallback.textContent = reports[0].projectName.slice(0, 1);
+      button.append(fallback);
+    }
     button.append(label);
     button.addEventListener('click', () => {
       const url = new URL(location.href);
