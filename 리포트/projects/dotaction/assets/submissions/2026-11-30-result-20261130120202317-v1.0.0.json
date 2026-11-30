@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "도트 라이브러리 버튼에 노란 폴더 적용",
+    "summary": "도트 라이브러리 열기 버튼에 폴더 트리의 노란 폴더 아이콘을 사용합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "기존 폴더 아이콘 스타일을 재사용했습니다. 프로젝트 커밋 4cb77c43을 main에 푸시했습니다.",
+    "verification": "Chrome 로컬 대시보드에서 노란 아이콘 표시와 버튼 클릭 후 라이브러리 열기를 확인했습니다. ![노란 폴더](../assets/dot-library-yellow-folder-20261130.png)",
+    "remaining": "WebView2 및 Pages 배포 미확인.",
+    "outcome": "버튼과 폴더 트리의 아이콘이 일치합니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
