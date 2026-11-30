@@ -1,0 +1,13 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "state": "partial",
+    "title": "PixelLab 생성·편집을 프로젝트 MCP로 통일",
+    "summary": "캠프 가디언 프로젝트 MCP를 등록하고 직접 작업과 제작대 서브에이전트의 모든 PixelLab 생성·편집이 MCP를 사용하도록 지침을 변경했습니다.",
+    "outcome": "프로젝트 main e6eafc9c 푸시 완료.",
+    "verification": "Codex CLI에서 프로젝트 PixelLab MCP 설정을 인식했고 Node 실행기 구문 및 실제 MCP 연결과 도구 141개를 확인했습니다. 생성 요청은 보내지 않았습니다.",
+    "remaining": "제작대 서브에이전트의 실제 MCP 제출 및 결과 등록은 아직 검증하지 않았습니다."
+  }
+}
