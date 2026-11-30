@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "확대 이미지 우클릭 드래그",
+    "summary": "확대된 이미지에서 오른쪽 버튼으로 화면을 이동할 수 있습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "확대 이미지에서 우클릭 메뉴를 억제하고 오른쪽 버튼을 이동 입력으로 추가했습니다. 프로젝트 커밋 dadcb9f5에 동시 생성된 대시보드 HTML 갱신도 포함됐습니다.",
+    "verification": "Chrome 로컬 대시보드에서 우클릭 드래그, 기존 휠 버튼, 기본 크기의 우클릭 메뉴를 확인했습니다. ![우클릭 드래그](../assets/bram-right-drag-20261130.gif)",
+    "remaining": "WebView2 및 Pages 배포 미확인.",
+    "outcome": "휠 버튼과 오른쪽 버튼으로 확대 이미지를 드래그할 수 있습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
