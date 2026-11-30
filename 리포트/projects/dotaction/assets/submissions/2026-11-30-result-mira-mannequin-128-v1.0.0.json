@@ -1,0 +1,13 @@
+{
+  "report": {
+    "actual": "PixelLab edit-images-v2, Edit images (Pro), edit_with_text, 작업 cd32b4fa-0d3c-4fb8-99a0-1161baca9aa4. 10회 차감, 잔량 1,539 / 2,000회.",
+    "outcome": "캠프 가디언 main 7e79d971 푸시 완료.",
+    "title": "미라 5시 마네킹 기준 128px 도트 제작",
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "verification": "투명 128×128, 전신과 활 확인. 입력 마네킹과 결과의 접지 y115 일치, 최상단 y17→16. 정확한 관절별 위치는 미실측입니다. \n\n![미라 마네킹 기준 도트](../assets/mira-mannequin-128-20261130.png)",
+    "summary": "128px 여성 기본 5시 마네킹을 체형 원본으로, 미라 512px 장비 이미지를 복식 참조로 사용했습니다.",
+    "state": "complete"
+  }
+}
