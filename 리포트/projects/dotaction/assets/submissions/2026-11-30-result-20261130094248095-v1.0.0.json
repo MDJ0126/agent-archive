@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "확대 이미지 좌클릭 드래그",
+    "summary": "확대된 이미지의 이동 입력을 왼쪽 버튼으로 변경했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "직전 우클릭 드래그를 좌클릭 드래그로 변경하고 우클릭 메뉴 동작을 복원했습니다. 커밋 63b2d89d를 main에 푸시했습니다.",
+    "verification": "Chrome 로컬 대시보드에서 브람 이미지를 확대해 왼쪽 버튼으로 이동하고, 기존 휠 버튼과 기본 크기 우클릭 메뉴를 확인했습니다. ![좌클릭 드래그](../assets/bram-left-drag-20261130.gif)",
+    "remaining": "WebView2 및 Pages 배포 미확인.",
+    "outcome": "확대 이미지에서 왼쪽 버튼과 휠 버튼으로 화면을 옮길 수 있습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
