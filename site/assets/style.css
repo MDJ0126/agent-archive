@@ -52,6 +52,7 @@
 
 #report-search{max-width:100%;width:14rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit}#report-search:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:540px){.tracker-heading:has(#report-search){flex-wrap:wrap;gap:.65rem}#report-search{width:100%}}
 
+html:has(#page-loading){overflow:hidden}
 .page-loading{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;background:var(--paper,#fff);color:var(--ink,#172030);font-size:.9rem}
 .page-loading-spinner{width:2rem;height:2rem;border:2px solid var(--line,#d7dce5);border-top-color:currentColor;border-radius:50%;animation:page-loading-spin .8s linear infinite}
 @keyframes page-loading-spin{to{transform:rotate(360deg)}}
