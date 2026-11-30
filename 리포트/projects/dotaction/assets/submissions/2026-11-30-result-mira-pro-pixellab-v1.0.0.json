@@ -1,0 +1,13 @@
+{
+  "report": {
+    "actual": "PixelLab POST /v2/edit-images-v2, edit_with_text, Edit images (Pro), 작업 6af39de8-98b2-4034-86f2-3b25bbdc5ce9. 10회 차감, 잔량 1,569 / 2,000회.",
+    "schemaVersion": 2,
+    "summary": "루아 도트와 미라 장비 참조로 256px 투명 도트를 한 장 만들었습니다.",
+    "title": "미라 5시 장비 도트 Pro 재제작",
+    "kind": "result",
+    "state": "complete",
+    "project": "dotaction",
+    "verification": "눈매, 깃 핀, 활 외곽, 화살통 확인. 활시위가 뚜렷하지 않고 원본보다 망토가 깁니다. \n\n![미라 5시 Pro 도트](../assets/mira-pro-pixellab-20261130.png)",
+    "outcome": "캠프 가디언 main b7354b20 푸시 완료."
+  }
+}
