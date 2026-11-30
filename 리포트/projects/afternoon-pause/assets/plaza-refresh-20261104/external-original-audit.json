@@ -1,7 +1,0 @@
-{
-  "at": "2026-11-04T04:11:25.129Z",
-  "checkedFiles": 7185,
-  "filesModifiedSinceTask": [],
-  "method": "외부 원본 디렉터리의 모든 파일 mtime을 작업 시작 시각과 비교. 작업 전 원본 SHA가 없어 mtime 검사를 해시 동일성 검증으로 대체하지 않음.",
-  "originalHashesBeforeTaskAvailable": false
-}

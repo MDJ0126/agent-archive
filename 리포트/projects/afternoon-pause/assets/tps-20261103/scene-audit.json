@@ -1,9 +1,0 @@
-{
-    "mapWidth": 48,
-    "mapDepth": 38,
-    "npcCapacity": 12,
-    "npcDefault": 6,
-    "seats": 6,
-    "navMeshTriangles": 263,
-    "playerPrefab": "Assets/Prefabs/Characters/PlayerVisitor.prefab"
-}

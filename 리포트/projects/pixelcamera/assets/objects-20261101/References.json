@@ -1,8 +1,0 @@
-{
-  "at": "2026-11-01T09:32:33.405098+00:00",
-  "passed": true,
-  "scope": "Static staged scene/prefab/preset GUID resolution; required UGUI package scripts considered external dependencies",
-  "references": 886,
-  "guiProcessStarted": false,
-  "nativeUnityImport": "pending"
-}

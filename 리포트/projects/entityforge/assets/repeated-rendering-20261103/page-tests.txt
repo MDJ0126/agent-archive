@@ -1,1 +1,0 @@
-PASS: actual ForgeDrawPages source; 10,000 entries, 1023-page boundary, paired swap removal/update, pooled reenable, 7,000 randomized removals, capacity reuse; 100,000 warmed add/set/remove cycles allocated 0 managed bytes. Unity jobs/rendering/material CRC/performance NOT executed.

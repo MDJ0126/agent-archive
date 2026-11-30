@@ -1,6 +1,6 @@
-리포트/assets/imports/** -text
-리포트/originals/** -text
-리포트/projects/*/assets/imports/** -text
-리포트/projects/*/originals/** -text
-리포트/projects/*/editorial-originals/** -text
-리포트/projects/*/posts/*.md text eol=lf
+site/assets/imports/** -text
+site/originals/** -text
+site/projects/*/assets/imports/** -text
+site/projects/*/originals/** -text
+site/projects/*/editorial-originals/** -text
+site/projects/*/posts/*.md text eol=lf

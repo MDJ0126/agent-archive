@@ -1,4 +1,0 @@
-Music: Cipher - Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/
-Source: https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100844
-Changes: 60-second excerpt, loudness normalization, fades. Promotional use only; not included in the Unity asset.
-Footage: actual native Unity captures from 2026-11-02 and new Linear foliage rendering on 2026-11-04. 12 fps foliage source is an artistic capture rate, not a performance claim.

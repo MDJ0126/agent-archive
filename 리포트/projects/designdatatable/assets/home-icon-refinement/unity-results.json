@@ -1,9 +1,0 @@
-{
-  "passed": 62,
-  "failures": [],
-  "utc": "2026-10-31T11:08:17.6490969Z",
-  "desktopControlUsed": false,
-  "nativeRibbonScreenshot": false,
-  "affinity": "doctor/status ECONNREFUSED",
-  "unaffectedTiles": 88
-}

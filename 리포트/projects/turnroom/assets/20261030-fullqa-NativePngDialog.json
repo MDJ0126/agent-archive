@@ -1,7 +1,0 @@
-{
-  "passed": true,
-  "completedAt": "2026-10-30T05:25:44.4919936+09:00",
-  "actualMouseAndKeyboard": true,
-  "expected": "Saved PNG exists; picker owner receives focus and all previously visible studios stay above Unity main",
-  "file": "Assets/TurnRoom/Pixora/Exports/NativeDialogQA-FocusFixed.png"
-}

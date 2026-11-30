@@ -1,8 +1,0 @@
-{
-  "errors": 0,
-  "warnings": 0,
-  "elapsedSeconds": 56.97,
-  "log": "WorkFiles/Temp/ExcelParityContinue/build-clean-final.log",
-  "commentFix": "Removed blank lines that split four XML documentation summary blocks in WindowFrame.Focus.cs and WindowFrame.Restack.cs.",
-  "qualification": "Standalone full C# compilation; actual Unity execution evidence is in engine-checks.json and insert-checks.json."
-}

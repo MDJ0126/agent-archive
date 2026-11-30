@@ -1,8 +1,0 @@
-{
-    "at": "2026-11-04T00:12:39.0223939+09:00",
-    "unityVersion": "6000.0.83f1",
-    "passed": true,
-    "errors": 0,
-    "failure": "",
-    "test": "Actual Unity AddComponent, Awake/native ClearCorners, disable-enable, destroy; no scene/play-mode/window changes"
-}

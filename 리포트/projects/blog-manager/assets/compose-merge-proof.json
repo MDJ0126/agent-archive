@@ -1,8 +1,0 @@
-{
-  "at": "2026-11-08T07:55:02.329Z",
-  "backedUpConflicts": 17,
-  "unchangedSourceFiles": 2375,
-  "retainedCatalogUnion": 1284,
-  "missing": 0,
-  "verification": "PASS: 1284 Markdown/HTML pairs, 43902 local links, project-scoped folders, legacy redirect targets, all project/type filters, combined project+type+version search, empty/reset, example removal and PNG logos. Browser layout not tested."
-}

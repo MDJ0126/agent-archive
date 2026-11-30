@@ -1,9 +1,0 @@
-{
-  "passed": 19,
-  "errors": [],
-  "utc": "2026-10-31T10:50:09.7240992Z",
-  "retiredLogoDeleted": true,
-  "nativeVisualVerified": false,
-  "desktopControlUsed": false,
-  "affinityCli": "ECONNREFUSED; no GUI fallback"
-}

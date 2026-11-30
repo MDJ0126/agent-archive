@@ -10,15 +10,15 @@
 !.github/workflows/report-intake.yml
 !.github/ISSUE_TEMPLATE/
 !.github/ISSUE_TEMPLATE/tracefolio.md
-!리포트/
-!리포트/**
-리포트/.site/
-리포트/.build-cache/
-리포트/.media-cache/
-리포트/.package-stats.json
-리포트/.build-metrics.json
-리포트/.public-site/
-리포트/access/.wrangler/
+!site/
+!site/**
+site/.site/
+site/.build-cache/
+site/.media-cache/
+site/.package-stats.json
+site/.build-metrics.json
+site/.public-site/
+site/access/.wrangler/
 !tools/
 !tools/skills/
 !tools/skills/**
@@ -31,3 +31,6 @@ tools/affinity-cli/*.local.json
 
 # Local TTS test samples
 /.private-snsmanager/output/tts-lab/
+
+/site/projects/
+/.report-source/

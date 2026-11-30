@@ -1,7 +1,0 @@
-{
-  "passed": true,
-  "completedAt": "2026-10-30T04:54:11.9838636+09:00",
-  "expected": "Only Pixora minimizes and restores through a shared list placed over DataTable",
-  "listOcclusionGuardPassed": true,
-  "actualMouseClicks": 2
-}

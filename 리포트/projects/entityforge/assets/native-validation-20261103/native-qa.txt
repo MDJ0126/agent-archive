@@ -1,1 +1,0 @@
-PASS 2026-11-03T04:23:45.3566296Z proxy/motion, unchanged transform, visibility, fallback, register/unregister/reuse, dead source, lifetime, movement, non-instanced draw

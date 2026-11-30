@@ -1,1 +1,0 @@
-PASS: ramp 12->72->600, capacity/burst, traffic retirement/conservation, rain timing/lifetime, pause/restart, actual DispatchActor.Evaluate moves >5 units in 1s using math stubs. Unity lifecycle/rendering/physics NOT executed.

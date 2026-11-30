@@ -2,7 +2,7 @@ name: Publish report archive
 on:
   push:
     branches: [main]
-    paths: ['AGENTS.md', 'docs/**', '리포트/**', '.github/workflows/reports-pages.yml']
+    paths: ['AGENTS.md', 'docs/**', 'site/**', '.github/workflows/reports-pages.yml']
   workflow_dispatch:
 permissions:
   actions: read
@@ -33,26 +33,41 @@ jobs:
           node-version: '24'
       - uses: actions/cache@v4
         with:
-          path: 리포트/.media-cache/public-media.zip
-          key: public-media-bundle-v1-${{ hashFiles('리포트/media-registry.json') }}
-      - run: node 리포트/prepare-media.mjs
+          path: site/.media-cache/public-media.zip
+          key: public-media-bundle-v1-${{ hashFiles('site/media-registry.json') }}
+      - uses: actions/checkout@v4
+        with:
+          repository: MDJ0126/agent-archive-reports
+          ref: 8825757fce07b75e5e206da890ae4134172f1406
+          path: .report-source
+          persist-credentials: false
+          sparse-checkout: |
+            /reports/projects/
+            !*.gif
+            !*.mp4
+          sparse-checkout-cone-mode: false
+      - run: mv .report-source/reports/projects site/projects
+      - run: node site/prepare-media.mjs
+        env:
+          MEDIA_SOURCE_REPO: .report-source
+          MEDIA_SOURCE_PREFIX: reports
       - uses: actions/cache@v4
         with:
-          path: 리포트/.build-cache
+          path: site/.build-cache
           key: report-render-${{ runner.os }}-${{ github.sha }}
           restore-keys: report-render-${{ runner.os }}-
-      - run: node 리포트/build.mjs
-      - run: node 리포트/verify.mjs
-      - run: node 리포트/verify-migration.mjs
-      - run: node 리포트/verify-editorial.mjs
-      - run: node --test 리포트/tests/*.test.mjs
-      - run: node 리포트/package-site.mjs
-      - run: node 리포트/check-performance.mjs
-      - run: node 리포트/verify-public.mjs --prepare public-checks.json
+      - run: node site/build.mjs
+      - run: node site/verify.mjs
+      - run: node site/verify-migration.mjs
+      - run: node site/verify-editorial.mjs
+      - run: node --test site/tests/*.test.mjs
+      - run: node site/package-site.mjs
+      - run: node site/check-performance.mjs
+      - run: node site/verify-public.mjs --prepare public-checks.json
       - uses: actions/upload-pages-artifact@v3
         id: pages_artifact
         with:
-          path: 리포트/.site
+          path: site/.site
           name: report-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - id: checks_name
         run: echo "name=public-checks-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
@@ -71,8 +86,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            리포트/deploy-pages.mjs
-            리포트/verify-public.mjs
+            site/deploy-pages.mjs
+            site/verify-public.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -89,7 +104,7 @@ jobs:
           PAGES_ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
         with:
           script: |
-            const {default: deployPages} = await import(`${process.env.GITHUB_WORKSPACE}/리포트/deploy-pages.mjs`);
+            const {default: deployPages} = await import(`${process.env.GITHUB_WORKSPACE}/site/deploy-pages.mjs`);
             await deployPages({github, core, context, artifactId: process.env.PAGES_ARTIFACT_ID});
       - name: Verify public reports and assets
-        run: node 리포트/verify-public.mjs --manifest .public-checks/public-checks.json
+        run: node site/verify-public.mjs --manifest .public-checks/public-checks.json
