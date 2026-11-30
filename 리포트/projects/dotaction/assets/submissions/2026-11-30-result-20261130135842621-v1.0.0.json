@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "오르카 대기 도트 브람 비율 참조 실험",
+    "summary": "PixelLab에서 오르카 대기 도트의 구도와 비율을 조정한 128px 후보를 생성했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "Pro Flash 참조 편집 1회, 작업 ID 4074eb86-4ae6-4b81-ac21-9c210d3b9e6f. 제작 이력 등록, 프로젝트 로컬 커밋 32cdd380.",
+    "verification": "알파 128 이상 기준 브람 y15–117, 기존 오르카 y15–116, 새 후보 y13–116. 6회 차감, 잔량 1486/2000회.",
+    "remaining": "키 차이 미충족. 시도 1회 결과를 후보로 보존. 프로젝트 main 푸시 미승인.",
+    "outcome": "오르카의 자세와 색은 유지됐지만 브람이 조금 더 커 보이는 목표는 충족하지 못했습니다.\n\n![128px 생성 후보](../assets/orca-bram-proportion-4074eb86.png)",
+    "proposedTime": "약 1~9분",
+    "actualTime": "작업 시작 후 약 92초에 보고서 작성",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
