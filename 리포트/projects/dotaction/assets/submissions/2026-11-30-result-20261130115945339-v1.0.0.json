@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "도트 라이브러리 열기 버튼의 폴더 아이콘",
+    "summary": "도트 라이브러리 열기 버튼 왼쪽에 폴더 아이콘을 추가했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "파일 메뉴에서 쓰는 폴더 모양의 15px 아이콘을 버튼에 추가했습니다. c68f70fd를 프로젝트 main에 푸시했습니다.",
+    "verification": "Chrome 로컬 대시보드에서 아이콘 표시와 클릭 후 도트 라이브러리 모달이 열리는 것을 확인했습니다. ![폴더 아이콘](../assets/dot-library-folder-icon-20261130.png)",
+    "remaining": "WebView2 및 Pages 배포 미확인.",
+    "outcome": "제작대의 도트 라이브러리 버튼에 폴더 아이콘과 기존 문구가 함께 표시됩니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
