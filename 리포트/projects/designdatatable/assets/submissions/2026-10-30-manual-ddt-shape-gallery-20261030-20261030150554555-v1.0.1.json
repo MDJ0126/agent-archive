@@ -1,0 +1,89 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "designdatatable",
+    "kind": "manual",
+    "title": "도형 목록 스크롤 박스 누락 보완",
+    "summary": "누락된 실제 도형 썸네일 목록과 도형 변경 검색 갤러리를 연결합니다. GUI는 실행하지 않습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "",
+    "remaining": "실제 도형 목록 표시·스크롤·검색·선택과 최신 UI 캡처 확인이 남았습니다.",
+    "outcome": "코드 구현·컴파일 및 CLI584개 통과. 실제 GUI는 사용자 요청에 따라 실행하지 않았습니다.",
+    "proposedTime": "5–10분",
+    "actualTime": "구현·CLI 검증 11분34초 · 2026-10-31 00:05:04 KST. 실제 GUI 확인은 미완료.",
+    "xerjEvidence": "XERJ SetShapePreset 검색으로 개체 편집·도형 렌더러 정의를 찾고 현재 소스로 대조했습니다.",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "사용",
+    "type": "작업 메뉴얼",
+    "manualId": "ddt-shape-gallery-20261030",
+    "round": 1,
+    "phase": "initial",
+    "execution": "sequential",
+    "manualState": "blocked",
+    "goal": "도형 서식에서 도형 프리셋을 스크롤·검색하고 선택 도형을 교체합니다.",
+    "completionCriteria": "목록·검색 연결, 원본 속성 보존 및 저장/Undo CLI 검증, 이후 허용 시 실제 UI 스크롤·클릭 확인.",
+    "previousManual": "projects/designdatatable/reports/2026-10-30-manual-20261030145920477-v1.0.0.html",
+    "relatedDiscussions": [],
+    "tasks": [
+      {
+        "id": "T01",
+        "order": 1,
+        "title": "도형 프리셋 갤러리 구현과 검증",
+        "action": "인라인 썸네일 스크롤·검색 팝업·기하 교체 API를 연결하고 전체 프리셋을 검증합니다.",
+        "expected": "선택 도형만 교체하고 위치·텍스트·색상·식별자 및 Undo/Redo가 유지됩니다.",
+        "qa": "CLI 컴파일·전체 프리셋 XML 보존·저장·재열기 검사. 화면 제어 허용 후 실제 목록 스크롤·검색·선택 확인.",
+        "dependsOn": [],
+        "status": "blocked",
+        "revision": 1,
+        "result": "컴파일 및187개 프리셋 관련584개 CLI검사 통과. GUI 확인은 화면 중단 요청으로 보류."
+      }
+    ],
+    "focusTasks": [
+      "T01"
+    ],
+    "scopeChange": "",
+    "qaRuns": [
+      {
+        "id": "Q01",
+        "kind": "step",
+        "at": "2026-10-30T15:05:54.266046+00:00",
+        "summary": "화면 없는 백엔드·직렬화 검사.",
+        "results": [
+          {
+            "taskId": "T01",
+            "revision": 1,
+            "verdict": "pass",
+            "actual": "187개 프리셋·XML/텍스트/ID 보존·Undo/Redo·패키지 재열기·잘못된 값·9개 언어 키584개 통과.",
+            "evidence": "Docs/Testing/2026-10-31/shape-gallery/ShapeGalleryDirect.txt",
+            "dependencies": {}
+          }
+        ]
+      },
+      {
+        "id": "Q02",
+        "kind": "final",
+        "at": "2026-10-30T15:05:54.266046+00:00",
+        "summary": "실제 UI 검증은 수행하지 않았습니다.",
+        "results": [
+          {
+            "taskId": "T01",
+            "revision": 1,
+            "verdict": "blocked",
+            "actual": "목록 표시·스크롤·검색·클릭 및 새 화면 캡처는 사용자 GUI중단 요청으로 미실행.",
+            "evidence": "사용자 화면 조작 중단 요청 및 Docs/Testing/2026-10-31/shape-gallery/Result.json",
+            "dependencies": {}
+          }
+        ]
+      }
+    ],
+    "state": "blocked"
+  }
+}

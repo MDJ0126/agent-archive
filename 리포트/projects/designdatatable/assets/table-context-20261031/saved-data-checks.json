@@ -1,0 +1,28 @@
+{
+  "inputValuesPreserved": true,
+  "displayPreserved": true,
+  "tables": [
+    {
+      "id": "1",
+      "name": "CoercionInputs",
+      "displayName": "CoercionInputs",
+      "ref": "A5:F10",
+      "headerRowCount": "1",
+      "totalsRowShown": "0"
+    },
+    {
+      "id": "2",
+      "name": "GameFieldExamples",
+      "displayName": "GameFieldExamples",
+      "ref": "A14:C18",
+      "headerRowCount": "1",
+      "totalsRowShown": "0"
+    }
+  ],
+  "nativeScreenVerified": false,
+  "reason": "사용자 화면 조작 금지 유지",
+  "sourceRevisionBefore": "d81f006906263f6bf98f97c905094ea3305e8429ea6651b02752b781c26857e6",
+  "sourceRevisionAfter": "5980f8eae3a06106316d5522b65960dc1f22ff5367ced23a227fccca3312fe4f",
+  "legacyAuditUnchanged": true,
+  "auditNote": "기존 감사 파일은 표가 아닌 수식 회귀 픽스처. Coercion lab 시트가 없어서 dry-run이 차단했으며 커밋하지 않음."
+}

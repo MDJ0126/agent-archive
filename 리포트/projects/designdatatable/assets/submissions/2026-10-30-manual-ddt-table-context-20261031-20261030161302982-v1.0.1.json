@@ -1,0 +1,157 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "designdatatable",
+    "kind": "manual",
+    "title": "표 서식 탭 미표시 후속 수정",
+    "summary": "EmptyStringCoercion 표 메타데이터와 단일 셀 표 생성 경로를 수정합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "",
+    "remaining": "실제 Unity 표 탭 노출, 홈 왕복과 서식 클릭, 최신 화면 캡처만 미실행. 기존 전체27개 Excel 탭 작업도 별도로 미완료 상태 유지.",
+    "outcome": "배포 샘플 실제 표 두 개 등록, 68개 표 검사와 51개 삽입 검사 통과. 실제 UI 검증 대기.",
+    "proposedTime": "10~20분",
+    "actualTime": "7분 36초, 2026-10-31 01:12:29 KST — 구현·CLI 검증 완료, 실제 화면 검증 대기",
+    "xerjEvidence": "초기 노드/권한 실패 후 숨김 백그라운드 검색 복구. ContextTable 검색 결과를 현재 소스로 확인.",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "사용",
+    "type": "작업 메뉴얼",
+    "manualId": "ddt-table-context-20261031",
+    "round": 2,
+    "phase": "followup",
+    "execution": "sequential",
+    "manualState": "blocked",
+    "goal": "샘플 표 영역 선택 시 표 디자인 탭을 제공하고 단일 셀 표 생성을 지원합니다.",
+    "completionCriteria": "두 표 메타데이터·셀/수식 보존·Undo/재열기와 실제 탭 표시 검증",
+    "previousManual": "projects/designdatatable/reports/2026-10-30-manual-20261030160724639-v1.0.0.html",
+    "relatedDiscussions": [],
+    "tasks": [
+      {
+        "id": "T01",
+        "order": 1,
+        "title": "표 메타데이터 보완",
+        "action": "공유 API의 revision 보호 dry-run 후 배포 샘플 A5:F10/A14:C18 등록. 동명 감사 픽스처는 별도 구조를 확인해 보존.",
+        "expected": "두 실제 표가 존재하고 값/수식이 보존됨",
+        "qa": "revision과 범위 입력값을 전후 비교하고 ZIP 내 표 ref를 읽어 확인",
+        "dependsOn": [],
+        "status": "done",
+        "revision": 2,
+        "result": "두 실제 표 및 값/수식/표시 결과 보존 확인"
+      },
+      {
+        "id": "T02",
+        "order": 2,
+        "title": "단일 셀 표 생성과 재진입",
+        "action": "실제 표 선택 시 디자인 탭으로 이동하고 일반 범위는 빈 행/열 경계까지 추정해 생성창 제공",
+        "expected": "A9에서 A5:F10, A16에서 A14:C18을 구분하고 Undo로 복원",
+        "qa": "빈 셀·수식·별도 표·Undo/Redo·직렬화 재열기 회귀검사",
+        "dependsOn": [
+          "T01"
+        ],
+        "status": "done",
+        "revision": 2,
+        "result": "68개 표 컨텍스트 검사와 51개 삽입 회귀 검사 통과. 빌드 0오류/기존 XML 경고 8개. 서식 표 변환 보호 유지."
+      },
+      {
+        "id": "T03",
+        "order": 3,
+        "title": "실제 화면 검증",
+        "action": "사용자 촬영 재허용 후 두 영역 선택 및 홈 왕복과 서식변경을 실제 Unity에서 확인",
+        "expected": "표 디자인 탭과 갤러리 정상 노출",
+        "qa": "실제 클릭/키보드·넓은/좁은 창·스크린샷 확인",
+        "dependsOn": [
+          "T02"
+        ],
+        "status": "blocked",
+        "revision": 1,
+        "result": "사용자 요청까지 화면 조작·촬영 금지. 실제 Unity 탭 표시/클릭 및 스크린샷 QA 미실행."
+      }
+    ],
+    "focusTasks": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "scopeChange": "동명 개발용 감사 파일이 전혀 다른 수식 픽스처임을 확인하여 보존. 배포 샘플에만 두 표를 등록하며 최초 실패한 dry-run 기록을 유지. T02 QA는 서식 표 변환 보호를 먼저 확인하도록 명확화.",
+    "qaRuns": [
+      {
+        "id": "Q01",
+        "kind": "step",
+        "at": "2026-10-30T16:12:29.585409+00:00",
+        "summary": "공유 API 저장 전후 검사",
+        "results": [
+          {
+            "taskId": "T01",
+            "revision": 2,
+            "verdict": "pass",
+            "actual": "108셀 입력 및 표시 매트릭스 동일, 두 표 ref 확인, 개발용 감사 파일 미수정",
+            "evidence": "Docs/Testing/2026-10-31/table-context/saved-data-checks.json 및 0-before/after/commit.json",
+            "dependencies": {}
+          }
+        ]
+      },
+      {
+        "id": "Q02",
+        "kind": "step",
+        "at": "2026-10-30T16:12:29.585409+00:00",
+        "summary": "첫 검사 중 기존 보호 정책에서 중단",
+        "results": [
+          {
+            "taskId": "T02",
+            "revision": 1,
+            "verdict": "fail",
+            "actual": "커스텀 서식 적용 후 범위 변환은 기존 보존 정책으로 차단. 검사의 기대값 오류.",
+            "evidence": "first-check-failure.txt 및 WorkbookTableReferences.cs의 table.convertunsupported 조건",
+            "dependencies": {
+              "T01": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "Q03",
+        "kind": "regression",
+        "at": "2026-10-30T16:12:29.585409+00:00",
+        "summary": "현재 버전 회귀검사",
+        "results": [
+          {
+            "taskId": "T02",
+            "revision": 2,
+            "verdict": "pass",
+            "actual": "68개 표 검사, 51개 삽입 회귀검사. 0빌드 오류. GUI 미실행.",
+            "evidence": "checks.txt, final-build.txt, TableContextChecks.cs; 미지원 서식 변환은 거부하고 Undo 후 기본 변환 검증",
+            "dependencies": {
+              "T01": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "Q04",
+        "kind": "step",
+        "at": "2026-10-30T16:12:29.585409+00:00",
+        "summary": "화면 검증 대기",
+        "results": [
+          {
+            "taskId": "T03",
+            "revision": 1,
+            "verdict": "blocked",
+            "actual": "화면 조작 금지 유지. 9개 언어 문서 텍스트 생성, 캡처 검증은 stale/pending 실패를 유지.",
+            "evidence": "사용자의 촬영 재허용 시까지 보류 지시와 docs-verification.txt",
+            "dependencies": {
+              "T02": 2
+            }
+          }
+        ]
+      }
+    ],
+    "state": "blocked"
+  }
+}

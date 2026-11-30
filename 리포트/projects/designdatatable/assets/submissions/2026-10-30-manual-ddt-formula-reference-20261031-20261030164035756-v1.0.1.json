@@ -1,0 +1,137 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "designdatatable",
+    "kind": "manual",
+    "title": "수식 F4 고정 참조와 참조 셀 강조",
+    "summary": "현재 WorkbookViewer에 빠진 F4 연결과 수식 참조 위치 강조를 추가합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "",
+    "remaining": "실제 Unity 키보드 F4·포커스·마우스 클릭·고정 영역·화면 밖 참조·Enter/Esc 후 상태 검증 대기. 다른 시트 강조/이동은 미지원 범위로 기록.",
+    "outcome": "F4 연결·같은 시트 참조 강조·입력줄 클릭 시 보기 이동 구현. 64개 수식 처리와 119개 회귀 검사 통과. 실제 이벤트 검증 대기.",
+    "proposedTime": "10~20분",
+    "actualTime": "11분 48초, 2026-10-31 01:40:35 KST — 구현·CLI 검증 완료, 네이티브 입력/클릭 검증 대기",
+    "xerjEvidence": "XERJ FormulaReferenceToggle 후보를 현재 소스로 확인",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "사용",
+    "type": "작업 메뉴얼",
+    "manualId": "ddt-formula-reference-20261031",
+    "round": 2,
+    "phase": "followup",
+    "execution": "sequential",
+    "manualState": "qa",
+    "goal": "수식 입력줄·셀 편집의 F4 참조 순환과 참조 위치 시각화",
+    "completionCriteria": "기본·혼합·시트명·범위·문자열 예외 검사, 빌드, 실제 Unity 키보드·클릭 검증",
+    "previousManual": "projects/designdatatable/reports/2026-10-30-manual-20261030163234832-v1.0.0.html",
+    "relatedDiscussions": [],
+    "tasks": [
+      {
+        "id": "T01",
+        "order": 1,
+        "title": "참조 해석과 F4 연결",
+        "action": "수식 입력줄과 셀 편집의 F4 이벤트를 초안·복구 상태와 연결하고 문자열/시트명 오인식을 제외",
+        "expected": "B7→$B$7→B$7→$B7→B7, 편집 초안만 변경",
+        "qa": "기본/혼합/범위/선택/함수/문자열/시트명/한계 주소 반복 검사",
+        "dependsOn": [],
+        "status": "done",
+        "revision": 1,
+        "result": "64개 수식 처리·초안 반영 모델·Undo/Redo·재열기 검사 통과. 정확한 셀만 변경, 참조 대상은 보존."
+      },
+      {
+        "id": "T02",
+        "order": 2,
+        "title": "참조 셀 강조와 위치 표시",
+        "action": "편집 중 같은 시트 참조 셀·범위를 색상 윤곽선으로 표시하고 수식 참조 클릭 시 뷰를 이동",
+        "expected": "C7 편집 대상을 유지하면서 B7 위치를 표시, 값 수정 없음",
+        "qa": "참조 토큰 범위·시트 구분·뷰 대상 판정·캐시 및 빌드 회귀 검사",
+        "dependsOn": [
+          "T01"
+        ],
+        "status": "qa",
+        "revision": 1,
+        "result": "같은 시트 참조 윤곽선과 입력줄 클릭 시 위치 표시 코드 연결·빌드 완료. 토큰 좌표/시트 판정은 통과. 실제 화면·클릭은 미실행."
+      },
+      {
+        "id": "T03",
+        "order": 3,
+        "title": "실제 입력 및 문서 검증",
+        "action": "사용자 촬영 재허용 후 F4 반복·마우스 선택·Enter/Esc·Undo를 실제 Unity에서 확인",
+        "expected": "실제 키보드와 강조 화면 정상",
+        "qa": "수식 입력줄 및 F2 셀 편집, 고정 영역/화면 밖 참조와 캡처",
+        "dependsOn": [
+          "T02"
+        ],
+        "status": "pending",
+        "revision": 1,
+        "result": "사용자가 컴퓨터 사용을 마친 뒤 촬영 요청할 때까지 화면 조작 금지. 9개 언어 문서 텍스트 갱신, 캡처 검증은 stale/pending 실패 유지."
+      }
+    ],
+    "focusTasks": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "scopeChange": "",
+    "qaRuns": [
+      {
+        "id": "Q01",
+        "kind": "step",
+        "at": "2026-10-30T16:40:35.600607+00:00",
+        "summary": "수식 참조 처리·저장 모델",
+        "results": [
+          {
+            "taskId": "T01",
+            "revision": 1,
+            "verdict": "pass",
+            "actual": "64개 수식 참조 단언 통과. 범위 선택 네 번 순환·시트명·한계 주소·문자열·Undo/Redo·재열기 포함. 네이티브 키 이벤트는 별도 미실행.",
+            "evidence": "checks-final.txt 및 FormulaReferenceChecks.cs, build-final.txt",
+            "dependencies": {}
+          }
+        ]
+      },
+      {
+        "id": "Q02",
+        "kind": "regression",
+        "at": "2026-10-30T16:40:35.600607+00:00",
+        "summary": "기존 표와 삽입 경로 회귀",
+        "results": [
+          {
+            "taskId": "T01",
+            "revision": 1,
+            "verdict": "pass",
+            "actual": "표68개,삽입51개 통과. 최종빌드 오류0개/기존 Templete XML 주석 경고8개.",
+            "evidence": "실행: Verification.dll --table-context 및 --insert-ribbon. build-final.txt",
+            "dependencies": {}
+          }
+        ]
+      },
+      {
+        "id": "Q03",
+        "kind": "step",
+        "at": "2026-10-30T16:40:35.600607+00:00",
+        "summary": "실제 강조·클릭 UI 미실행",
+        "results": [
+          {
+            "taskId": "T02",
+            "revision": 1,
+            "verdict": "not_run",
+            "actual": "소스 연결·컴파일과 토큰 좌표 판정은 확인. 실제 입력줄 클릭·페인트·뷰 이동·포커스 유지는 미실행.",
+            "evidence": "사용자 화면 조작 금지. TC-수식참조.md, docs-checks.json",
+            "dependencies": {
+              "T01": 1
+            }
+          }
+        ]
+      }
+    ],
+    "state": "verification"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "designdatatable",
+    "kind": "result",
+    "title": "Excel 단축키 확장 및 Unity 포커스 컨텍스트 분리",
+    "summary": "186개 바인딩을 Workbook 컨텍스트로 분리했습니다.일반 키 조합134개(예약4개 포함),문자 보호52개이며 실제 키·초점 QA는 대기입니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "Unity6.0 IShortcutContext 두 개로 문서 키와 그리드 문자 입력을 분리. Workbook의 실제 키보드/전경/최소화 상태를 확인하며 전역 Unity 프로필이나 기존 키를 재설정하지 않음. 컨텍스트 명령을 해당 Workbook의 IMGUI에서 처리하고 텍스트 입력/팝업을 우선. 일반 문자와 첫 repaint 전 빠른 입력 경로 보존. 포커스 확인은 네이티브 핸들을 캐시하며 창 앞뒤 순서를 반복 열거하거나 포커스를 강제로 바꾸지 않음. 서식·채우기·현재 영역 선택·행/열·시트·Go To·반복 찾기·파일·수식 보기·날짜/시간·End/F8를 연결. 설정과9개 언어 문서는 같은 카탈로그에서 표시/생성.\n\n| 키 | Workbook 동작 | Unity 창 |\n|---|---|---|\n| Ctrl+D / Ctrl+R | 아래/오른쪽 채우기 | 기존 복제/새로고침 유지 정책 |\n| Ctrl+B / I / U | 셀 글꼴 서식 | 기존 Unity 바인딩 유지 정책 |\n| Ctrl+P | 인쇄 미지원 안내, Unity 재생으로 전달하지 않음 | 기존 Play 유지 정책 |\n| Ctrl+Shift+P | 셀 서식 창 | 기존 Pause 유지 정책 |\n| Ctrl+G / F5 | 주소 이동 | 기존 Unity 동작 유지 정책 |\n| Ctrl+Backspace | 활성 셀 보기, 값 삭제 없음 | 기존 Unity 동작 유지 정책 |\n\n위 표는 구현한 라우팅 정책이며 실제 네이티브 전환 결과를 인증하지 않습니다.",
+    "verification": "최종2106개 매핑·컨텍스트 메타데이터·스코프 조합·지역화·편집 모델 단언 통과. 실제 단축키 키보드 전수 테스트 숫자가 아닙니다. 기존 수식64·표68·삽입51개 회귀 통과. 최종 dotnet 빌드0오류/기존 Templete XML 경고8개.9개 언어 문서 각134개 조합·지역화·링크 확인, 깨진 로컬 링크0개. [검사 요약](../assets/excel-shortcuts-20261031/catalogue-checks.json) · [실제 등록 목록](../assets/excel-shortcuts-20261031/bindings.json) · [한국어 TC](../assets/excel-shortcuts-20261031/TC-엑셀단축키.md).\n\n[Excel 공식 키 목록](https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel) · [Unity6.0 컨텍스트 등록 API](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/ShortcutManagement.ShortcutManager.RegisterContext.html).Unity6000.0.83f1 어셈블리로 컴파일했고6000.0 API/공식 참조 소스의 컨텍스트 우선순위를 확인했습니다. 패치별 실제 이벤트 동작은 미검증입니다.",
+    "remaining": "실제 Unity 창↔Workbook·팝업·텍스트·한글IME·다른 앱·최소화/복원·Play 잠금의 키보드 QA 및 캡처 미실행. 사용자 요청까지 화면 조작 금지 유지. 실제 앱 화면을 새로 캡처하지 않았으며 가짜 화면으로 대체하지 않았습니다. 기존 캡처 검증202개 stale/pending 오류는 미통과로 보존. 인쇄·하이퍼링크·빠른분석은 미지원 예약,CtrlShiftN은Workbook 안에서 Unity 새 씬 실행 방지용. CtrlShiftL 자동필터 토글·다중 시트 선택·전체 Alt KeyTip 조합·수식 밖 F4 반복은 미구현. 삽입/삭제는 행·열 단위, 선택은 편집기 범위 제한. 기본 Windows 키를 기준으로 하며 사용자 지정 Unity 프로필·다른 배열/macOS의 실제 동작은 미검증. 전체 Excel 기능 동등성이나 앞선27개 전체 탭 작업의 완료를 뜻하지 않습니다. 교훈 검토: 프로젝트 고유 키 정책을 이 메뉴얼과 카탈로그에 기록했으며 기존 전역 비간섭·실행 증거 지침을 적용, 전역 규칙 변경 없음. 로컬 HTML 생성이며 공개 배포하지 않았습니다.",
+    "outcome": "구현·빌드·CLI 검증 완료. 실제 Unity 키보드 및 초점 전환 검증은 사용자 제한으로 미실행.",
+    "proposedTime": "20~35분",
+    "actualTime": "32분 14초, 2026-10-31 02:13:09 KST — 구현·CLI 검증 완료, 실제 키보드/포커스 검증 대기",
+    "xerjEvidence": "WorkbookViewer shortcuts 검색 후보를 현재 키 처리·Unity API·현재 소스와 대조했습니다.",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "사용",
+    "type": "수정사항",
+    "state": "verification"
+  }
+}

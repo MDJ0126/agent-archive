@@ -1,0 +1,112 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "designdatatable",
+    "kind": "manual",
+    "title": "Excel 단축키와 Unity 포커스 분리",
+    "summary": "자주 사용하는 Excel 단축키를 확장하고 엑셀 창에서만 처리합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "",
+    "remaining": "구현·CLI와 실제 입력 검증 진행",
+    "outcome": "기존 키 처리와 Unity6.0 ShortcutManager 컨텍스트/우선순위 확인.",
+    "proposedTime": "20~35분",
+    "actualTime": "2026-10-31 01:40:55 KST 시작",
+    "xerjEvidence": "WorkbookViewer 단축키 후보를 현재 소스와 대조",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "사용",
+    "type": "작업 메뉴얼",
+    "manualId": "ddt-excel-shortcuts-20261031",
+    "round": 1,
+    "phase": "initial",
+    "execution": "sequential",
+    "manualState": "active",
+    "goal": "Excel 창에서는 Excel 키, Unity 창에서는 Unity 키를 유지",
+    "completionCriteria": "단축키 목록·스코프 분리·핵심 편집 명령·CLI 회귀·실제 포커스 전환 검증",
+    "previousManual": "",
+    "relatedDiscussions": [],
+    "tasks": [
+      {
+        "id": "T01",
+        "order": 1,
+        "title": "단축키 목록과 포커스 정책",
+        "action": "공식 Excel 키 목록 대조 및 Unity6.0 창 전용 컨텍스트·텍스트/그리드 분리 정의",
+        "expected": "Unity 전역 프로필을 바꾸지 않고 명령·바인딩·미지원 범위 명시",
+        "qa": "중복 바인딩·수정 여부·텍스트/그리드·초점 상태 조합 검사",
+        "dependsOn": [],
+        "status": "doing",
+        "revision": 1,
+        "result": ""
+      },
+      {
+        "id": "T02",
+        "order": 2,
+        "title": "단축키 라우팅 구현",
+        "action": "컨텍스트 등록·해제와 창 명령 이벤트 연결, native focus 보호 및 입력/팝업 우선 처리",
+        "expected": "Workbook 외 창에는 개입하지 않음, 숫자·문자 입력과 편집 명령 유지",
+        "qa": "스코프·명령 메타데이터·입력 변환 검사 및 빌드. 실제 초점 전환은 T05",
+        "dependsOn": [
+          "T01"
+        ],
+        "status": "pending",
+        "revision": 1,
+        "result": ""
+      },
+      {
+        "id": "T03",
+        "order": 3,
+        "title": "Excel 편집 명령 확장",
+        "action": "서식·채우기·선택·행열·시트·찾기·파일 기능과 기존 이동키 연결",
+        "expected": "원본 값·수식·Undo 단위와 Play/CSV 보호 유지",
+        "qa": "실제 편집 모델 명령·재열기·실패 원복 회귀 검사",
+        "dependsOn": [
+          "T02"
+        ],
+        "status": "pending",
+        "revision": 1,
+        "result": ""
+      },
+      {
+        "id": "T04",
+        "order": 4,
+        "title": "설정 안내와 문서",
+        "action": "설정에 실제 바인딩·초점 정책을 표시하고 9개 언어 안내 및 한국어 TC 갱신",
+        "expected": "지원과 미지원 및 실제 검증 대기를 구분",
+        "qa": "카탈로그/문서 일치·링크·문자열 검증, 캡처 해시 보존",
+        "dependsOn": [
+          "T03"
+        ],
+        "status": "pending",
+        "revision": 1,
+        "result": ""
+      },
+      {
+        "id": "T05",
+        "order": 5,
+        "title": "실제 입력·초점 회귀 QA",
+        "action": "화면 사용 재허용 후 Excel→Scene/Project→텍스트/팝업→다른 앱 포커스에서 실제 키 입력",
+        "expected": "Excel과 Unity 명령이 중복 또는 잘못 실행되지 않음",
+        "qa": "CtrlD/P/ShiftP/F4/B/S와 일반문자, 보호/Play/최소화·재복원 실제 확인",
+        "dependsOn": [
+          "T04"
+        ],
+        "status": "pending",
+        "revision": 1,
+        "result": "사용자 화면 조작 금지 유지"
+      }
+    ],
+    "focusTasks": [
+      "T01"
+    ],
+    "scopeChange": "",
+    "qaRuns": [],
+    "state": "progress"
+  }
+}
