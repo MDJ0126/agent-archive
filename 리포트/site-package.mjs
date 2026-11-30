@@ -8,7 +8,7 @@ export async function publicPackage(root){
  async function walk(relative){let entries;try{entries=await fs.readdir(path.join(root,relative),{withFileTypes:true});}catch(e){if(e.code==='ENOENT')return;throw e;}
   for(const entry of entries){const file=path.posix.join(relative,entry.name);if(entry.isSymbolicLink())throw new Error(`Public package symlink: ${file}`);if(entry.isDirectory())await walk(file);else candidates.set(file,(await fs.stat(path.join(root,file))).size);}
  }
- for(const entry of ['index.html','assets','reports','write']){if(entry.endsWith('.html'))candidates.set(entry,(await fs.stat(path.join(root,entry))).size);else await walk(entry);}
+ for(const entry of ['index.html','assets','reports','write','guide/relationships.html']){if(entry.endsWith('.html'))candidates.set(entry,(await fs.stat(path.join(root,entry))).size);else await walk(entry);}
  try{candidates.set('sitemap.xml',(await fs.stat(path.join(root,'sitemap.xml'))).size);}catch(e){if(e.code!=='ENOENT')throw e;}
  try{candidates.set('media-registry.json',(await fs.stat(path.join(root,'media-registry.json'))).size);}catch(e){if(e.code!=='ENOENT')throw e;}
  const projects=JSON.parse(await fs.readFile(path.join(root,'projects.json'),'utf8'));

@@ -2,7 +2,7 @@ name: Publish report archive
 on:
   push:
     branches: [main]
-    paths: ['리포트/**', '.github/workflows/reports-pages.yml']
+    paths: ['AGENTS.md', 'docs/**', '리포트/**', '.github/workflows/reports-pages.yml']
   workflow_dispatch:
 permissions:
   actions: read
