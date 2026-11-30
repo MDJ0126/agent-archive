@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "파일 메뉴 경로 복사 위치 변경",
+    "summary": "경로 복사를 탐색기에서 열기 바로 위에 배치했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "프로젝트 파일 선택창 메뉴의 경로 복사 항목 위치를 변경했습니다. 프로젝트 커밋 98099a27을 main에 푸시했습니다.",
+    "verification": "Chrome 로컬 대시보드의 도트 라이브러리에서 실제 메뉴 항목 순서를 확인했습니다. ![파일 메뉴 순서](../assets/file-menu-order-20261130.png)",
+    "remaining": "WebView2 및 Pages 배포 미확인.",
+    "outcome": "도트 라이브러리 우클릭 메뉴의 하단에 경로 복사와 탐색기에서 열기가 나란히 표시됩니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
