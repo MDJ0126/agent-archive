@@ -1,0 +1,14 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "changes": "서버가 로컬 키로 GET /balance를 호출합니다. 패널은 1분마다 갱신하고 키 미설정과 조회 실패 상태를 구분합니다.",
+    "summary": "로컬 대시보드의 마지막 푸시 아래에 PixelLab의 잔량과 총량을 표시합니다.",
+    "title": "대시보드 푸시 패널에 PixelLab 잔량 표시",
+    "state": "complete",
+    "remaining": "기존 실행 창의 서버 재시작과 공개 페이지 배포는 미확인입니다.",
+    "outcome": "캠프 가디언 main f13067f4 푸시 확인.",
+    "kind": "result",
+    "verification": "새 로컬 세션의 실제 화면에서 1,610 / 2,000회와 배치 순서를 확인했습니다. 키 미설정 응답을 검증했습니다. 생성 사용량 0회. \n\n![푸시 패널의 PixelLab 잔량](../assets/pixellab-dashboard-balance-20261130.png)",
+    "project": "dotaction"
+  }
+}
