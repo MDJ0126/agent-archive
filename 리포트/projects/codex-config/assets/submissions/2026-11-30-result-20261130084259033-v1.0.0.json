@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "codex-config",
+    "kind": "result",
+    "title": "SpriteGen Codex 스킬 설치 및 로컬 동작 검증",
+    "summary": "공식 SpriteGen 4.4.0과 전용 가상환경을 설치하고 로컬 호흡 루프 생성을 검증했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "공식 aldegad/sprite-gen 스킬과 전용 Python 가상환경 설치.",
+    "verification": "breathe 명령이 합성 입력 PNG 12장에서 12개 출력 프레임을 생성했고 해시 기준 10종의 프레임 차이를 확인했습니다. PixelLab 제출과 외부 생성 API 호출은 없었습니다.",
+    "remaining": "실제 캐릭터와 외부 영상 제공자 경로는 미검증입니다.",
+    "outcome": "사용자 Codex 스킬 폴더에서 SpriteGen CLI를 실행할 수 있습니다.",
+    "proposedTime": "착수 시 미기록",
+    "actualTime": "검증 기록 2026-11-30 17:41:59 +09:00 (KST)",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
