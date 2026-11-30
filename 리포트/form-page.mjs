@@ -1,9 +1,42 @@
-import {manualFormMarkup} from './assets/manual-form.js';
-import {TOPICS,DISCUSSION_STATES} from './assets/discussion-contract.mjs';
 import {projectOptions} from './project-tree.mjs';
-import {stageIcon} from './stage-icons.mjs';
-import {WORKFLOW,PRIORITY,SEVERITY} from './assets/report-contract.mjs';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const options=entries=>entries.map(([id,label])=>`<option value="${esc(id)}" ${id==='normal'?'selected':''}>${esc(label)}</option>`).join('');
-const field=(label,name,{required=false,area=false,hint='',value=''}={})=>`<label class="form-field">${label}${required?' <span>*</span>':''}${area?`<textarea name="${name}" rows="4" ${required?'required':''}>${esc(value)}</textarea>`:`<input name="${name}" ${required?'required':''} value="${esc(value)}">`}${hint?`<small>${hint}</small>`:''}</label>`;
-export function formPage(projects,projectGroups={}){return `<main class="composer"><a class="back" href="../index.html">← 보고서 목록</a><div class="compose-heading"><div><div class="eyebrow">NEW REPORT</div><h1>보고서 작성</h1><p>사람과 AI가 같은 항목으로 작성하고, 같은 기준으로 검증합니다.</p></div><a href="../guide/index.html">작성 가이드 ↗</a></div><form id="report-form" data-contract="discussion-v1"><section class="form-panel"><h2>01 기본 정보</h2><div class="form-grid"><label class="form-field">프로젝트 / 소항목 *<select name="project" required>${projectOptions(projects,projectGroups)}</select></label><label class="form-field">보고서 분류 *<select name="kind"><option value="result">결과 보고서</option><option value="bug">버그 보고서</option><option value="discussion">QA 토론 · 제안</option><option value="manual">작업 메뉴얼</option></select></label></div>${field('제목','title',{required:true})}${field('한 줄 요약','summary',{required:true,hint:'180자 이내. 확인한 결과와 필요한 제한을 함께 적어주세요.'})}<div class="form-grid"><label class="form-field result-only">세부 유형<select name="type">${options(['작업 결과','수정사항','검토','설정'].map(x=>[x,x]))}</select></label><label class="form-field result-only">결과 상태<select name="state">${options([['verification','검증 대기'],['progress','진행 중'],['partial','부분 완료'],['complete','완료'],['blocked','차단']])}</select></label><label class="form-field bug-only" hidden>보고 단계<select name="workflow">${options(WORKFLOW)}</select></label><label class="form-field bug-only" hidden>심각도<select name="severity">${options(SEVERITY)}</select></label><label class="form-field">우선순위<select name="priority">${options(PRIORITY)}</select></label></div><div class="form-grid">${field('작성자','reporter')}${field('담당자','assignee',{hint:'이름만 기록하며 자동으로 담당자를 지정하거나 알림을 보내지 않습니다.'})}</div></section><section class="form-panel discussion-only" hidden><h2>02 QA 연결 · 논의 분류</h2><p>원본 QA와 연결하면 보고서 상세에서 이 글과 후속 논의를 함께 볼 수 있습니다.</p><div class="form-grid"><label class="form-field">글 종류<select name="topic">${options(TOPICS)}</select></label><label class="form-field">논의 상태<select name="discussionState">${options(DISCUSSION_STATES)}</select></label></div><label class="form-field">연결할 QA 보고서<select name="relatedReport"><option value="">프로젝트 독립 제안</option></select><small>QA 토론은 원본 보고서 연결이 필수입니다. 다른 제안도 근거 보고서를 연결할 수 있습니다.</small></label><input type="hidden" name="replyTo"><div id="discussion-form-context" class="discussion-form-context" hidden></div>${field('결정 이유 · 담당자 · 후속 작업','decision',{area:true,hint:'논의 중에는 비워두세요. 채택·보류·반영 완료에는 결정 이유와 다음 작업을 기록하세요.'})}</section>${manualFormMarkup()}<section class="form-panel general-content"><h2>내용과 근거</h2>${field('현재 결과 또는 보고 내용','outcome',{required:true,area:true})}<div class="bug-only" hidden><div class="workflow-help"><div class="form-stage-key">${WORKFLOW.map(([id,name])=>`<span>${stageIcon(id,'../')}${name}</span>`).join('')}</div><small>해결·종료 단계는 수정 내용과 검증 근거가 필요합니다. 재발하면 검토 단계로 돌아갑니다.</small></div>${field('재현 환경·버전','environment',{area:true})}${field('재현 순서','steps',{area:true})}<div class="form-grid">${field('기대 동작','expected',{area:true})}${field('실제 동작','actual',{area:true})}</div>${field('확인한 원인','cause',{area:true,hint:'확인하지 못한 원인은 비워두면 미확인으로 기록합니다.'})}</div>${field('변경·수정 내용','changes',{area:true})}${field('검증 결과와 근거','verification',{area:true,hint:'완료 결과 또는 해결·종료 버그에는 반드시 필요합니다. 실행하지 않은 검사는 통과로 적지 마세요.'})}${field('남은 사항·제한','remaining',{area:true})}</section><details class="form-panel"><summary>추가 기록 · 시간과 코드 검색</summary><div class="form-grid">${field('제안 시간','proposedTime')}${field('실제 작업 시간·완료 시각','actualTime')}</div><label class="form-field">XERJ 사용<select name="xerjUsage">${options(['미사용','사용','실패'].map(x=>[x,x]))}</select></label>${field('검색 사용 근거 또는 대체 사유','xerjEvidence',{area:true})}</details><section class="form-panel submit-panel"><h2>03 검사와 등록</h2><p>등록 시 GitHub에서 최종 내용을 확인하고 제출합니다. GitHub 로그인이 필요하며, 제출된 내용은 공개됩니다. 등록 후 자동 검사·배포가 끝나면 목록에 표시됩니다.</p><label class="public-consent"><input type="checkbox" id="public-consent" required> 공개할 수 있는 내용이며 인증정보·개인 로그가 없음을 확인했습니다.</label><div id="form-errors" role="alert" hidden></div><div class="form-actions"><button type="button" id="preview-report">검사·미리보기</button><button type="button" id="save-draft">이 브라우저에 임시 저장</button><button type="button" id="load-draft">임시저장 불러오기</button><button class="primary" type="submit">GitHub에서 최종 등록 ↗</button></div><p id="form-message" role="status"></p><details id="report-preview" hidden><summary>공통 데이터·Markdown 미리보기</summary><div class="form-actions"><button type="button" id="download-json">JSON 내려받기</button><button type="button" id="copy-json">JSON 복사</button></div><h3>사람·AI 공통 JSON</h3><pre id="json-preview"></pre><h3>생성되는 게시물</h3><pre id="markdown-preview"></pre></details></section></form></main><script type="module" src="../assets/report-form.js?v=manual-1"></script>`;}
+
+export function formPage(projects, projectGroups = {}) {
+  return `<main class="composer">
+    <a class="back" href="../index.html">← 프로젝트 보고서</a>
+    <div class="compose-heading"><h1>보고서 작성</h1></div>
+    <form id="report-form">
+      <section class="form-panel">
+        <div class="form-grid">
+        <label class="form-field"><span>프로젝트 *</span>
+          <select name="project" required>${projectOptions(projects, projectGroups)}</select>
+        </label>
+        <label class="form-field"><span>제목 *</span><input name="title" maxlength="180" required></label>
+        </div>
+        <label class="form-field"><span>작업 결과 *</span><textarea name="outcome" rows="4" required></textarea></label>
+        <div class="form-grid">
+          <label class="form-field">확인한 내용<textarea name="verification" rows="2"></textarea></label>
+          <label class="form-field">남은 사항<textarea name="remaining" rows="2"></textarea></label>
+        </div>
+        <label class="form-field">미디어 근거<textarea name="media" rows="2"></textarea>
+          <small>스크린샷·GIF·영상 원본을 보관하고 접근 가능한 주소를 한 줄에 하나씩 붙여넣으세요. 직접 첨부하는 GitHub 등록 화면에서는 공개 범위를 확인하세요.</small>
+        </label>
+        <label class="public-consent"><input type="checkbox" name="verified" value="yes"> 검증 완료로 표시</label>
+      </section>
+      <section class="form-panel submit-panel">
+        <label class="public-consent"><input type="checkbox" id="public-consent" required> 보고서와 첨부 자료를 공개할 수 있습니다.</label>
+        <div id="form-errors" role="alert" hidden></div>
+        <div class="form-actions">
+          <button type="button" id="preview-report">미리보기</button>
+          <button type="button" id="save-draft">임시 저장</button>
+          <button type="button" id="load-draft">초안 불러오기</button>
+          <button class="primary" type="submit">GitHub에서 등록</button>
+        </div>
+        <p id="form-message" role="status"></p>
+        <details id="report-preview" hidden><summary>보고서 미리보기</summary>
+          <button type="button" id="download-json">JSON 다운로드</button>
+          <pre id="markdown-preview"></pre>
+        </details>
+      </section>
+    </form>
+  </main><script type="module" src="../assets/report-form.js?v=project-report-1"></script>`;
+}

@@ -38,7 +38,7 @@ export function validateReport(input,projects){
  if(JSON.stringify(r).length>(r.kind==='manual'||r.testCases?55000:35000))throw new Error('전체 내용 제한을 초과했습니다. 이전 기록을 보존하고 후속 버전으로 이어가세요.');
  return r;
 }
-export function issueBody(r){return '<!-- tracefolio:v2 -->\n\n이 보고서는 Tracefolio 공통 작성 양식으로 등록되었습니다. 단계 변경은 아래 JSON의 workflow를 수정합니다.\n\n```json\n'+JSON.stringify(r,null,2)+'\n```';}
+export function issueBody(r){return '<!-- tracefolio:v2 -->\n\n이 보고서는 Tracefolio 공통 작성 양식으로 등록되었습니다. 첨부 파일을 올렸다면 생성된 링크를 아래 JSON의 verification에 적어 주세요.\n\n```json\n'+JSON.stringify(r,null,2)+'\n```';}
 export function parseIssueBody(body){
  if(!String(body).includes('<!-- tracefolio:v2 -->'))return null;
  const match=/^```json[ \t]*\r?\n([\s\S]*?)^```[ \t]*$/m.exec(body);if(!match)throw new Error('Tracefolio JSON 블록이 없습니다.');

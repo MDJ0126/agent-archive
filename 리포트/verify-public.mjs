@@ -24,13 +24,12 @@ export async function verifyPublic({root=path.dirname(fileURLToPath(import.meta.
  base=prefix.href;
  if(manifestPath){const manifest=JSON.parse(await fs.readFile(manifestPath,'utf8'));for(const entry of manifest){const url=new URL(entry.relative,base);if(url.origin!==prefix.origin||!url.pathname.startsWith(prefix.pathname))throw new Error('Manifest target escaped site');url.searchParams.set('verify',process.env.GITHUB_SHA||String(Date.now()));await verifyResponse(url.href,{sha256:entry.sha256},{request});}console.log(`PASS: ${manifest.length} public reports/assets matched build SHA-256 manifest`);return manifest.length;}
  const site=path.join(root,'.site'),catalog=JSON.parse(await fs.readFile(path.join(root,'assets/report-catalog.json'),'utf8'));
- const projects=JSON.parse(await fs.readFile(path.join(root,'projects.json'),'utf8'));
- const reports=catalog.slice(0,5).map(r=>r.reportPath),targets=new Set(['index.html','guide/index.html','guide/global-instructions.html','guide/project-instructions.html',...Object.keys(projects).flatMap(id=>['guidelines.html','guidelines.md'].map(file=>`projects/${id}/${file}`)),...reports]);
- for(const report of reports){const html=await fs.readFile(path.join(site,report),'utf8');for(const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/g)){
+ const reports=catalog.slice(0,5).map(r=>r.reportPath),targets=new Set(['index.html','write/index.html',...reports]);
+ for(const report of ['index.html','write/index.html',...reports]){const html=await fs.readFile(path.join(site,report),'utf8');for(const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/g)){
   const url=new URL(match[1].replaceAll('&amp;','&'),new URL(report,base));
   if(url.origin!==prefix.origin||!url.pathname.startsWith(prefix.pathname))continue;
   let relative=decodeURIComponent(url.pathname.slice(prefix.pathname.length));if(!relative||relative.endsWith('/'))relative+='index.html';
-  if(/\.(?:html|md|css|js|png|webp|jpg|jpeg|gif|svg|woff2?)$/i.test(relative))targets.add(relative);
+  if(/\.(?:html|md|css|js|png|webp|jpg|jpeg|gif|mp4|webm|svg|woff2?)$/i.test(relative))targets.add(relative);
  }}
  const manifest=[];
  for(const relative of targets){const target=path.resolve(site,relative);if(!target.startsWith(path.resolve(site)+path.sep))throw new Error('public target escaped package');

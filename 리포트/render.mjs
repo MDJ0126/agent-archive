@@ -12,7 +12,7 @@ export function renderMarkdown(source,{bodyMode=false}={}){
  const parser=new Marked({gfm:true,breaks:false,renderer:{
   html({text}){return escapeHTML(text);},
   heading({tokens,depth}){if(bodyMode)depth=Math.max(2,depth);const html=this.parser.parseInline(tokens),id=`section-${++number}`;if(depth>1)toc.push({id,depth,label:html.replace(/<[^>]*>/g,'')});return `<h${depth} id="${id}">${html}</h${depth}>\n`;},
-  link({href,title,tokens}){const text=this.parser.parseInline(tokens),url=safeURL(href);if(url && /\.mp4(?:[?#]|$)/i.test(url))return `<figure><video controls preload="metadata" style="max-width:100%" src="${escapeHTML(url)}"></video><figcaption>${text}</figcaption></figure>`;return url?`<a class="report-link" href="${escapeHTML(url)}"${title?` title="${escapeHTML(title)}"`:''}>${text}</a>`:text;},
+  link({href,title,tokens}){const text=this.parser.parseInline(tokens),url=safeURL(href);if(url && /\.(?:mp4|webm)(?:[?#]|$)/i.test(url))return `<figure><video controls playsinline preload="metadata" style="max-width:100%" src="${escapeHTML(url)}"></video><figcaption>${text}</figcaption></figure>`;return url?`<a class="report-link" href="${escapeHTML(url)}"${title?` title="${escapeHTML(title)}"`:''}>${text}</a>`:text;},
   image({href,text,title}){const url=safeURL(href);return url?`<figure><img class="report-image" src="${escapeHTML(url)}" alt="${escapeHTML(text)}" loading="lazy">${text?`<figcaption>${escapeHTML(text)}</figcaption>`:''}</figure>`:`<span>${escapeHTML(text)}</span>`;},
   table(token){return `<div class="table-scroll">${Object.getPrototypeOf(this).table.call(this,token)}</div>`;}
  }});

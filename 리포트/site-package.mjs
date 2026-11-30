@@ -8,11 +8,11 @@ export async function publicPackage(root){
  async function walk(relative){let entries;try{entries=await fs.readdir(path.join(root,relative),{withFileTypes:true});}catch(e){if(e.code==='ENOENT')return;throw e;}
   for(const entry of entries){const file=path.posix.join(relative,entry.name);if(entry.isSymbolicLink())throw new Error(`Public package symlink: ${file}`);if(entry.isDirectory())await walk(file);else candidates.set(file,(await fs.stat(path.join(root,file))).size);}
  }
- for(const entry of ['index.html','assets','reports','guide','write','discussions','manuals']){if(entry.endsWith('.html'))candidates.set(entry,(await fs.stat(path.join(root,entry))).size);else await walk(entry);}
+ for(const entry of ['index.html','assets','reports','write']){if(entry.endsWith('.html'))candidates.set(entry,(await fs.stat(path.join(root,entry))).size);else await walk(entry);}
  try{candidates.set('sitemap.xml',(await fs.stat(path.join(root,'sitemap.xml'))).size);}catch(e){if(e.code!=='ENOENT')throw e;}
  try{candidates.set('media-registry.json',(await fs.stat(path.join(root,'media-registry.json'))).size);}catch(e){if(e.code!=='ENOENT')throw e;}
  const projects=JSON.parse(await fs.readFile(path.join(root,'projects.json'),'utf8'));
- for(const id of Object.keys(projects)){for(const entry of ['posts','reports','assets'])await walk(`projects/${id}/${entry}`);for(const file of ['guidelines.html','guidelines.md']){const relative=`projects/${id}/${file}`;candidates.set(relative,(await fs.stat(path.join(root,relative))).size);}}
+ for(const id of Object.keys(projects)){for(const entry of ['posts','reports','assets'])await walk(`projects/${id}/${entry}`);}
  const originalSizes=new Map(candidates);
  for(const entry of media.entries){originalSizes.set(entry.path,entry.sourceBytes);candidates.set(entry.path,entry.publicBytes);}
  const retained=new Set(),queue=[];
@@ -24,10 +24,10 @@ export async function publicPackage(root){
  function reference(raw,from){
   let value=raw.replaceAll('&amp;','&').replaceAll('&quot;','"').replace(/^\$\{prefix\}/,'');
   if(!value||value.startsWith('#')||/^(?:data|mailto|javascript|tel):/i.test(value))return;
-  if(/^https?:/i.test(value)){let u;try{u=new URL(value);}catch{return;}if(u.origin!=='https://mdj0126.github.io'||!u.pathname.startsWith('/codex-config/'))return;value=u.pathname.slice('/codex-config/'.length);from='index.html';}
+  if(/^https?:/i.test(value)){let u;try{u=new URL(value);}catch{return;}if(u.origin!=='https://mdj0126.github.io'||!/^\/(?:codex-config|agent-archive)\//.test(u.pathname))return;value=u.pathname.replace(/^\/(?:codex-config|agent-archive)\//,'');from='index.html';}
   if(value.startsWith('//')||value.includes('${'))return;
   value=value.split(/[?#]/)[0];try{value=decodeURIComponent(value);}catch{return;}
-  if(value.startsWith('/codex-config/'))value=value.slice('/codex-config/'.length);
+  value=value.replace(/^\/(?:codex-config|agent-archive)\//,'');
   const relative=path.posix.normalize(value.startsWith('/')?value.slice(1):path.posix.join(path.posix.dirname(from),value));
   if(!relative.startsWith('../')){include(relative);include(relative.replace(/\/$/,'')+'/index.html');}
   // JSON registries and script strings also contain site-root-relative URLs.

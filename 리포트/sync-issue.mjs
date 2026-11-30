@@ -21,7 +21,7 @@ const destination=path.join(root,'projects',report.project,'assets/issues',`TF-$
 let previous;try{previous=JSON.parse(await readFile(destination,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
 if(previous&&Date.parse(previous.updatedAt)>=Date.parse(date)){console.log('Already synchronized or stale event; no files changed.');process.exit(0);}
 const history=[...(previous?.history||[]),{at:date,action:event.action,stage:report.workflow||report.discussionState||report.manualState||report.state,actor:event.sender?.login||issue.user?.login||'unknown'}];
-const canonicalURL=`https://github.com/MDJ0126/codex-config/issues/${number}`;
+const canonicalURL=issue.html_url || `https://github.com/MDJ0126/agent-archive/issues/${number}`;
 const post=path.join(root,'projects',report.project,'posts',`${date.slice(0,10)}-TF-${number}-${version}.md`);
 const payloadPath=`../assets/issues/TF-${number}-${version}.json`;
 await mkdir(path.dirname(destination),{recursive:true});await mkdir(path.dirname(post),{recursive:true});

@@ -15,7 +15,7 @@ export function archiveLinks(html,reportPath,registry){
   const match=/\bsrc="([^"]+)"/.exec(figure);if(!match)return figure;
   let relative;try{relative=decodeURIComponent(new URL(match[1].replaceAll('&amp;','&'),'https://archive.local/'+reportPath).pathname.slice(1));}catch{return figure;}
   const entry=registry.byPath.get(relative);if(!entry)return figure;
-  return figure.replace('</figure>',`<p class="media-original"><a class="report-link" href="${esc(entry.originalUrl)}" download>원본 다운로드</a> · <a class="report-link" href="../../../guide/media-archive.html">미디어 보관함</a></p></figure>`);
+  return figure.replace('</figure>',`<p class="media-original"><a class="report-link" href="${esc(entry.originalUrl)}" download>원본 다운로드</a></p></figure>`);
  });
 }
 export function archivePage(registry,page=1){

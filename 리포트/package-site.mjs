@@ -16,6 +16,6 @@ for(const dir of directories)await mkdir(dir,{recursive:true});
 let cursor=0;
 await Promise.all(Array.from({length:8},async()=>{while(cursor<plan.files.length){const relative=plan.files[cursor++],entry=media.byPath.get(relative);await copyFile(entry?path.join(media.objects,entry.object):path.join(root,relative),path.join(output,relative));}}));
 await writeFile(path.join(output,'.nojekyll'),'');
-await writeFile(path.join(output,'404.html'),'<!doctype html><html lang="ko"><meta charset="utf-8"><title>보고서를 찾을 수 없습니다</title><h1>보고서를 찾을 수 없습니다</h1><a href="/codex-config/">보고서 목록</a></html>');
+await writeFile(path.join(output,'404.html'),'<!doctype html><html lang="ko"><meta charset="utf-8"><title>보고서를 찾을 수 없습니다</title><h1>보고서를 찾을 수 없습니다</h1><a href="./index.html">보고서 목록</a></html>');
 const stats={...plan,files:undefined,packageMs:Math.round(performance.now()-started)};
 await writeFile(path.join(root,'.package-stats.json'),JSON.stringify(stats,null,2));console.log(JSON.stringify(stats));

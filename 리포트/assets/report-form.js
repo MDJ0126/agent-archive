@@ -1,25 +1,90 @@
-import {relativeTime,exactTime} from './relative-time.mjs';
-import {initManualForm} from './manual-form.js';
-import {validateManualLinks} from './manual-contract.mjs';
-import {validateReport,toMarkdown,issueBody} from './report-contract.mjs?v=manual-1';
-import {validateDiscussionLinks} from './discussion-contract.mjs';
-const form=document.querySelector('#report-form'),errors=document.querySelector('#form-errors'),message=document.querySelector('#form-message');
-const projects=await fetch('../assets/project-registry.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('프로젝트 목록을 불러오지 못했습니다.');return r.json();});
-const catalog=await fetch('../assets/report-catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('보고서 목록을 불러오지 못했습니다.');return r.json();});
-const manualRegistry=await fetch('../assets/manual-registry.json',{cache:'no-store'}).then(r=>r.json());
-for(const p of catalog){const m=manualRegistry.find(m=>m.reportPath===p.reportPath);if(m)Object.assign(p,m);}
-let manualEditor,report;
-function links(){const previous=form.elements.relatedReport.value;const options=catalog.filter(p=>p.project===form.elements.project.value&&p.kind!=='discussion');form.elements.relatedReport.replaceChildren(new Option('프로젝트 독립 제안',''),...options.map(p=>{const option=new Option(`${relativeTime(p.date)} · ${p.title}`,p.reportPath);option.title=exactTime(p.date);return option;}));if(options.some(p=>p.reportPath===previous))form.elements.relatedReport.value=previous;else form.elements.replyTo.value='';context();}
-function context(){const box=document.querySelector('#discussion-form-context'),parent=catalog.find(p=>p.reportPath===form.elements.replyTo.value),target=catalog.find(p=>p.reportPath===form.elements.relatedReport.value);box.replaceChildren();box.hidden=!parent&&!target;for(const [label,p]of [['원본 QA',target],['이전 토론',parent]])if(p){const a=document.createElement('a');a.textContent=`${label}: ${p.title}`;a.href='../'+p.reportPath;box.append(a);}}
-function kind(){const bug=form.elements.kind.value==='bug',discussion=form.elements.kind.value==='discussion',manual=form.elements.kind.value==='manual';for(const n of document.querySelectorAll('.manual-form-only'))n.hidden=!manual;document.querySelector('.general-content').hidden=manual;form.elements.outcome.required=!manual;for(const node of document.querySelectorAll('.bug-only'))node.hidden=!bug;for(const node of document.querySelectorAll('.result-only'))node.hidden=bug||discussion||manual;for(const node of document.querySelectorAll('.discussion-only'))node.hidden=!discussion;for(const key of ['environment','steps','expected','actual'])form.elements[key].required=bug;form.elements.relatedReport.required=discussion&&form.elements.topic.value==='qa';for(const [key,label]of [['outcome',discussion?'토론 내용 · 관찰한 부족한 점':'현재 결과 또는 보고 내용'],['changes',discussion?'제안 · 대안 · 기대 효과':'변경·수정 내용'],['verification',discussion?'QA 결과 · 근거 · 관련 화면':'검증 결과와 근거'],['remaining',discussion?'열린 질문 · 다음 검토 사항':'남은 사항·제한']]){const field=form.elements[key].closest('label');field.firstChild.textContent=label;}}
-const params=new URLSearchParams(location.search);if(['result','bug','discussion','manual'].includes(params.get('kind')))form.elements.kind.value=params.get('kind');if(Object.hasOwn(projects,params.get('project')))form.elements.project.value=params.get('project');if([...form.elements.topic.options].some(o=>o.value===params.get('topic')))form.elements.topic.value=params.get('topic');links();const related=catalog.find(p=>p.reportPath===params.get('relatedReport')&&p.project===form.elements.project.value&&p.kind!=='discussion');if(related)form.elements.relatedReport.value=related.reportPath;const parent=catalog.find(p=>p.reportPath===params.get('replyTo')&&p.project===form.elements.project.value&&p.kind==='discussion'&&p.relatedReport===form.elements.relatedReport.value);if(parent)form.elements.replyTo.value=parent.reportPath;context();
-form.elements.project.addEventListener('change',()=>{form.elements.replyTo.value='';links();});form.elements.relatedReport.addEventListener('change',()=>{form.elements.replyTo.value='';context();});form.elements.topic.addEventListener('change',kind);
-manualEditor=initManualForm(form,manualRegistry,catalog,params);
-form.elements.kind.addEventListener('change',kind);kind();
-function preview(){errors.hidden=true;try{const data={schemaVersion:2,...Object.fromEntries(new FormData(form))};if(data.kind==='manual')Object.assign(data,manualEditor.get(),{project:data.project,kind:'manual',title:data.title,summary:data.summary,outcome:data.outcome||manualEditor.get().goal});report=validateReport(data,projects);validateDiscussionLinks(report,catalog);validateManualLinks(report,catalog);document.querySelector('#json-preview').textContent=JSON.stringify(report,null,2);document.querySelector('#markdown-preview').textContent=toMarkdown(report);const panel=document.querySelector('#report-preview');panel.hidden=false;panel.open=true;message.dataset.tone='success';message.textContent='공통 작성 기준 검사를 통과했습니다. 아직 등록된 것은 아닙니다.';return report;}catch(e){delete message.dataset.tone;message.textContent='';errors.textContent=e.message;errors.hidden=false;return null;}}
-document.querySelector('#preview-report').addEventListener('click',preview);
-document.querySelector('#save-draft').addEventListener('click',()=>{try{localStorage.setItem('tracefolio-draft-v2',JSON.stringify({...Object.fromEntries(new FormData(form)),manualDraft:manualEditor.get()}));message.textContent='이 브라우저에만 임시 저장했습니다. 사이트에는 등록되지 않았습니다.';}catch{message.textContent='이 브라우저에서 임시 저장을 사용할 수 없습니다.';}});
-document.querySelector('#load-draft').addEventListener('click',()=>{try{const saved=JSON.parse(localStorage.getItem('tracefolio-draft-v2')||'null');if(!saved){message.textContent='저장된 초안이 없습니다.';return;}if(saved.project&&Object.hasOwn(projects,saved.project))form.elements.project.value=saved.project;links();for(const [key,value]of Object.entries(saved))if(form.elements[key])form.elements[key].value=value;if(saved.manualDraft)manualEditor.load(saved.manualDraft);context();kind();message.textContent='이 브라우저의 초안을 불러왔습니다.';}catch{message.textContent='초안을 불러오지 못했습니다.';}});
-document.querySelector('#download-json').addEventListener('click',()=>{const r=preview();if(!r)return;const blob=new Blob([JSON.stringify(r,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`tracefolio-${r.project}-${r.kind}.json`;a.click();URL.revokeObjectURL(url);});
-document.querySelector('#copy-json').addEventListener('click',async()=>{const r=preview();if(!r)return;try{await navigator.clipboard.writeText(JSON.stringify(r,null,2));message.textContent='JSON을 복사했습니다.';}catch{message.textContent='복사가 허용되지 않았습니다. JSON 내려받기를 사용해주세요.';}});
-form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const r=preview();if(!r)return;const url=new URL('https://github.com/MDJ0126/codex-config/issues/new');url.searchParams.set('template','tracefolio.md');url.searchParams.set('title',`[Tracefolio/${r.project}/${r.kind}] ${r.title}`);url.searchParams.set('body',issueBody(r));if(url.href.length>7500){errors.textContent='등록 URL에 넣기에는 내용이 깁니다. JSON을 복사한 뒤 GitHub의 Tracefolio 등록 양식에 붙여넣어 주세요.';errors.hidden=false;message.textContent='GitHub 등록: https://github.com/MDJ0126/codex-config/issues/new?template=tracefolio.md';return;}window.location.assign(url.href);});
+import {validateReport, toMarkdown, issueBody} from './report-contract.mjs';
+import {composeReport} from './compose-report.mjs';
+
+const form = document.querySelector('#report-form');
+const errors = document.querySelector('#form-errors');
+const message = document.querySelector('#form-message');
+const panel = document.querySelector('#report-preview');
+const draftKey = 'tracefolio-project-report-v1';
+const projects = await fetch('../assets/project-registry.json').then(response => {
+  if (!response.ok) throw new Error('프로젝트 목록을 불러오지 못했습니다.');
+  return response.json();
+}).catch(error => {
+  errors.textContent = error.message;
+  errors.hidden = false;
+  return null;
+});
+const project = new URLSearchParams(location.search).get('project');
+if (projects && Object.hasOwn(projects, project)) form.elements.project.value = project;
+
+function showError(text) {
+  errors.textContent = text;
+  errors.hidden = false;
+}
+
+function preview() {
+  errors.hidden = true;
+  panel.hidden = true;
+  try {
+    if (!projects) throw new Error('프로젝트 목록을 불러오지 못했습니다.');
+    const input = Object.fromEntries(new FormData(form));
+    const report = validateReport(composeReport(input), projects);
+    document.querySelector('#markdown-preview').textContent = toMarkdown(report);
+    panel.hidden = false;
+    panel.open = true;
+    return report;
+  } catch (error) {
+    showError(error.message);
+    return null;
+  }
+}
+
+document.querySelector('#preview-report').addEventListener('click', preview);
+document.querySelector('#save-draft').addEventListener('click', () => {
+  try {
+    localStorage.setItem(draftKey, JSON.stringify(Object.fromEntries(new FormData(form))));
+    message.textContent = '이 브라우저에 초안을 저장했습니다.';
+  } catch {
+    showError('이 브라우저에 초안을 저장할 수 없습니다.');
+  }
+});
+document.querySelector('#load-draft').addEventListener('click', () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(draftKey) || localStorage.getItem('tracefolio-draft-v2') || 'null');
+    if (!saved) {
+      message.textContent = '저장된 초안이 없습니다.';
+      return;
+    }
+    for (const field of ['project', 'title', 'outcome', 'verification', 'media', 'remaining']) {
+      if (typeof saved[field] === 'string') form.elements[field].value = saved[field];
+    }
+    form.elements.verified.checked = saved.verified === 'yes';
+    message.textContent = '초안을 불러왔습니다.';
+  } catch {
+    showError('초안을 불러올 수 없습니다.');
+  }
+});
+document.querySelector('#download-json').addEventListener('click', () => {
+  const report = preview();
+  if (!report) return;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type: 'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `tracefolio-${report.project}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const report = preview();
+  if (!report) return;
+  const destination = new URL('https://github.com/MDJ0126/agent-archive/issues/new');
+  destination.searchParams.set('template', 'tracefolio.md');
+  destination.searchParams.set('title', `[Tracefolio/${report.project}/result] ${report.title}`);
+  destination.searchParams.set('body', issueBody(report));
+  if (destination.href.length > 7500) {
+    showError('내용이 길어서 등록 주소를 만들 수 없습니다. JSON을 다운로드해 GitHub 보고서 양식의 JSON 블록에 붙여넣으세요.');
+    return;
+  }
+  location.assign(destination.href);
+});
