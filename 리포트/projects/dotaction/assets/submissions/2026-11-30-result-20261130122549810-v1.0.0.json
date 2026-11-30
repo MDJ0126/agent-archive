@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "파일 선택창 폴더 행 호버",
+    "summary": "폴더 행 사이 여백을 제거하고 주소창과 같은 호버 색을 적용했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "파일 선택창의 폴더 목록에만 목록 항목 여백을 제거하고 행 호버 색을 적용했습니다. 프로젝트 커밋 c475f8c4를 main에 푸시했습니다.",
+    "verification": "Chrome 로컬 대시보드의 다크 테마에서 연속 6개 폴더 행의 간격이 0이고 왼쪽 여백에 포인터를 두면 주소창과 같은 색으로 행 전체가 강조됨을 확인했습니다. ![폴더 행 호버](../assets/folder-tree-hover-20261130.png)",
+    "remaining": "WebView2 및 Pages 배포 미확인.",
+    "outcome": "포인터를 폴더 목록 위로 옮기면 행 전체가 연속으로 강조됩니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
