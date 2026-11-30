@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "복사 토스트의 알림음 재생 요청 복구",
+    "summary": "Windows 알림을 보내지 않는 복사 토스트에서도 기존 알림음 재생을 요청합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "대시보드의 소리 생략 조건에 실제 Windows 알림 사용 여부를 반영했습니다. 프로젝트 커밋 912b09e4를 main에 푸시했습니다.",
+    "verification": "Chrome 로컬 대시보드에서 중첩 이미지 모달 경로 복사 후 모의 WebView2 브리지에 알림음 요청이 정확히 한 번 전달됨을 확인했습니다.",
+    "remaining": "실제 WebView2와 스피커 출력 및 Pages 배포는 미확인입니다.",
+    "outcome": "복사 토스트가 Windows 알림에서 소리를 처리한다고 잘못 판단하는 문제를 수정했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
