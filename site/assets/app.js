@@ -3,6 +3,7 @@ import {fetchReportRecords,mergeReportRecords,projectIcon} from './report-source
 const board = document.querySelector('#project-reports');
 const nav = document.querySelector('#project-nav');
 const title = document.querySelector('#project-title');
+const search = document.querySelector('#report-search');
 try {
   const labelsURL = new URL('./project-registry.json', import.meta.url);
   const [registry, recent] = await Promise.all([
@@ -20,16 +21,20 @@ try {
   }
   const expanded = new Map();
   let allReports;
+  function loadAllReports() {
+    return allReports ||= fetchReportRecords().then(decorate).catch(error => {
+      allReports = undefined;
+      throw error;
+    });
+  }
   const more = document.querySelector('#report-more');
   more.addEventListener('click', async () => {
     const project = title.dataset.project;
     more.disabled = true;
     try {
-      allReports ||= fetchReportRecords().then(decorate);
-      expanded.set(project, (await allReports).filter(report => !project || report.project === project));
-      show(title.dataset.project);
+      expanded.set(project, (await loadAllReports()).filter(report => !project || report.project === project));
+      if (!search.value.trim()) show(title.dataset.project);
     } catch {
-      allReports = undefined;
       more.textContent = '다시 불러오기';
     } finally {
       more.disabled = false;
@@ -63,6 +68,10 @@ try {
       button.classList.toggle('active', key === id);
       button.setAttribute('aria-pressed', String(key === id));
     }
+    renderRows(reports);
+  }
+
+  function renderRows(reports) {
     const rows = document.createDocumentFragment();
     for (const report of reports) {
       const link = document.createElement('a');
@@ -79,6 +88,27 @@ try {
     board.replaceChildren(rows);
   }
 
+  search.disabled = false;
+  search.addEventListener('input', async () => {
+    const query = search.value.trim().toLowerCase();
+    if (!query) {
+      show(title.dataset.project);
+      return;
+    }
+    title.textContent = '제목 검색 결과';
+    more.hidden = true;
+    board.textContent = '전체 게시물에서 검색 중입니다.';
+    try {
+      const reports = await loadAllReports();
+      if (query !== search.value.trim().toLowerCase()) return;
+      const results = reports.filter(report => report.title.toLowerCase().includes(query));
+      if (results.length) renderRows(results);
+      else board.textContent = '일치하는 제목이 없습니다.';
+    } catch {
+      if (query === search.value.trim().toLowerCase()) board.textContent = '목록을 불러오지 못했습니다. 검색어를 다시 입력해 주세요.';
+    }
+  });
+
   for (const [index, [project, reports]] of [['', []], ...projectEntries].entries()) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -89,6 +119,7 @@ try {
     button.addEventListener('click', () => {
       const url = new URL(location.href);
       if (project) url.searchParams.set('project', project); else url.searchParams.delete('project');
+      search.value = '';
       history.pushState(null, '', url);
       show(project);
     });
@@ -97,6 +128,7 @@ try {
   }
   if (projectEntries.length > visibleProjectLimit) nav.append(toggle, extraProjects);
   const restore = () => {
+    search.value = '';
     const project = new URL(location.href).searchParams.get('project');
     if (extraProjects.contains(buttons.get(project) || null)) showExtra(true);
     show(project);
