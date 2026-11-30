@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "중첩 이미지 모달의 복사 토스트",
+    "summary": "토스트를 가장 최근에 열린 모달 위에 표시합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "토스트가 모달을 연 순서에 따라 배치되고 이미지 모달도 공통 복사 결과를 표시합니다. 프로젝트 커밋 964253a8에는 동시 작업의 1:1 배율 설정 변경도 포함됐습니다.",
+    "verification": "Chrome 로컬 대시보드에서 파일 선택창과 이미지 모달을 동시에 열고 복사 성공, 실패 모의, 이미지 모달을 닫은 뒤 남은 토스트 이동을 확인했습니다. ![중첩 모달 복사 토스트](../assets/nested-copy-toast-20261130.png)",
+    "remaining": "WebView2 및 Pages 배포 미확인.",
+    "outcome": "파일 선택창 위에 이미지 모달을 열어도 복사 결과가 흐려지지 않습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
