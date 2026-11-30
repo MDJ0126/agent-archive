@@ -1,0 +1,14 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "state": "complete",
+    "title": "PixelLab 원본 미리보기와 대화 UI 개선",
+    "summary": "미리보기에 결과를 원본 크기로 표시하고 좌우 스크롤을 지원합니다. 제작 요청 모달의 대화창, 첨부, 취소와 요청 버튼 스타일을 재사용했습니다.",
+    "outcome": "캠프 가디언 main 3f2f059a 반영.",
+    "verification": "Chrome 다크 1000px 및 라이트 490px 너비에서 검수 자료의 1152×128 원본 표시, 가로 넘침, 빈 대화창, 전송 버튼 상태, 취소를 확인했습니다.",
+    "changes": "![Chrome 검수 화면](../assets/2026-11-30-pixellab-original-dark.png)\n\n![Chrome 검수 화면](../assets/2026-11-30-pixellab-chat-dark.png)\n\n![Chrome 검수 화면](../assets/2026-11-30-pixellab-chat-light.png)",
+    "remaining": "실제 유료 PixelLab 생성 및 Pages 배포 상태는 이 작업에서 검증하지 않았습니다."
+  }
+}
