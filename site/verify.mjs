@@ -1,4 +1,3 @@
-import {matchesRecord} from './assets/filter-core.mjs';
 import {postFiles} from './layout.mjs';
 import {mediaRegistry} from './media-registry.mjs';
 import assert from 'node:assert/strict';
@@ -25,17 +24,15 @@ for(const file of ['index.html','write/index.html','guide/relationships.html',..
   assert.ok(resolved.startsWith(root+path.sep));const relative=path.relative(root,resolved).split(path.sep).join('/'),entry=media.byPath.get(relative);await access(entry?path.join(media.objects,entry.object):resolved);links++;
  }
 }
-const elements=JSON.parse(await readFile(path.join(root,'assets/tracker-data.json'),'utf8')).map(row=>({...row,search:[row.title,row.summary,row.category,row.version,row.projectName,row.type,row.ticket].join(' ').toLowerCase()}));
-assert.equal((index.match(/class="record issue-row"/g)||[]).length,Math.min(50,elements.length));
+assert.match(index, /id="project-reports"/);
+assert.doesNotMatch(index, /data-filter|data-group-filter|validation-key/);
+const elements=JSON.parse(await readFile(path.join(root,'assets/tracker-data.json'),'utf8'));
 assert.ok(elements.length>0);
-const projectGroups=JSON.parse(await readFile(path.join(root,'project-groups.json'),'utf8'));
-for(const [id,g]of Object.entries(projectGroups)){const expected=elements.filter(e=>g.projects.includes(e.project));assert.ok(expected.length>0);assert.deepEqual(elements.filter(e=>matchesRecord(e,{project:'collection:'+id})),expected);for(const group of ['result','bug'])assert.equal(elements.filter(e=>matchesRecord(e,{project:'collection:'+id,group})).length,expected.filter(e=>e.group===group).length);}
-assert.equal(elements.filter(e=>matchesRecord(e,{query:'없는검색결과'})).length,0);
-for(const project of Object.keys(registry))assert.equal(elements.filter(e=>matchesRecord(e,{project})).length,elements.filter(e=>e.project===project).length);
-for(const group of ['result','bug'])assert.equal(elements.filter(e=>matchesRecord(e,{group})).length,elements.filter(e=>e.group===group).length);
-assert.equal(elements.filter(e=>matchesRecord(e,{project:'pixora',type:'수정사항',query:'v1.1.2'})).length,1);
-for(const stage of ['new','review','in_progress','resolved','closed','unclassified'])assert.equal(elements.filter(e=>matchesRecord(e,{group:'bug',stage})).length,elements.filter(e=>e.group==='bug'&&e.stage===stage).length);
+for(const row of elements) {
+ assert.ok(row.project&&row.title&&row.href);
+ assert.ok(Number.isFinite(Date.parse(row.updated)));
+}
 assert.ok(!index.includes('design-example'));
 const projects=JSON.parse(await readFile(path.join(root,'projects.json'),'utf8'));
 for(const p of Object.values(projects)){if(p.logo){const data=await readFile(path.join(root,p.logo));if(path.extname(p.logo).toLowerCase()==='.svg'){assert.match(data.toString(),/<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);assert.match(data.toString(),/<\/svg>\s*$/);}else assert.equal(data.subarray(1,4).toString(),'PNG');assert.ok(data.length>100);}}
-console.log(`PASS: ${reports.length} Markdown/HTML pairs, ${links} local links, project-scoped folders, legacy redirect targets, all project/type filters, combined project+type+version search, empty/reset, example removal and PNG/SVG logos. Browser layout not tested.`);
+console.log(`PASS: ${reports.length} Markdown/HTML pairs, ${links} local links, project-scoped folders, legacy redirect targets, simple project list and report metadata, example removal and PNG/SVG logos. Browser layout not tested.`);

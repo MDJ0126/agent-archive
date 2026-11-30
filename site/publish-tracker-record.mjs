@@ -18,5 +18,10 @@ export async function publishTrackerRecord(root,site,post,projects) {
   const [record] = trackerRecords([{...meta,file,reportPath}],projects,projectGroups);
   const index = path.join(root,'tracker-data.json');
   const records = JSON.parse(await readFile(index,'utf8'));
+  if (records.length && records.every(entry => typeof entry === 'string')) {
+    const source = path.relative(root,post).split(path.sep).join('/');
+    await writeFile(index,JSON.stringify([source,...records.filter(entry=>entry!==source)],null,2)+'\n');
+    return;
+  }
   await writeFile(index,JSON.stringify([record,...records.filter(row=>row.href!==record.href && !(meta.issue && row.ticket===record.ticket && row.project===record.project))])+'\n');
 }
