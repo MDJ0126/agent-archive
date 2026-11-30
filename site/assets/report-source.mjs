@@ -56,3 +56,17 @@ export function mergeReportRecords(local, remote) {
   return [...records.values()].sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated));
 }
 
+
+export function projectIcon(project, name) {
+  const element = document.createElement(project?.logo ? 'img' : 'span');
+  if (project?.logo) {
+    element.className = 'project-logo';
+    element.alt = '';
+    element.src = project.logo.startsWith('projects/') ? reportSourceURL(project.logo).href : new URL('../'+project.logo, import.meta.url).href;
+  } else {
+    element.className = 'project-fallback';
+    element.setAttribute('aria-hidden', 'true');
+    element.textContent = name.slice(0, 1);
+  }
+  return element;
+}

@@ -1,4 +1,4 @@
-import {fetchReportRecords,mergeReportRecords,reportSourceURL} from './report-source.mjs';
+import {fetchReportRecords,mergeReportRecords,projectIcon} from './report-source.mjs';
 
 const board = document.querySelector('#project-reports');
 const nav = document.querySelector('#project-nav');
@@ -13,7 +13,8 @@ try {
     ...report, projectName: registry[report.project]?.name || report.project,
   }));
   const projects = new Map();
-  for (const report of decorate(recent)) {
+  const recentReports = decorate(recent);
+  for (const report of recentReports) {
     if (!projects.has(report.project)) projects.set(report.project, []);
     projects.get(report.project).push(report);
   }
@@ -25,7 +26,7 @@ try {
     more.disabled = true;
     try {
       allReports ||= fetchReportRecords().then(decorate);
-      expanded.set(project, (await allReports).filter(report => report.project === project));
+      expanded.set(project, (await allReports).filter(report => !project || report.project === project));
       show(title.dataset.project);
     } catch {
       allReports = undefined;
@@ -36,15 +37,15 @@ try {
   });
   const buttons = new Map();
   function show(project) {
-    const id = projects.has(project) ? project : projects.keys().next().value;
-    const reports = expanded.get(id) || projects.get(id) || [];
+    const id = projects.has(project) ? project : '';
+    const reports = expanded.get(id) || (id ? projects.get(id) : recentReports);
     title.dataset.project = id || '';
-    more.hidden = !id || expanded.has(id) || reports.length < 20;
+    more.hidden = expanded.has(id) || (id ? reports.length < 20 : [...projects.values()].every(rows => rows.length < 20));
     more.textContent = '더보기';
-    title.textContent = reports[0]?.projectName || '프로젝트 보고서';
-    for (const [id, button] of buttons) {
-      button.classList.toggle('active', id === reports[0]?.project);
-      button.setAttribute('aria-pressed', String(id === reports[0]?.project));
+    title.textContent = id ? reports[0].projectName : '전체';
+    for (const [key, button] of buttons) {
+      button.classList.toggle('active', key === id);
+      button.setAttribute('aria-pressed', String(key === id));
     }
     const rows = document.createDocumentFragment();
     for (const report of reports) {
@@ -56,35 +57,22 @@ try {
       label.textContent = report.title;
       date.dateTime = report.date;
       date.textContent = report.date;
-      link.append(label,date);
+      link.append(projectIcon(registry[report.project],report.projectName),label,date);
       rows.append(link);
     }
     board.replaceChildren(rows);
   }
 
-  for (const [project, reports] of projects) {
+  for (const [project, reports] of [['', []], ...projects]) {
     const button = document.createElement('button');
     button.type = 'button';
     const label = document.createElement('span');
-    label.textContent = reports[0].projectName;
-    const logo = registry[project]?.logo;
-    if (logo) {
-      const icon = document.createElement('img');
-      icon.className = 'project-logo';
-      icon.alt = '';
-      icon.src = logo.startsWith('projects/') ? reportSourceURL(logo).href : logo;
-      button.append(icon);
-    } else {
-      const fallback = document.createElement('span');
-      fallback.className = 'project-fallback';
-      fallback.setAttribute('aria-hidden', 'true');
-      fallback.textContent = reports[0].projectName.slice(0, 1);
-      button.append(fallback);
-    }
+    label.textContent = reports[0]?.projectName || '전체';
+    if (project) button.append(projectIcon(registry[project],label.textContent));
     button.append(label);
     button.addEventListener('click', () => {
       const url = new URL(location.href);
-      url.searchParams.set('project', project);
+      if (project) url.searchParams.set('project', project); else url.searchParams.delete('project');
       history.pushState(null, '', url);
       show(project);
     });
