@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "project": "dotaction",
+  "kind": "result",
+  "title": "게임 씬 4개 통합과 코드 다이어그램 갱신 지침",
+  "summary": "캠페인 진입점, 스플래시, 마을, 전투를 실제 Godot 씬 4개로 정리했습니다.",
+  "outcome": "마을과 전투의 구성 노드를 각 씬에 포함하고 제작용 미리보기 씬을 제거했습니다. AGENTS.md 바로 아래에 게임 코드 변경과 함께 대시보드 관계도를 갱신하는 지침을 추가했습니다. Godot 헤드리스에서 시작, 마을, 전투, 마을 복귀를 검증했고 브라우저에서 씬 4개와 클래스 탭, 새 지침의 관계도 연결을 확인했습니다.",
+  "verification": "Godot 4.7.2 헤드리스. 기본 편성에서 기존 executioner 시전 PNG 경로 누락이 나타나 최종 성공 검증에서는 해당 직업을 제외했습니다. 대시보드 빌드 8.87초, HTML 9051바이트 감소. 릴리스 빌드와 공개 배포 미확인.",
+  "actual": "Camp Guardian main eaa61eba 푸시 완료. 보고 등록 2026-11-30 22:17 KST.",
+  "evidence": "리포트/projects/dotaction/assets/consolidated-game-scenes-20261130.png",
+  "state": "complete"
+}
