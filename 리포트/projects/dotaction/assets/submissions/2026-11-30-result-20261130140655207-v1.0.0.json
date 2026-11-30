@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "오르카 기준 브람 대기 도트 재생성",
+    "summary": "오르카를 구도 참조로 브람을 재생성하고 발 위치를 맞췄습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "PixelLab MCP Pro Flash 참조 편집 c99c4bd5-d259-4585-95a4-335fe1cae833. 생성본을 보존하고 4px 위로 이동한 별도본 저장. 프로젝트 로컬 커밋 1ecc9108.",
+    "verification": "두 스프라이트의 최하단 y=116, 브람 최상단 y=9, 오르카 y=15. 이동 시 잘림 0px. 6회 차감, 잔량 1480/2000회.",
+    "remaining": "게임 내 배치 및 원격 게시 미확인.",
+    "outcome": "갑옷, 방패, 검을 유지한 128px 브람을 제작했습니다.\n\n![브람 발맞춤](../assets/bram-orca-aligned-c99c4bd5.png)",
+    "proposedTime": "약 1~9분",
+    "actualTime": "시작 후 약 103초에 기록 작성",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
