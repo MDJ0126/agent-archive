@@ -1,0 +1,13 @@
+{
+  "report": {
+    "project": "dotaction",
+    "kind": "result",
+    "state": "complete",
+    "title": "브람 구도의 루아 5시 도트 생성",
+    "outcome": "캠프 가디언 main f556c5fc 푸시 완료.",
+    "actual": "POST /v2/edit-images-v2, edit_with_text, Edit images (Pro), 작업 adb48598-d20e-4a7c-bcbd-65b2069abc08. 10회 차감, 잔량 1,600 / 2,000회.",
+    "summary": "브람 도트와 루아 앞뒤 시안으로 256px 투명 도트 한 장을 제작해 도트 라이브러리에 보관했습니다.",
+    "schemaVersion": 2,
+    "verification": "PNG 크기 및 투명 여백, 장화 최하단 y235, 라이브러리 조회를 확인했습니다. \n\n![루아 도트](../assets/lua-bram-pixellab-20261130.png)"
+  }
+}
