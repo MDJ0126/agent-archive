@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "codex-config",
+    "kind": "result",
+    "title": "중앙 아카이브 미반영 보고서와 로컬 변경 목록 정리",
+    "summary": "원격에 없던 보고서 134건과 연결 자료를 검증하고 이전 로컬 작업을 복구 가능한 스냅샷으로 보존했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "사이트 빌드 후 기존·추가 보고서 2,923건과 로컬 링크 61,506개가 검사를 통과했습니다. 정리 전 커밋과 미커밋·미추적 파일은 로컬 백업에 보존했습니다.",
+    "remaining": "별도 프로젝트로 정리된 옛 SNSManager 보고서 한 건과 옛 게시판·생성 파일은 로컬 백업에 보관했습니다.",
+    "outcome": "캠프 가디언 105건, 디자인 데이터 테이블 20건, 중앙 아카이브 9건과 연결 자료를 최신 원격 기준으로 정리했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}

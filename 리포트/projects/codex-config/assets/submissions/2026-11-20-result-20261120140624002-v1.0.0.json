@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "codex-config",
+    "kind": "result",
+    "title": "새 세션 작업 전 지침 확인 순서 기록",
+    "summary": "전역 지침과 프로젝트 지침의 사전 확인 순서를 설치본과 중앙 정본에 기록했다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "전역 원문부터 읽고 프로젝트와 하위 지침을 확인하도록 명시했다. CampGuardian 스프라이트·PixelLab 작업은 제작 가이드의 관련 절도 사전에 읽는다.",
+    "verification": "설치본과 로컬 정본 SHA-256 일치. 로컬 게시판의 새 ID 확인. 순수 텍스트 변경으로 별도 시각 결과 없음.",
+    "remaining": "별도 새 세션 적용 및 원격 게시 미확인. 중앙 체크아웃에 기존 미완성 변경과 분기 이력이 있어 일괄 게시 보류.",
+    "outcome": "설치본과 로컬 정본 및 로컬 업데이트 2026-11-20-015 갱신",
+    "proposedTime": "2~4분",
+    "actualTime": "로컬 지침 저장 2026-11-20 23:05:55 KST, 최초 실측 23:05:19 대비 36초",
+    "xerjEvidence": "로컬 원문과 파일 해시 대조",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
