@@ -1,0 +1,12 @@
+{
+  "report": {
+    "outcome": "캠프 가디언 main 937f6bad 푸시 완료.",
+    "state": "complete",
+    "project": "dotaction",
+    "schemaVersion": 2,
+    "summary": "픽셀 격자를 아이콘 버튼으로 변경하고 설정 스위치 디자인, 160ms 전환 및 동작 감소에서도 유지하는 규칙을 개발 지침에 반영했습니다.",
+    "title": "픽셀 격자 아이콘과 설정 스위치 규격",
+    "kind": "result",
+    "verification": "로컬 브라우저에서 아이콘 접근 이름, 격자 확대와 이미지 전환 확인. 동작 감소 상태에서 스위치 전환 160ms와 손잡이 18px 이동을 확인했습니다. GIF는 전환 실제 중간 프레임을 느리게 보여줍니다. \n\n![픽셀 격자 아이콘](../assets/image-modal-grid-icon-20261130.png)\n\n![설정 스위치 전환](../assets/settings-switch-transition-20261130.gif)"
+  }
+}
