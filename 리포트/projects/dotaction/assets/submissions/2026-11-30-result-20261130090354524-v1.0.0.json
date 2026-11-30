@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "이미지 모달 격자와 픽셀 경계 정렬",
+    "summary": "소수 배율에서 격자선이 픽셀 경계와 어긋나는 문제를 수정했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "반복 CSS 배경을 캔버스로 바꾸고 각 선의 위치를 화면 픽셀 단위로 반올림했습니다. 커밋 879ec014를 프로젝트 main에 푸시했습니다.",
+    "verification": "Chrome의 실제 로컬 대시보드 모달에서 브람 PNG의 격자를 켜고 5.47배 확대해 경계를 확인했습니다. ![브람 이미지 격자](../assets/bram-dashboard-grid-20261130.png)",
+    "remaining": "WebView2와 Pages 반영은 미확인입니다.",
+    "outcome": "각 격자선을 원본 픽셀 경계에서 계산해 그립니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
