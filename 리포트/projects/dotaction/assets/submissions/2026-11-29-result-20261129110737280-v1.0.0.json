@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "캠프 가디언 게임 마네킹 MD 표기 통일",
+    "summary": "현재 제작 가이드와 대시보드의 게임 시트 기준을 MD 마네킹으로 표기합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "현재 기준 문구를 바꾸고 이전 생성 프롬프트와 마네킹 이미지를 보존했습니다.",
+    "verification": "내장 검색과 대시보드 검색 JSON 파싱을 확인했습니다. 실제 브라우저 화면은 미확인입니다.",
+    "remaining": "로컬 main과 원격 추적 이력이 분기되어 원격 반영은 미완료입니다.",
+    "outcome": "캐릭터 생성 및 앞·뒤 컬러 시안도 지침과 대시보드에 반영했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "수정사항",
+    "state": "verification"
+  }
+}

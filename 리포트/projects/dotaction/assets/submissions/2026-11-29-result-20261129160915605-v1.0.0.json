@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "폐기한 캐릭터 제작 단계 Markdown 삭제",
+    "summary": "일러스트·프로필 및 무기·장식 추출 전용 Markdown 두 파일과 가이드 연결을 제거했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "대시보드 빌드와 폐기 파일명 참조 검색.",
+    "remaining": "원격 반영 미확인.",
+    "outcome": "대시보드 빌드와 문서 목록이 갱신됐습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

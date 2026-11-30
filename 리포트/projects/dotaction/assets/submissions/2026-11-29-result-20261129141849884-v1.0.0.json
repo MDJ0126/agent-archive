@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "전신 자세 표에 제작 승인 무기 5종 추가",
+    "summary": "초대형 해머, 메이스, 철퇴, 장검, 태도의 자세를 일러스트 제작 가이드에 추가했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "전신 자세 가이드에 제작 승인 무기 표 추가",
+    "verification": "캐릭터 생성 가이드의 승인 목록과 표의 5개 행을 대조했습니다.",
+    "remaining": "원격 반영은 이력 분기로 보류했습니다.",
+    "outcome": "캐릭터 생성 가이드에서 승인한 다섯 무기를 기존 등록 무기 8종의 자세에 더했습니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-29 KST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

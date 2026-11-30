@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "무기 추천 가이드를 일러스트와 장비 대기 자세 제작에 연결",
+    "summary": "일러스트와 장비 5시·2시 요청에 공통 무기 자세 가이드를 전달합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "제작 실행기와 요청 상세에 무기 자세 지시 추가, 장비 단계 문서에서 공통 가이드 연결",
+    "verification": "Node 문법 검사 및 세 단계와 실제 브람 요청의 지시 출력 확인",
+    "remaining": "ImageGen 결과 검증과 원격 반영은 미실행입니다.",
+    "outcome": "파지·칼집·방패 위치를 프롬프트에 적고 장비 합본에서 두 방향이 같은 대기 자세를 유지하도록 연결했습니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-29 KST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

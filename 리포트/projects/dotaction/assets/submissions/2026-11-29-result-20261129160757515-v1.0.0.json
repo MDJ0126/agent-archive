@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "캐릭터 제작 관계도 단계 정리",
+    "summary": "루아 제작 관계도에서 일러스트·프로필과 무기·장식 추출 칸을 제거했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "대시보드 빌드 및 로컬 브라우저에서 루아 선택 후 두 칸 부재와 5시 칸 렌더링 확인.",
+    "remaining": "원격 반영 미확인.",
+    "outcome": "캐릭터 설정, 앞뒤 컬러 시안도, 장비 5시 제작 순으로 표시합니다. 공용 마네킹 요청에서 무기·장식 추출을 제외했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

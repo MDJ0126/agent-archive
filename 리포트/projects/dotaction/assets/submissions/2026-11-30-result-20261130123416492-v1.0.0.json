@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "도트 라이브러리 128px 사본과 제작대 크기 배지",
+    "summary": "캐릭터 폴더 10개에 기존 또는 새 128px 도트를 두고 제작대 이미지와 애니메이션에 크기 표시를 추가했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "새 PNG 11개의 크기와 픽셀을 확인하고 Chrome에서 브람 256px PNG와 세르반트 128px GIF의 배지를 확인했습니다.\n\n![캐릭터 도트 크기](../assets/history/2026-11-30-production-dot-size.png)\n\n![애니메이션 크기](../assets/history/2026-11-30-production-motion-size.png)",
+    "remaining": "WebView2 및 배포 화면은 미확인입니다.",
+    "outcome": "128px 파일 11개를 추가했습니다. 큰 원본은 최근접으로 축소했고 작은 원본은 투명 여백을 넣었습니다. 애니메이션의 원본 치수를 표시합니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 21:34 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}

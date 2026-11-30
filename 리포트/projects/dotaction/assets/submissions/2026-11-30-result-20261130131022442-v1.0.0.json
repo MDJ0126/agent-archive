@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "오르카 스프라이트 도트 라이브러리 정리",
+    "summary": "제작대와 PixelLab 원본의 오르카 PNG·GIF 617개를 도트 라이브러리에 모았습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "스프라이트 시트, 프레임과 모션 GIF를 복사하고 원본 경로를 보존했습니다.",
+    "verification": "신규 617개 파일의 SHA-256 대조가 일치했습니다. 도트 라이브러리의 PNG 목록에서 558개를 확인했습니다.",
+    "remaining": "대시보드 화면과 아카이브 게시 확인은 미실시. 중앙 저장소 main 이력이 갈라져 있습니다.",
+    "outcome": "오르카 폴더에 기존 대기 이미지까지 PNG 558개와 GIF 60개가 있습니다. 프로젝트 커밋 4832c22b를 main에 푸시했습니다.",
+    "proposedTime": "미기록",
+    "actualTime": "완료 2026-11-30 22:10:17 +09:00",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

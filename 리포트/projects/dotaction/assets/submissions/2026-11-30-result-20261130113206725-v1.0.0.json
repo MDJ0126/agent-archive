@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "브람 256px 원본 마을 비교",
+    "summary": "브람의 256px 캔버스를 축소하지 않고 마을 배경에 합성했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "원본 경계와 합성 결과를 확인했습니다. Godot 프로젝트의 정수 배율과 마을 캐릭터 조명 코드도 확인했습니다.\n\n![브람 256px 원본 배치](../assets/history/2026-11-30-town-bram-256-original.png)",
+    "remaining": "",
+    "outcome": "투명 여백을 제외하면 브람은 206px, 검사는 68px 높이입니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 20:32 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "검토",
+    "state": "complete"
+  }
+}

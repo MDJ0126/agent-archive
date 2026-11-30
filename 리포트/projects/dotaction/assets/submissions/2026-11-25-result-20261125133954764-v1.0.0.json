@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "장막의 궁수 캐릭터 제작",
+    "summary": "용병 궁수의 새 외형으로 11단계를 제작하고 원격 main 반영을 확인했습니다.",
+    "reporter": "Codex",
+    "assignee": "Codex",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "궁수 제작 산출물과 해당 요청의 제작 현황 등록을 커밋 `6355082cc21670520d2ca3af9c2b836e9e534e2c`에 반영했습니다.",
+    "verification": "11단계의 등록 파일과 담당 종료, 원격 main 커밋을 확인했습니다. 두 자세는 512×512 투명 PNG입니다.\n\n[5시 대기와 공격 준비 비교 원본](https://github.com/MDJ0126/camp-guardian/blob/6355082cc21670520d2ca3af9c2b836e9e534e2c/art/production/restarts/archer/5ab9da09-2c08-440e-9531-09a1e194564d/submission/%EB%8C%80%EA%B8%B0-%EA%B3%B5%EA%B2%A9%EC%A4%80%EB%B9%84-%EB%B9%84%EA%B5%90.png)",
+    "remaining": "PixelLab은 초안 상태입니다. 게임 반영과 인게임 표시는 확인하지 않았습니다. 자세별 좌우 편차와 1px 접지 차이는 제작 인계에 기록했습니다.",
+    "outcome": "제작 요청을 완료 상태로 닫았습니다.",
+    "proposedTime": "별도 합의 없음",
+    "actualTime": "담당 시작부터 마지막 단계 등록까지 약 24분",
+    "xerjEvidence": "코드 변경 없음",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

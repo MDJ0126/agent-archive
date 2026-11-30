@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "PixelLab 오르카 128px 외곽선 정리",
+    "summary": "기존 오르카 구도를 유지한 128px 투명 도트를 제작했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "기존 256px 결과를 최근접 방식으로 128px 입력으로 변환하고 PixelLab MCP Pro Flash 텍스트 편집 1회 실행. 작업 ID b6ee889d-49da-4d2e-8a7d-f8f9e0636695. 대시보드 이력 등록 및 프로젝트 main 6d23d3bc 푸시.",
+    "verification": "128×128 PNG, 투명 픽셀 13265개, 반투명 픽셀 0개. 입력과 육안 비교. 6회 차감, 잔량 1498/2000회.",
+    "remaining": "두 부츠의 구분이 약하며 게임 내 배치는 미확인입니다.",
+    "outcome": "머리와 망토 명암을 단순화한 5시 방향 도트입니다.\n\n![오르카 128px 도트](../assets/orca-clean-128-b6ee889d.png)",
+    "proposedTime": "초기 PixelLab 대기 추정 약 8분",
+    "actualTime": "접수 후 약 84초에 보고서 작성",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

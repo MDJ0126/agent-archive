@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "브람 앞·뒤 컬러 시안 제작 및 등록",
+    "summary": "브람의 앞·뒤 컬러 시안과 분리 특대검을 제작대에 등록했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "1536×1024 투명 PNG에 정면·후면과 특대검을 담았습니다.\n\n![브람 앞·뒤 컬러 시안](../assets/bram-c94126fb-concept-sheet.png)",
+    "verification": "show에서 담당자 idle과 종료 시각을 확인했습니다. files에서 해당 요청의 원본과 제작대 경로를 확인했습니다. 목표는 6.5등신이며 투구 아래 정수리와 맨발 기준선 추정으로 약 6.42등신을 확인했습니다.",
+    "remaining": "후속 일러스트와 게임 반영은 미확인입니다. 시안의 외부 공개 승인 및 두 저장소 원격 반영은 미확인입니다.",
+    "outcome": "요청 c94126fb-ec01-404c-bcca-8db2be27c0d0의 concept_sheet 단계를 완료했습니다.",
+    "proposedTime": "미기록",
+    "actualTime": "2026-11-29 21:52:09~21:58:11 KST (약 6분 2초)",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}

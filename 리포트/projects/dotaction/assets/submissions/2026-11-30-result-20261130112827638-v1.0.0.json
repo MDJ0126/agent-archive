@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "지정 브람 방패 스프라이트의 마을 비교",
+    "summary": "지정된 256px 원본과 128px 축소본을 각각 초록 망토 검사 옆에 배치했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "두 정적 합성 PNG와 브람의 128×128px 최근접 축소 PNG를 확인했습니다.\n\n![같은 높이](../assets/history/2026-11-30-town-bram-shield-swordsman.png)\n\n![128px 축소본](../assets/history/2026-11-30-town-bram-shield-128-swordsman.png)",
+    "remaining": "",
+    "outcome": "비교용 첫 컷은 두 캐릭터 그림 높이를 68px로 맞췄고, 둘째 컷은 128px 브람 축소본의 그림 높이 103px를 유지했습니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 20:28 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "검토",
+    "state": "complete"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "Slotbound 실행 캡처의 도트 간격 측정",
+    "summary": "사용자 첨부 PNG에서 UI 3px 및 전장 배경과 유닛 6px 격자를 확인했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "배경 나무, 지면, 전투 유닛 및 상단 UI 영역에서 색 경계의 좌표를 행과 열 방향으로 집계했습니다.",
+    "remaining": "엔진 내부 뷰포트 설정 및 원본 스프라이트 캔버스는 미확인입니다.",
+    "outcome": "첨부는 1913×1028px입니다. 1920×1080 기준 UI 격자는 640×360, 전장 아트 격자는 320×180에 해당합니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 20:50 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "검토",
+    "state": "complete"
+  }
+}

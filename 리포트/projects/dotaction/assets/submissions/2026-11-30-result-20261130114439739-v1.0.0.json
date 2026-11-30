@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "마을 지휘관 스프라이트 슬롯 해상도",
+    "summary": "마을 지휘관의 원본 셀과 게임에 그리는 영역은 80×80px입니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "town_commander.gd, town_commander.json, project.godot, 원본 시트의 8개 프레임 알파를 대조했습니다.",
+    "remaining": "직전 두 검사 비교 컷은 슬롯을 쓰지 않고 임시 Sprite2D를 배치했습니다.",
+    "outcome": "시트 320×160px, 프레임 8개, 발 기준점 40,64. 대기 그림 알파 경계 28~29×46px입니다. 1280×720 캡처에서 슬롯의 화면 크기는 160×160px입니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 20:44 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "검토",
+    "state": "complete"
+  }
+}

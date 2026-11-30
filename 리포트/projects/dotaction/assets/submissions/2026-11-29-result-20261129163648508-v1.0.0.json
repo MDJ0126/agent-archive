@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "제작대 사이드바 담당자 시작 상태 보강",
+    "summary": "단계 시작 기록 전에도 확인된 담당자 세션을 사이드바 활동에 반영합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "대시보드 빌드 및 미확인·세션 확인·완료 상태 테스트.",
+    "remaining": "실행 중 제작에는 개입하지 않았고 실제 열린 창 반영은 미확인.",
+    "outcome": "담당자 미확인 상태에는 시작 확인 중을 표시합니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

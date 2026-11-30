@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "Windows 제작 알림에서 캐릭터 제작 단계 열기",
+    "summary": "Windows 알림 카드에서 해당 캐릭터와 제작 단계를 열고 클릭한 제작 알림만 읽음 처리합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "이미 제작 페이지에 있으면 현재 화면을 유지합니다. 제작 이벤트 식별자를 기준으로 읽음 처리합니다.",
+    "verification": "PowerShell 파서 및 클릭 핸들러 경로 검사, Node SSE 전달 검사, 트레이 재시작 신호, 실행 중 서버의 수정된 JS 응답을 확인했습니다.",
+    "remaining": "실제 Windows 카드 클릭과 GIF 증거, 프로젝트 및 중앙 아카이브 원격 반영 미확인입니다.",
+    "outcome": "Windows 트레이 카드의 알림 목록 고정 경로를 제작 알림 경로로 교체했습니다.",
+    "proposedTime": "미기록",
+    "actualTime": "미기록",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "partial"
+  }
+}

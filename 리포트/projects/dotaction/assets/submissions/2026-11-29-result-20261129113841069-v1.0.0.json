@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "브람 바디샷과 5시·2시 장비샷 제작대 등록",
+    "summary": "브람의 세 단계 산출물을 이번 요청 폴더에 저장하고 제작대 등록 및 담당자 종료를 검증했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "바디샷 2자세 합본과 512×512 장비샷 2개를 등록했습니다.",
+    "verification": "show에서 세 단계 모두 idle과 endedAt을 확인했습니다. files에서 세 제작대 산출물의 sourcePath가 이번 요청을 가리키는 것을 확인했습니다.",
+    "remaining": "요청 전체 상태는 claimed입니다. 2시 방향의 가려진 왼손 그립 전체는 시각 검수에서 확인할 수 없었습니다. 최종 이미지의 중앙 공개 범위와 프로젝트 원격 반영은 미확인입니다.",
+    "outcome": "요청 54dc0c6f-162c-4a15-8739-109ecebda496의 body_shot, equipped_se, equipped_ne 세 단계에서 등록과 담당자 종료를 확인했습니다.",
+    "proposedTime": "미기록",
+    "actualTime": "단계 시작 2026-11-29 20:33:01 KST, 단계 종료 20:37:10 KST. 약 4분 8초.",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "무기 추천 가이드 이름과 관계도 링크 및 대기 자세 적용",
+    "summary": "제작 관계도 아래에 무기 추천 가이드 링크만 표시하고, 한손 무기 방패 세트와 장검 및 태도의 대기 자세를 정리했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "공통 문서 이름과 참조 경로 갱신, 관계도 아래 본문을 문서 링크로 변경",
+    "verification": "대시보드 빌드 및 링크 대상, 이전 파일명 제거 확인",
+    "remaining": "브라우저 인터랙션과 원격 반영은 미확인입니다.",
+    "outcome": "한손검·메이스·철퇴의 방패 크기를 소·중·대·특대로 안내하며 장검은 허리춤, 태도는 허리춤 또는 등 뒤를 권장합니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-29 KST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

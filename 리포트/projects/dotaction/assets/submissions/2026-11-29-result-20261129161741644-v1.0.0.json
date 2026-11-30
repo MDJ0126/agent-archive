@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "브람 5시·2시 장비 자세 제작 검수",
+    "summary": "ImageGen 1회 결과가 마네킹 발 위치 및 특대검 파지 기준을 충족하지 않아 이번 요청의 산출물 등록이 보류되었습니다.",
+    "reporter": "Codex",
+    "assignee": "camp_sprite_production",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "요청 1a232d28-fced-4863-9ac7-978d9373d075의 검수 폴더에 생성 이미지, 겹침 이미지, 좌표, 프롬프트를 보관했습니다.",
+    "verification": "512px 동일 배율에서 발 중심이 각각 왼쪽으로 26px, 36px 벗어났고 5시 한 손이 검날을 잡았습니다. show 및 files로 후속 재확인했습니다.",
+    "remaining": "이번 요청에 승인된 기존 최종본이 없어 세 단계 등록과 agent-end가 보류되었습니다.",
+    "outcome": "검수와 후속 확인을 마쳤습니다. body_shot 담당 상태는 active이며 이번 요청 산출물 등록은 0개입니다.",
+    "proposedTime": "미확인",
+    "actualTime": "2026-11-30 KST, 담당 단계 시작 01:13:29",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

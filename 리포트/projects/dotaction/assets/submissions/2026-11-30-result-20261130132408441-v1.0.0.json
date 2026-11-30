@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "PixelLab 오르카 5시 방향 도트 제작",
+    "summary": "브람의 5시 구도를 기준으로 오르카 일러스트를 256px 투명 도트로 제작했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "PixelLab MCP Pro Flash 참조 편집, 작업 ID 5cf26d74-59d3-4b9e-a400-3fe37230385c. 도트 라이브러리 및 대시보드 이력 등록. 프로젝트 main 4fcbd2bf 푸시.",
+    "verification": "원본 두 장과 결과 육안 대조. 발 높이는 비슷하고 오르카는 브람보다 머리 위치가 낮음. 실제 차감 9회, 잔량 1504/2000회.",
+    "remaining": "게임 내 배치는 미확인.",
+    "outcome": "오르카의 은회색 머리, 붉은 망토, 금색 견장과 검을 유지한 전신 도트 1장을 저장했습니다.\n\n![오르카 도트](../assets/orca-bram-framing-5cf26d74.png)",
+    "proposedTime": "PixelLab 접수 시 대기 약 8분",
+    "actualTime": "접수 후 기록까지 약 128초",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "구형 마네킹 삭제와 5시 첨부 기준 정리",
+    "summary": "활성 제작 폴더의 구형 마네킹 PNG 12장을 삭제하고 공용 5시 PNG 두 장을 유지했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "활성 폴더의 두 PNG를 확인했고 대시보드 빌드 통과.",
+    "remaining": "기존 등록 이미지와 프롬프트 이력은 보존. 실제 새 생성 및 원격 반영 미확인.",
+    "outcome": "관계도와 연결 지침의 2시 합본 요구를 제거하고 담당자에게 공용 마네킹과 컬러 시안도 두 장만 첨부하도록 명시했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

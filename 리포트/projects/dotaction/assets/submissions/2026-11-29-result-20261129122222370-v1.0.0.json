@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "루아 기준 여성 마네킹 두상 복원",
+    "summary": "기본형과 작은 가슴형의 승인된 5시를 복원하고 2시 전신을 같은 비율로 재생성했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "두 합본의 5시를 승인된 파일에서 복원하고 2시만 루아와 5시를 참고해 생성한 전신으로 교체했습니다.",
+    "verification": "승인된 5시의 512×512 픽셀 일치, 2시 전신 및 목·어깨 연결 시각 검수.",
+    "remaining": "원격 main 분기로 원격 반영이 남았습니다.",
+    "outcome": "로컬 커밋 d0283665.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "수정사항",
+    "state": "partial"
+  }
+}

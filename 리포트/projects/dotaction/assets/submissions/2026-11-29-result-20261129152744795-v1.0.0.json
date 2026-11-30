@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "루아 5시 마네킹 기준 단일 생성 시안",
+    "summary": "마네킹과 기존 루아 복식 참조를 사용해 한 번에 5시 대기 컷을 생성했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "생성 이미지를 육안 확인했습니다. 발 접지 위치는 마네킹과 차이가 있습니다.",
+    "remaining": "픽셀 정합 및 원격 등록 미확인.",
+    "outcome": "투명 PNG 시안을 작업 결과 폴더에 저장했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

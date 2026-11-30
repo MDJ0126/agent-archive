@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "프로젝트 파일 선택창 주소 항목 호버 배경",
+    "summary": "도트 라이브러리 주소창에서 마우스를 올린 경로 항목에 배경을 표시합니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "Chrome 라이트와 다크 테마에서 호버 배경과 경로 클릭 이동을 확인했습니다.\r\n\r\n![주소 항목에 마우스를 올린 화면](../assets/history/2026-11-30-dot-library-address-hover.png)",
+    "remaining": "WebView2 미확인.",
+    "outcome": "마우스를 올린 경로 조각에만 테마에 맞는 배경을 적용했습니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 19:57 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "수정사항",
+    "state": "complete"
+  }
+}

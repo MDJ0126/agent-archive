@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "무덤 흑마도사 캐릭터 재제작",
+    "summary": "일반 제작 11단계를 등록하고 요청을 종료했습니다. 장비 후면 보호대 위치를 수정했고, 두 제출 컷의 지팡이 투영 길이 차이를 기록했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "캐릭터 설정부터 제출 이미지까지 제작하고 장비 후면 보호대를 왼손목으로 수정했습니다.\n\n![워록 sketch](../assets/warlock-be70-sketch.png)\n\n![워록 illustration](../assets/warlock-be70-illustration.png)\n\n![워록 tpose](../assets/warlock-be70-tpose.png)\n\n![워록 five](../assets/warlock-be70-five.png)\n\n![워록 eight](../assets/warlock-be70-eight.png)\n\n![워록 idle](../assets/warlock-be70-idle.png)\n\n![워록 attack](../assets/warlock-be70-attack.png)",
+    "verification": "11단계 등록과 담당자 종료, 요청 completed 상태, staged diff 검사, 원격 main 커밋을 확인했습니다.",
+    "remaining": "대기 지팡이 약 419px, 공격 준비 지팡이 약 488px로 화면상 길이가 약 16% 다릅니다. 지정 반전 파생 방향에는 비대칭 제한이 있습니다. PixelLab 실행 및 중앙 배포는 미확인입니다.",
+    "outcome": "용병 워록의 새 외형과 제출용 512px 포즈 2종을 제작했습니다. 프로젝트 origin/main에서 커밋 ca6d1db4를 확인했습니다.",
+    "proposedTime": "",
+    "actualTime": "요청 인수부터 종료까지 약 31분 (2026-11-25 22:10~22:41 KST)",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

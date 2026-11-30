@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "대시보드 공통 모달과 복사 피드백 적용 점검",
+    "summary": "프로젝트 파일 선택창과 커뮤니티 상세를 공통 모달에 연결하고 제작대와 커뮤니티 복사 결과를 공통 토스트로 통일했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "프로젝트 파일 선택창과 커뮤니티 게시물·영상 상세의 중복 모달 외형과 닫기 처리를 공통 모달로 교체했습니다. 제작대 오류·로그·프롬프트와 커뮤니티 본문 복사는 공통 복사 함수를 사용합니다. UI 가이드도 갱신했습니다.",
+    "verification": "Chrome 테스트 데이터로 게시물 플랫폼 전환, 본문 복사 토스트, × 닫기, 파일 선택·첨부·Escape 닫기를 확인했습니다. 대시보드의 showModal 호출은 공통 모듈 한 곳에서 확인했습니다.\n\n![공통 모달이 적용된 프로젝트 파일 선택창](../assets/shared-ui-audit-20261130/shared-project-picker.png)\n\n![공통 모달과 복사 토스트가 적용된 커뮤니티 게시물 상세](../assets/shared-ui-audit-20261130/shared-social-dialog.png)",
+    "remaining": "실제 영상 재생, Windows 앱 및 제작대 복사 버튼 각각의 UI 동작은 미확인입니다. 프로젝트 커밋 bffeba61에 이어 파일 선택창과 제작대 코드 일부는 직전 프로젝트 커밋 fda6742c에 포함돼 있습니다. 중앙 아카이브 원격 이력이 갈라져 있습니다.",
+    "outcome": "파일 선택과 첨부, 게시물 플랫폼 전환과 닫기를 유지하면서 헤더·배경·닫기 동작을 공유합니다.",
+    "proposedTime": "15:54 KST 시작",
+    "actualTime": "Chrome 재검증 후 보고 작성",
+    "xerjEvidence": "rg와 Chrome 검증 사용",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

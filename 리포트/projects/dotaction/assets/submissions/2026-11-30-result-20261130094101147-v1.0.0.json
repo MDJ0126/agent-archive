@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "PixelLab 텍스트 스프라이트 모험가와 총잡이 비교",
+    "summary": "참조 이미지 없이 Pixen으로 횡스크롤 대기 스프라이트 2종을 생성했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "도트 라이브러리에 PNG 2종을 추가하고 제작 이력에 원문 프롬프트를 기록했습니다.",
+    "verification": "PixelLab 작업 완료와 투명 PNG 픽셀 경계를 확인했습니다. 각각 1회 차감됐고 잔량은 1516/2000회입니다.",
+    "remaining": "64px 정확한 높이로 추가 생성한 결과는 없습니다.",
+    "outcome": "80×80px 투명 캔버스에서 모험가 42×71px, 총잡이 26×69px를 측정했습니다. 목표 높이는 약 64px였습니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 18:40 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "검토",
+    "state": "complete"
+  }
+}

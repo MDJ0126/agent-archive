@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "캐릭터 제작 관계도와 하단 링크 복구",
+    "summary": "이전 Markdown의 도식과 링크를 현재 제작 단계와 문서 경로에 맞춰 복구했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "제작 관계도 Markdown의 Mermaid, 단계 표와 하단 링크를 복구했습니다.",
+    "verification": "대시보드 빌드 및 생성 HTML에서 관계도 2개와 하단 링크 7개 및 파일 대상 확인.",
+    "remaining": "실제 브라우저 표시와 프로젝트 원격 반영 미확인.",
+    "outcome": "제작 관계도와 PixelLab 관계도를 복구하고 대시보드를 빌드했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "partial"
+  }
+}

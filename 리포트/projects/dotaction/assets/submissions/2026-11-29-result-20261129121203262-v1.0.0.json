@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "작은 가슴형 ImageGen 합본 원본 적용",
+    "summary": "작은 가슴형 5시·2시 뷰어 파일을 사용자 첨부와 동일한 ImageGen 합본으로 교체했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "원본 PNG 전체 교체. 1774×887 투명 PNG.",
+    "verification": "사용자 첨부 파일, ImageGen 출력 및 프로젝트 적용 PNG의 SHA-256 일치 확인.",
+    "remaining": "원격 main 분기로 원격 반영이 남았습니다.",
+    "outcome": "로컬 적용 및 커밋 59c7a76f.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "수정사항",
+    "state": "partial"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "마네킹 뷰어 이미지 미리 로딩",
+    "summary": "뷰어가 열릴 때 PNG 네 장을 미리 불러오고 Chrome에서 전환 속도를 비교했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "선택 이미지를 즉시 요청하고 썸네일의 원본 PNG를 낮은 요청 우선순위로 선로딩하고 디코딩합니다.",
+    "verification": "로컬 대시보드 헤드리스 Chrome에서 수정 전후 각 20회, 네 썸네일, 방향키, Esc와 재열기를 검증했습니다. 확인된 페이지 오류는 0개입니다.\r\n\r\n![실제 Chrome의 이미지 전환 캡처](../assets/2026-11-29-mannequin-switch.gif)",
+    "remaining": "코드와 보고서 원격 미반영. 두 로컬 main 이력이 추적 원격과 갈라져 있으며 관련 소스에 기존 미커밋 수정이 있습니다. 앞선 지연 조사 보고서는 로컬에 있고 원격 게시 심사에서 차단됐습니다.",
+    "outcome": "썸네일 준비 후 첫 전환은 최종 측정에서 184.4ms에서 16.0ms로 줄었습니다. 20회 중앙값은 36.1ms에서 28.6ms로 줄었습니다.",
+    "proposedTime": "별도 산정 없음",
+    "actualTime": "2026-11-29 19:52 KST 무렵 Chrome 재검증 완료",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

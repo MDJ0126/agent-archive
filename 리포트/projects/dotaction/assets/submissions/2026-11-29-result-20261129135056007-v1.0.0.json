@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "브람 바디샷 제작대 등록과 장비샷 검수",
+    "summary": "브람 바디샷을 등록했습니다. 5시와 2시 장비샷 최종본은 미등록 상태입니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "건장 남성 마네킹 두 방향에 브람의 투구를 적용했습니다. 복식 합본, 무기 자세 초안, 수정 호출 오류를 로컬 요청 폴더에 보존했습니다.",
+    "verification": "production-requests show 및 files로 바디샷의 동일 요청 원본 경로와 종료를 확인했습니다. 5시 초안의 검 손잡이와 가드 연결은 검수에 실패했습니다. ImageGen 수정 요청은 HTTP 400 moderation_blocked로 종료됐습니다. files의 2시 PNG는 이전 요청에 속합니다.",
+    "remaining": "5시와 2시의 승인된 최종 PNG가 필요합니다. 인게임과 공개 아카이브 표시를 확인하지 못했습니다. 신규 캐릭터 산출물의 공개 범위가 확인되지 않아 로컬 제작대에서 증거를 보관합니다. 로컬 main과 origin/main 이력 분기가 확인됐습니다.",
+    "outcome": "요청 75583ff1-be34-4f14-8073-52bb62d64be9의 바디샷 등록과 담당자 종료가 확인됐습니다.",
+    "proposedTime": "미기록",
+    "actualTime": "바디샷 1분 50초, 2026-11-29 22:46:24 KST 종료. 장비샷 미완료.",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

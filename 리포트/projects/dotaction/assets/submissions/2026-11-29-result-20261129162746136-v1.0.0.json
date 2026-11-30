@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "제작 관계도를 단계 트리로 정리",
+    "summary": "관계도에서 실행과 보관 설명을 걷어내고 단계 트리 및 링크를 남겼습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "대시보드 빌드, 관계도 렌더링 8개 통과.",
+    "remaining": "원격 반영 미확인.",
+    "outcome": "제작과 PixelLab 담당자의 기록 지침 링크를 문서 작성 기준으로 옮겼습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "브람 128 축소본과 초록 망토 검사 마을 비교",
+    "summary": "실제 Godot 마을에서 브람 128×128 축소본과 초록 망토 검사를 68 게임 픽셀 높이로 배치했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "640×360 뷰포트 및 1280×720 PNG 캡처를 로그와 이미지에서 확인했습니다.\n\n![실제 마을 비교](../assets/history/2026-11-30-actual-town-bram-128-68px.png)",
+    "remaining": "캡처용 임시 배치입니다. 종료 로그에 리소스 정리 경고가 있습니다.",
+    "outcome": "마을 렌더 결과를 1280×720 PNG로 저장했습니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 21:07 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "검토",
+    "state": "complete"
+  }
+}

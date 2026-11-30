@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "공용 마네킹 제작에서 일러스트 단계 제외",
+    "summary": "남녀 공용 마네킹 제작 요청과 화면에서 일러스트·프로필 생성을 제외했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "대시보드 빌드, 남녀 공용 요청 단계 및 무기 자세 문서 안내 확인.",
+    "remaining": "전역 단계 변경은 자동 심사에서 거절되어 비인간형 제작에는 일러스트 단계가 유지됩니다. 원격 반영 미확인.",
+    "outcome": "5시 장비 제작에 앞뒤 컬러 시안도와 무기 자세 문서를 연결했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

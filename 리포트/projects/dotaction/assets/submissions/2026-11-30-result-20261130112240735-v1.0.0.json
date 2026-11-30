@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "남성 검사 투구에 맞춘 갑옷과 초록 망토",
+    "summary": "5시 대기 시안을 Pixen으로 편집해 투구와 어울리는 갑옷 및 초록 망토 시안을 만들었습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "초록 망토 버전을 도트 라이브러리에 별도 파일로 저장했습니다.",
+    "verification": "PixelLab MCP Pixen 작업 05d18d1b-f1ed-44a3-9e70-b2caea99bc52 완료 및 투명 PNG 경계를 확인했습니다. 실제 1회 차감, 잔량 1513/2000회입니다.\r\n\r\n![초록 망토 시안](https://api.pixellab.ai/mcp/images/05d18d1b-f1ed-44a3-9e70-b2caea99bc52/download)",
+    "remaining": "",
+    "outcome": "80×80px 투명 PNG에서 망토와 장비를 포함한 실제 그림은 42×68px입니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 20:22 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}

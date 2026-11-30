@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "제작 관계도 아래 무기 추천 리스트 표시",
+    "summary": "캐릭터 제작 진행 관계도 아래에서 무기 선택 기준과 13종의 자세를 볼 수 있게 했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "대시보드 빌드 및 제작 화면에 무기 추천 문서 삽입",
+    "verification": "빌드 성공, 생성 HTML의 표 13행과 관계도 바로 뒤 삽입 코드 확인",
+    "remaining": "실제 브라우저 화면과 원격 반영은 미확인입니다.",
+    "outcome": "대시보드 빌드가 기존 무기 추천 Markdown을 렌더링해 관계도 다음에 배치합니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-29 KST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}

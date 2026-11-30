@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "마을 배경에서 브람과 초록 망토 검사 비교",
+    "summary": "기존 마을 캡처에 두 스프라이트를 원본 픽셀 비율로 배치했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "Sprite Gen 정적 렌더와 최종 PNG를 확인했습니다. 장비를 포함한 알파 영역은 검사 42×68px, 브람 55×92px입니다.\r\n\r\n![마을 비교 미리보기](../assets/history/2026-11-30-town-bram-swordsman.png)",
+    "remaining": "",
+    "outcome": "왼쪽은 초록 망토 검사, 오른쪽은 브람의 남동 방향입니다. 게임 실행이나 씬 변경 없이 비교 이미지를 만들었습니다.",
+    "proposedTime": "",
+    "actualTime": "2026-11-30 20:26 +09:00ST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "검토",
+    "state": "complete"
+  }
+}

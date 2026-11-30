@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "dotaction",
+    "kind": "result",
+    "title": "브람 제작 관계도의 이전 취소 단계 강조 수정",
+    "summary": "이전 취소 요청의 일러스트와 새 요청의 캐릭터 생성이 동시에 진행 중으로 강조되는 문제를 수정했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "관계도 상태 판정에 요청별 담당 시작 기록을 반영하고 단계 작업 시작 시간을 저장하도록 수정했습니다.",
+    "verification": "실제 브람의 이전 취소 요청을 사용해 이전 단계 취소와 현재 단계 활성 판정을 확인했습니다. 로컬 대시보드가 수정된 JS를 제공하는 것도 확인했습니다.",
+    "remaining": "사용자 화면의 이동과 깜빡임 재현 및 스크린샷이나 GIF 증거는 미확인입니다. 프로젝트와 중앙 아카이브 원격 이력 분기로 게시가 남았습니다.",
+    "outcome": "현재 요청이 실제로 작업하는 단계는 진행 중으로 표시하고, 이전 요청의 취소 상태는 구분합니다.",
+    "proposedTime": "별도 예상 미기록",
+    "actualTime": "2026-11-29 KST",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "verification"
+  }
+}
