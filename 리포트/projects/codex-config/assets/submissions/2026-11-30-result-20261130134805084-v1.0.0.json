@@ -1,0 +1,28 @@
+{
+  "report": {
+    "schemaVersion": 2,
+    "project": "codex-config",
+    "kind": "result",
+    "title": "중앙 아카이브 Markdown 관리와 보고서 작성 지침 추가",
+    "summary": "AGENTS.md의 하위 문서로 관리 지침과 보고서 작성 지침서를 연결했습니다.",
+    "reporter": "",
+    "assignee": "",
+    "environment": "",
+    "steps": "",
+    "expected": "",
+    "actual": "",
+    "cause": "",
+    "changes": "",
+    "verification": "부모·자식 링크와 주석 경로, 검색 태그를 대조했습니다.",
+    "remaining": "",
+    "outcome": "캠프 가디언의 Markdown 문서 라우팅, 상위·하위 관계 주석과 검색 태그 규칙을 중앙 아카이브에 적용했습니다. 사용자 요청으로 수행한 작업의 보고 의무와 첨부 증거 기준을 연결했습니다.",
+    "proposedTime": "",
+    "actualTime": "",
+    "xerjEvidence": "",
+    "priority": "normal",
+    "severity": "normal",
+    "xerjUsage": "미사용",
+    "type": "작업 결과",
+    "state": "complete"
+  }
+}
