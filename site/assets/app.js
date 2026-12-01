@@ -270,13 +270,15 @@ try {
   document.body.append(refreshStatus);
   const progressIcon = refreshStatus.querySelector('.archive-refresh-icon');
   const refreshedAt = refreshStatus.querySelector('time');
-  const localClock = new Intl.DateTimeFormat('sv-SE', {
-    year: 'numeric', month: '2-digit', day: '2-digit',
+  const localDate = new Intl.DateTimeFormat('ko-KR', {
+    year: 'numeric', month: 'long', day: 'numeric',
+  });
+  const localClock = new Intl.DateTimeFormat('ko-KR', {
     hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
   });
   function markRefreshed(at) {
     refreshedAt.dateTime = at.toISOString();
-    refreshedAt.textContent = localClock.format(at);
+    refreshedAt.textContent = `${localDate.format(at)} ${localClock.format(at)}`;
   }
   markRefreshed(enteredAt);
   const dialog = document.querySelector('#report-dialog');
