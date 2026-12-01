@@ -261,6 +261,8 @@ try {
   let refreshTimer;
   let countdownTimer;
   let refreshRequest;
+  const refreshInterval = 10000;
+  let refreshDueAt = performance.now() + refreshInterval;
   const refreshStatus = document.createElement('aside');
   refreshStatus.className = 'archive-refresh';
   refreshStatus.setAttribute('aria-label', '자동 갱신 상태');
@@ -278,17 +280,16 @@ try {
   markRefreshed(enteredAt);
   const dialog = document.querySelector('#report-dialog');
   const differs = (next, previous) => next !== null && JSON.stringify(next) !== JSON.stringify(previous);
-  function scheduleRefresh(delay) {
+  function scheduleRefresh() {
     if (document.hidden) return;
     refreshStatus.classList.add('is-active');
-    const deadline = performance.now() + delay;
     function updateCountdown() {
-      const remaining = Math.max(0, deadline - performance.now());
+      const remaining = Math.max(0, refreshDueAt - performance.now());
       const seconds = Math.ceil(remaining / 1000);
       countdown.textContent = seconds ? `다음 확인 ${seconds}초` : '갱신 확인 중';
       if (seconds) countdownTimer = setTimeout(updateCountdown, remaining - (seconds - 1) * 1000);
     }
-    refreshTimer = setTimeout(refresh, delay);
+    refreshTimer = setTimeout(refresh, Math.max(0, refreshDueAt - performance.now()));
     updateCountdown();
   }
   async function refresh() {
@@ -368,7 +369,8 @@ try {
     } finally {
       if (refreshRequest === request) {
         refreshRequest = undefined;
-        scheduleRefresh(Math.max(0, 10000 - (performance.now() - started)));
+        refreshDueAt = started + refreshInterval;
+        scheduleRefresh();
       }
     }
   }
@@ -379,9 +381,9 @@ try {
     refreshRequest = undefined;
     refreshStatus.classList.remove('is-active');
     if (document.hidden) countdown.textContent = '자동 갱신 일시 정지';
-    scheduleRefresh(0);
+    scheduleRefresh();
   });
-  scheduleRefresh(10000);
+  scheduleRefresh();
 } catch {
   board.textContent = '게시물 목록을 불러오지 못했습니다.';
 } finally { void finishPageLoading(); }
