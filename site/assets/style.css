@@ -121,3 +121,37 @@ html:has(#page-loading:not(.page-loading-ready)){overflow:hidden}
 html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-archive-reports/blob/"] {
   color: #8ec5ff;
 }
+
+.archive-refresh {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 10px #0002;
+  font-size: 12px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.archive-refresh-last { display: block; color: var(--muted); }
+.archive-refresh-icon {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.archive-refresh.is-refreshing .archive-refresh-icon { animation: archive-refresh-spin .8s linear infinite; }
+@keyframes archive-refresh-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .archive-refresh.is-refreshing .archive-refresh-icon { animation: none; }
+}
