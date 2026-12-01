@@ -9,6 +9,7 @@ const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labe
   <div class="report-dialog-panel">
     <div class="report-dialog-toolbar">
       <div class="report-dialog-heading">
+        <div class="report-project-label"></div>
         <h2 id="report-dialog-title"></h2>
         <time class="report-published" data-absolute-time></time>
       </div>

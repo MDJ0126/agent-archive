@@ -1,7 +1,7 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs?v=published-time';
+import {bindReportDialog} from './report-dialog.mjs?v=project-heading';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs';
 
 const board = document.querySelector('#project-reports');
@@ -119,6 +119,7 @@ try {
       link.className = 'report-list-row';
       link.setAttribute('aria-haspopup', 'dialog');
       link.href = report.href;
+      link.dataset.projectName = report.projectName;
       label.className = 'report-list-title';
       label.textContent = report.title;
       date.dateTime = report.updated;

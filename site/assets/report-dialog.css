@@ -39,6 +39,19 @@ html:has(.report-dialog[open]) {
 
 .report-dialog-heading { min-width: 0; }
 
+.report-project-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.report-project-label :is(.project-logo, .project-fallback) { width: 18px; height: 18px; flex: none; }
+.report-project-label + #report-title { margin-top: 0; }
+
 .report-dialog-toolbar h2 {
   margin: 0;
   font-size: clamp(1.15rem, 2.4vw, 1.6rem);

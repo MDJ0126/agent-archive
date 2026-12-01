@@ -1,7 +1,8 @@
-import {loadReportContent} from './report-content.mjs';
+import {loadReportContent} from './report-content.mjs?v=project-heading';
 
 export function bindReportDialog(board, dialog) {
   const heading = dialog.querySelector('#report-dialog-title');
+  const project = dialog.querySelector('.report-project-label');
   const date = dialog.querySelector('.report-published');
   const content = dialog.querySelector('.post-body');
   const scrollArea = dialog.querySelector('.report-dialog-scroll');
@@ -45,6 +46,7 @@ export function bindReportDialog(board, dialog) {
     request = new AbortController();
     const signal = request.signal;
     heading.textContent = link.querySelector('.report-list-title').textContent;
+    project.replaceChildren(link.firstElementChild.cloneNode(true), link.dataset.projectName);
     const published = link.querySelector('time');
     date.dateTime = published.dateTime;
     date.textContent = published.dataset.exactTime;

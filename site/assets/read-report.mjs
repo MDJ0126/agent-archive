@@ -1,6 +1,6 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {projectIcon} from './report-source.mjs';
-import {loadReportContent} from './report-content.mjs?v=published-time';
+import {loadReportContent} from './report-content.mjs?v=project-heading';
 import {exactTime} from './relative-time.mjs?v=absolute-date';
 
 const title = document.querySelector('#report-title');
@@ -19,12 +19,13 @@ try {
   }
   document.querySelector('#report-body').replaceChildren(report.body);
   const project = source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1];
-  await fetch(new URL('./project-registry.json', import.meta.url), {signal:AbortSignal.timeout(5000)})
-    .then(response => response.ok ? response.json() : {})
-    .then(registry => {
-      const info = registry[project];
-      if (info) title.prepend(projectIcon(info,info.name));
-    }).catch(() => {});
+  const registry = await fetch(new URL('./project-registry.json', import.meta.url), {signal:AbortSignal.timeout(5000)})
+    .then(response => response.ok ? response.json() : {}).catch(() => ({}));
+  const info = registry[project];
+  const label = document.createElement('div');
+  label.className = 'report-project-label';
+  label.append(projectIcon(info, info?.name || project), info?.name || project);
+  title.before(label);
   const original = document.querySelector('#report-source');
   original.href = source.href;
   original.hidden = false;

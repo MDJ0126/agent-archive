@@ -13,6 +13,15 @@ export async function loadReportContent(path, signal = AbortSignal.timeout(10000
 
   const template = document.createElement('template');
   template.innerHTML = parser.parse(sections[2].replace(/^\s*# [^\n]+\n+/, ''));
+  const metadata = template.content.firstElementChild;
+  if (metadata?.matches('ul')) {
+    for (const item of Array.from(metadata.children)) {
+      if (/^(프로젝트|상태)\s*[:：]/u.test(item.textContent.trim()) && !item.querySelector('ul, ol')) {
+        item.remove();
+      }
+    }
+    if (!metadata.childElementCount) metadata.remove();
+  }
   for (const element of template.content.querySelectorAll('[href], [src]')) {
     const attribute = element.hasAttribute('href') ? 'href' : 'src';
     try {
