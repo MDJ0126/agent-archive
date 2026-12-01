@@ -130,12 +130,7 @@ html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-arc
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 2px 10px #0002;
   font-size: 12px;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;

@@ -266,16 +266,13 @@ try {
   const refreshStatus = document.createElement('aside');
   refreshStatus.className = 'archive-refresh';
   refreshStatus.setAttribute('aria-label', '자동 갱신 상태');
-  refreshStatus.innerHTML = '<span class="archive-refresh-icon" aria-hidden="true"></span><span class="archive-refresh-last">마지막 갱신 <time>—</time></span>';
+  refreshStatus.innerHTML = '<span class="archive-refresh-icon" aria-hidden="true"></span><span class="archive-refresh-last">마지막 갱신 <time data-absolute-time>—</time></span>';
   document.body.append(refreshStatus);
   const progressIcon = refreshStatus.querySelector('.archive-refresh-icon');
   const refreshedAt = refreshStatus.querySelector('time');
-  const kstClock = new Intl.DateTimeFormat('ko-KR', {
-    timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-  });
   function markRefreshed(at) {
     refreshedAt.dateTime = at.toISOString();
-    refreshedAt.textContent = kstClock.format(at) + ' KST';
+    refreshedAt.textContent = exactTime(refreshedAt.dateTime);
   }
   markRefreshed(enteredAt);
   const dialog = document.querySelector('#report-dialog');
