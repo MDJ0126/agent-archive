@@ -111,3 +111,13 @@ html:has(#page-loading:not(.page-loading-ready)){overflow:hidden}
     padding: 9px;
   }
 }
+
+.post-body a[href^="https://github.com/MDJ0126/agent-archive-reports/blob/"] {
+  color: #1759a6;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-archive-reports/blob/"] {
+  color: #8ec5ff;
+}
