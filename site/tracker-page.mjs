@@ -10,7 +10,7 @@ const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labe
     <div class="report-dialog-toolbar">
       <div class="report-dialog-heading">
         <div class="report-project-label"></div>
-        <h2 id="report-dialog-title"></h2>
+        <h2 id="report-dialog-title" tabindex="-1" autofocus></h2>
         <time class="report-published" data-absolute-time></time>
       </div>
       <div class="report-dialog-actions">
@@ -18,7 +18,6 @@ const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labe
           <span class="report-dialog-copy-icon" aria-hidden="true"></span>
           <span data-copy-text aria-live="polite">링크 복사</span>
         </button>
-        <button type="button" class="report-dialog-close" data-report-close aria-label="게시물 닫기" autofocus></button>
       </div>
     </div>
     <div class="report-dialog-scroll" tabindex="0" role="region" aria-label="게시물 본문">

@@ -24,7 +24,6 @@ export function bindReportDialog(board, dialog) {
     opener?.focus({preventScroll: true});
   }
 
-  dialog.querySelector('[data-report-close]').addEventListener('click', close);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     void close();
