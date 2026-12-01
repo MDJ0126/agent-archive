@@ -170,7 +170,8 @@ html:has(.report-dialog[open]) {
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 20px 28px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 82%, var(--paper)) transparent;
   overflow-wrap: anywhere;
 }
 
@@ -181,6 +182,7 @@ html:has(.report-dialog[open]) {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  padding-inline: 28px;
   color: var(--muted);
   text-align: center;
 }
@@ -189,7 +191,7 @@ html:has(.report-dialog[open]) {
 .report-dialog-status:not([data-state=loading]) .page-loading-spinner,
 .report-dialog-status:has([data-report-status]:empty),
 .report-dialog-scroll .post-body:empty { display: none; }
-.report-dialog-scroll .post-body { overflow-x: auto; }
+.report-dialog-scroll .post-body { padding: 20px 28px 28px; }
 .report-dialog-scroll .post-body > :first-child { margin-top: 0; padding-top: 0; }
 
 .report-dialog[open] { animation: report-dialog-in 280ms cubic-bezier(.2,.8,.2,1) both; }
@@ -219,5 +221,6 @@ html:has(.report-dialog[open]) {
   .report-dialog { width: calc(100% - 24px); border-radius: 16px; }
   .report-dialog-panel { height: min(760px, calc(100dvh - 36px)); }
   .report-dialog-toolbar { gap: 10px; padding: 16px; }
-  .report-dialog-scroll { padding: 16px; }
+  .report-dialog-scroll .post-body { padding: 16px; }
+  .report-dialog-status { padding-inline: 16px; }
 }
