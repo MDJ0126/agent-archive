@@ -287,6 +287,16 @@ try {
       const journalsChanged = differs(nextJournals, journals);
       const activityChanged = differs(nextActivity, activityIndex);
       if (!fullChanged && !recentChanged && !journalsChanged && !activityChanged) return;
+      const scrollX = window.scrollX;
+      const scrollY = window.scrollY;
+      const visibleRow = [...board.querySelectorAll('.report-list-row')].find(row => {
+        const {top, bottom} = row.getBoundingClientRect();
+        return bottom > 0 && top < window.innerHeight;
+      });
+      const rowTop = visibleRow?.getBoundingClientRect().top;
+      const calendarScroll = activitySection.querySelector('.activity-scroll');
+      const calendarLeft = calendarScroll.scrollLeft;
+      const calendarAtEnd = calendarScroll.scrollWidth - calendarScroll.clientWidth - calendarLeft <= 1;
       recent = nextRecent ?? recent;
       journals = nextJournals ?? journals;
       activityIndex = nextActivity ?? activityIndex;
@@ -299,9 +309,32 @@ try {
       if (recentChanged || journalsChanged) updatePosts();
       if (activityChanged || journalsChanged) updateActivityCounts();
       addProjectButtons();
-      if (search.value.trim()) search.dispatchEvent(new Event('input'));
-      else if (day) void selectDay(day);
-      else show(title.dataset.project);
+      const query = search.value.trim().toLowerCase();
+      const project = title.dataset.project;
+      const posts = isJournal() ? journalEntries : nextFull ?? previousPosts;
+      if (query || day) {
+        // Refresh filtered rows directly so the loading message cannot collapse the page.
+        if (posts && (isJournal() ? journalsChanged : fullChanged)) {
+          const matches = query
+            ? posts.filter(post => post.title.toLowerCase().includes(query))
+            : posts.filter(post => post.date === day && (!project || post.project === project));
+          if (matches.length) renderRows(matches);
+          else board.textContent = query ? '일치하는 제목이 없습니다.' : '이 날짜에 작성된 게시물이 없습니다.';
+        }
+        updateActivity(project);
+      } else if (isJournal() ? journalsChanged : recentChanged || fullChanged) {
+        show(project);
+      } else {
+        updateActivity(project);
+      }
+      if (!calendarAtEnd) calendarScroll.scrollLeft = calendarLeft;
+      const replacement = visibleRow && [...board.querySelectorAll('.report-list-row')]
+        .find(row => row.href === visibleRow.href);
+      window.scrollTo({
+        left: scrollX,
+        top: replacement ? window.scrollY + replacement.getBoundingClientRect().top - rowTop : scrollY,
+        behavior: 'instant',
+      });
     } finally {
       if (refreshRequest === request) {
         refreshRequest = undefined;
