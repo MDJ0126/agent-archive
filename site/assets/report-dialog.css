@@ -74,7 +74,8 @@ html:has(.report-dialog[open]) {
   flex: none;
 }
 
-.report-dialog-actions button {
+.report-dialog-actions button,
+.report-dialog-footer button {
   min-height: 40px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -90,6 +91,10 @@ html:has(.report-dialog[open]) {
   gap: 8px;
   min-width: 102px;
   padding-inline: 11px;
+}
+
+.report-dialog-actions .copy-link,
+.report-dialog-footer button {
   border-color: color-mix(in srgb, var(--green) 42%, var(--line));
   background: color-mix(in srgb, var(--green) 12%, var(--paper));
   color: var(--green);
@@ -97,7 +102,8 @@ html:has(.report-dialog[open]) {
   font-weight: 650;
 }
 
-.report-dialog-actions .copy-link:hover {
+.report-dialog-actions .copy-link:hover,
+.report-dialog-footer button:hover {
   background: color-mix(in srgb, var(--green) 22%, var(--paper));
   border-color: var(--green);
 }
@@ -182,6 +188,7 @@ html:has(.report-dialog[open]) {
   .report-dialog-footer {
     display: block;
     flex: none;
+    padding: 10px 16px;
     border-top: 1px solid var(--line);
   }
 
@@ -189,15 +196,7 @@ html:has(.report-dialog[open]) {
     display: block;
     width: 100%;
     min-height: 48px;
-    border: 0;
-    border-radius: 0;
-    background: color-mix(in srgb, var(--green) 12%, var(--paper));
-    color: var(--ink);
-    font: inherit;
-    font-weight: 650;
   }
-
-  .report-dialog-footer button:focus-visible { outline-offset: -3px; }
 }
 
 .report-dialog[open] { animation: report-dialog-in 280ms cubic-bezier(.2,.8,.2,1) both; }
