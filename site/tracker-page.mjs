@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {WORKFLOW} from './assets/report-contract.mjs';
 const appVersion=createHash('sha256').update(readFileSync(new URL('./assets/app.js',import.meta.url))).update(readFileSync(new URL('./assets/tracker-record-view.mjs',import.meta.url))).digest('hex').slice(0,12);
-const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labelledby="report-dialog-title">
+export const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labelledby="report-dialog-title">
   <div class="report-dialog-panel">
     <div class="report-dialog-toolbar">
       <div class="report-dialog-heading">

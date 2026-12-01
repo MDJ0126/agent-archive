@@ -1,10 +1,10 @@
 import {Marked} from '../vendor/marked/marked.esm.js';
-import {reportMarkdownURL} from './report-source.mjs';
+import {journalMarkdownURL,reportMarkdownURL} from './report-source.mjs?v=journal';
 
 const parser = new Marked({gfm: true, renderer: {html: () => ''}});
 
-export async function loadReportContent(path, signal = AbortSignal.timeout(10000)) {
-  const source = reportMarkdownURL(path);
+export async function loadReportContent(path, signal = AbortSignal.timeout(10000), {journal = false} = {}) {
+  const source = journal ? journalMarkdownURL(path) : reportMarkdownURL(path);
   const response = await fetch(source, {cache: 'no-cache', signal});
   if (!response.ok) throw new Error(`Report HTTP ${response.status}`);
   const markdown = await response.text();
@@ -14,7 +14,7 @@ export async function loadReportContent(path, signal = AbortSignal.timeout(10000
   const template = document.createElement('template');
   template.innerHTML = parser.parse(sections[2].replace(/^\s*# [^\n]+\n+/, ''));
   const metadata = template.content.firstElementChild;
-  if (metadata?.matches('ul')) {
+  if (!journal && metadata?.matches('ul')) {
     for (const item of Array.from(metadata.children)) {
       if (/^(프로젝트|상태)\s*[:：]/u.test(item.textContent.trim()) && !item.querySelector('ul, ol')) {
         item.remove();

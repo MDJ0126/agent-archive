@@ -1,4 +1,4 @@
-import {loadReportContent} from './report-content.mjs?v=project-heading';
+import {loadReportContent} from './report-content.mjs?v=journal';
 
 export function bindReportDialog(board, dialog) {
   const heading = dialog.querySelector('#report-dialog-title');
@@ -37,7 +37,9 @@ export function bindReportDialog(board, dialog) {
     const link = event.target.closest('a.report-list-row');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
-    const path = new URL(link.href).searchParams.get('report');
+    const params = new URL(link.href).searchParams;
+    const journal = params.has('journal');
+    const path = journal ? params.get('journal') : params.get('report');
     if (!path) return;
     event.preventDefault();
 
@@ -59,7 +61,7 @@ export function bindReportDialog(board, dialog) {
     scrollArea.scrollTop = 0;
 
     try {
-      const report = await loadReportContent(path, AbortSignal.any([signal, AbortSignal.timeout(10000)]));
+      const report = await loadReportContent(path, AbortSignal.any([signal, AbortSignal.timeout(10000)]), {journal});
       if (signal.aborted) return;
       heading.textContent = report.title || heading.textContent;
       content.append(report.body);

@@ -1,4 +1,4 @@
-const reportRoot = new URL('https://raw.githubusercontent.com/MDJ0126/agent-archive-reports/refs/heads/main/reports/');
+const archiveRoot = new URL('https://raw.githubusercontent.com/MDJ0126/agent-archive-reports/refs/heads/main/');
 
 export function reportSourceURL(path) {
   const segments = String(path).split('/');
@@ -8,7 +8,16 @@ export function reportSourceURL(path) {
   if (segments[0] === 'projects' && segments[1] === 'dotaction') {
     segments[1] = 'camp-guardian';
   }
-  return new URL(segments.map(encodeURIComponent).join('/'), reportRoot);
+  return new URL('reports/' + segments.map(encodeURIComponent).join('/'), archiveRoot);
+}
+
+export const journalIndexURL = new URL('journals/index.json', archiveRoot);
+
+export function journalMarkdownURL(filename) {
+  if (typeof filename !== 'string' || !/^[^/\\?#\u0000-\u001f]+\.md$/u.test(filename)) {
+    throw new Error('Invalid journal entry');
+  }
+  return new URL('journals/entries/' + encodeURIComponent(filename), archiveRoot);
 }
 
 export async function fetchReportRecords(localRecords = [], indexPath = 'tracker-data.json') {
