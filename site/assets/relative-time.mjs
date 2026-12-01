@@ -51,7 +51,7 @@ export function timeHTML(value, className = '') {
  return `<time${classAttribute} datetime="${escape(value)}" data-exact-time="${label}">${label}</time>`;
 }
 
-const selector = 'time[datetime]';
+const selector = 'time[datetime]:not([data-absolute-time])';
 
 function refreshTime(node, now) {
  const label = relativeTime(node.dateTime, now);

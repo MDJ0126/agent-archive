@@ -29,7 +29,7 @@ html:has(.report-dialog[open]) {
 
 .report-dialog-toolbar {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
   gap: 20px;
@@ -37,13 +37,22 @@ html:has(.report-dialog[open]) {
   border-bottom: 1px solid var(--line);
 }
 
+.report-dialog-heading { min-width: 0; }
+
 .report-dialog-toolbar h2 {
   margin: 0;
-  align-self: center;
   font-size: clamp(1.15rem, 2.4vw, 1.6rem);
   line-height: 1.4;
   letter-spacing: -.04em;
   overflow-wrap: anywhere;
+}
+
+.report-dialog-date {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .report-dialog-actions {
@@ -56,20 +65,66 @@ html:has(.report-dialog[open]) {
 .report-dialog-actions button {
   min-height: 40px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--paper);
   color: var(--ink);
+  transition: background-color 150ms, color 150ms, border-color 150ms;
 }
 
 .report-dialog-actions .copy-link {
-  min-width: 85px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 102px;
+  padding-inline: 11px;
+  border-color: color-mix(in srgb, var(--green) 42%, var(--line));
+  background: color-mix(in srgb, var(--green) 12%, var(--paper));
+  color: var(--green);
   font-size: .82rem;
-  font-weight: 600;
+  font-weight: 650;
 }
 
-.report-dialog-actions button:hover {
+.report-dialog-actions .copy-link:hover {
+  background: color-mix(in srgb, var(--green) 22%, var(--paper));
   border-color: var(--green);
-  color: var(--green);
+}
+
+.report-dialog-actions .copy-link[data-copied] {
+  border-color: color-mix(in srgb, var(--success-ink) 38%, var(--line));
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.report-dialog-copy-icon {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.report-dialog-copy-icon::before,
+.report-dialog-copy-icon::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 10px;
+  border: 1.4px solid currentColor;
+  border-radius: 2px;
+}
+
+.report-dialog-copy-icon::before { inset: 0 auto auto 0; }
+.report-dialog-copy-icon::after { inset: auto 0 0 auto; background: var(--paper); }
+
+.report-dialog-actions [data-copied] .report-dialog-copy-icon::before { content: none; }
+.report-dialog-actions [data-copied] .report-dialog-copy-icon::after {
+  inset: 2px 3px auto auto;
+  width: 6px;
+  height: 11px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: transparent;
+  transform: rotate(45deg);
 }
 
 .report-dialog-actions button:focus-visible {
@@ -77,14 +132,41 @@ html:has(.report-dialog[open]) {
   outline-offset: 2px;
 }
 
-.report-dialog-close {
+.report-dialog-actions .report-dialog-close {
+  position: relative;
   width: 40px;
   padding: 0;
-  font-size: 1.4rem;
-  line-height: 1;
+  border-color: transparent;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 10%, var(--paper));
+  color: var(--muted);
 }
 
+.report-dialog-actions .report-dialog-close:hover {
+  background: color-mix(in srgb, var(--muted) 20%, var(--paper));
+  color: var(--ink);
+}
+
+.report-dialog-close::before,
+.report-dialog-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.report-dialog-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.report-dialog-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
 .report-dialog-scroll {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
@@ -92,20 +174,31 @@ html:has(.report-dialog[open]) {
   overflow-wrap: anywhere;
 }
 
-.report-dialog-scroll .post-body { overflow-x: auto; }
-.report-dialog-scroll .post-body > :first-child { margin-top: 0; padding-top: 0; }
-.report-dialog-status { margin: 12px 0; color: var(--muted); }
-.report-dialog-status:empty, .report-dialog-scroll .post-body:empty { display: none; }
+.report-dialog-scroll:has([data-report-status]:not(:empty)) { align-content: center; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .report-dialog[open] { animation: report-dialog-in 260ms cubic-bezier(.2,.8,.2,1) both; }
-  .report-dialog[open]::backdrop { animation: report-backdrop-in 220ms ease-out both; }
-  .report-dialog[open].is-closing { animation: report-dialog-out 170ms ease-in both; }
-  .report-dialog[open].is-closing::backdrop { animation: report-backdrop-out 170ms ease-in both; }
+.report-dialog-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  text-align: center;
 }
 
+.report-dialog-status .page-loading-spinner { width: 26px; height: 26px; color: var(--green); }
+.report-dialog-status:not([data-state=loading]) .page-loading-spinner,
+.report-dialog-status:has([data-report-status]:empty),
+.report-dialog-scroll .post-body:empty { display: none; }
+.report-dialog-scroll .post-body { overflow-x: auto; }
+.report-dialog-scroll .post-body > :first-child { margin-top: 0; padding-top: 0; }
+
+.report-dialog[open] { animation: report-dialog-in 280ms cubic-bezier(.2,.8,.2,1) both; }
+.report-dialog[open]::backdrop { animation: report-backdrop-in 240ms ease-out both; }
+.report-dialog[open].is-closing { animation: report-dialog-out 180ms ease-in both; }
+.report-dialog[open].is-closing::backdrop { animation: report-backdrop-out 180ms ease-in both; }
+
 @keyframes report-dialog-in {
-  from { opacity: 0; transform: translateY(18px) scale(.975); }
+  from { opacity: 0; transform: translateY(22px) scale(.97); }
   to { opacity: 1; transform: none; }
 }
 

@@ -2,10 +2,13 @@ import {loadReportContent} from './report-content.mjs';
 
 export function bindReportDialog(board, dialog) {
   const heading = dialog.querySelector('#report-dialog-title');
+  const date = dialog.querySelector('.report-dialog-date');
   const content = dialog.querySelector('.post-body');
   const scrollArea = dialog.querySelector('.report-dialog-scroll');
   const status = dialog.querySelector('.report-dialog-status');
+  const statusText = status.querySelector('[data-report-status]');
   const copy = dialog.querySelector('[data-copy-url]');
+  const copyText = copy.querySelector('[data-copy-text]');
   let opener;
   let request;
   let pressedBackdrop;
@@ -42,9 +45,15 @@ export function bindReportDialog(board, dialog) {
     request = new AbortController();
     const signal = request.signal;
     heading.textContent = link.querySelector('.report-list-title').textContent;
+    const published = link.querySelector('time');
+    date.dateTime = published.dateTime;
+    date.title = published.dataset.exactTime;
+    date.textContent = date.title.split(' ')[0];
     copy.dataset.copyUrl = link.href;
-    copy.textContent = '링크 복사';
-    status.textContent = '게시물을 불러오는 중입니다.';
+    copyText.textContent = '링크 복사';
+    copy.removeAttribute('data-copied');
+    status.dataset.state = 'loading';
+    statusText.textContent = '불러오는 중';
     content.replaceChildren();
     dialog.showModal();
     scrollArea.scrollTop = 0;
@@ -54,9 +63,12 @@ export function bindReportDialog(board, dialog) {
       if (signal.aborted) return;
       heading.textContent = report.title || heading.textContent;
       content.append(report.body);
-      status.textContent = '';
+      statusText.textContent = '';
     } catch {
-      if (!signal.aborted) status.textContent = '게시물을 불러오지 못했습니다. 닫은 뒤 다시 열어 주세요.';
+      if (!signal.aborted) {
+        status.dataset.state = 'error';
+        statusText.textContent = '게시물을 불러오지 못했습니다. 닫은 뒤 다시 열어 주세요.';
+      }
     }
   });
 }

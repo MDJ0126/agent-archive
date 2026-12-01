@@ -1,7 +1,7 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs';
+import {bindReportDialog} from './report-dialog.mjs?v=metadata-loader';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs';
 
 const board = document.querySelector('#project-reports');

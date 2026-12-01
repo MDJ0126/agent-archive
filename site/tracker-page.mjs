@@ -8,14 +8,23 @@ const appVersion=createHash('sha256').update(readFileSync(new URL('./assets/app.
 const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labelledby="report-dialog-title">
   <div class="report-dialog-panel">
     <div class="report-dialog-toolbar">
-      <h2 id="report-dialog-title"></h2>
+      <div class="report-dialog-heading">
+        <h2 id="report-dialog-title"></h2>
+        <time class="report-dialog-date" data-absolute-time></time>
+      </div>
       <div class="report-dialog-actions">
-        <button type="button" class="copy-link" data-copy-url aria-live="polite">링크 복사</button>
-        <button type="button" class="report-dialog-close" data-report-close aria-label="게시물 닫기" autofocus>×</button>
+        <button type="button" class="copy-link" data-copy-url>
+          <span class="report-dialog-copy-icon" aria-hidden="true"></span>
+          <span data-copy-text aria-live="polite">링크 복사</span>
+        </button>
+        <button type="button" class="report-dialog-close" data-report-close aria-label="게시물 닫기" autofocus></button>
       </div>
     </div>
     <div class="report-dialog-scroll" tabindex="0" role="region" aria-label="게시물 본문">
-      <p class="report-dialog-status" role="status"></p>
+      <div class="report-dialog-status" role="status">
+        <span class="page-loading-spinner" aria-hidden="true"></span>
+        <span data-report-status></span>
+      </div>
       <div class="post-body"></div>
     </div>
   </div>
