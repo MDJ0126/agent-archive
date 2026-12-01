@@ -10,7 +10,7 @@ const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labe
     <div class="report-dialog-toolbar">
       <div class="report-dialog-heading">
         <h2 id="report-dialog-title"></h2>
-        <time class="report-dialog-date" data-absolute-time></time>
+        <time class="report-published" data-absolute-time></time>
       </div>
       <div class="report-dialog-actions">
         <button type="button" class="copy-link" data-copy-url>

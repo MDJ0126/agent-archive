@@ -1,6 +1,7 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {projectIcon} from './report-source.mjs';
-import {loadReportContent} from './report-content.mjs';
+import {loadReportContent} from './report-content.mjs?v=published-time';
+import {exactTime} from './relative-time.mjs?v=absolute-date';
 
 const title = document.querySelector('#report-title');
 try {
@@ -8,6 +9,14 @@ try {
   const {source} = report;
   title.textContent = report.title || '보고서';
   document.title = title.textContent + ' · 에이전트 아카이브';
+  if (Number.isFinite(Date.parse(report.date))) {
+    const published = document.createElement('time');
+    published.className = 'report-published';
+    published.setAttribute('data-absolute-time', '');
+    published.dateTime = report.date;
+    published.textContent = exactTime(report.date);
+    title.after(published);
+  }
   document.querySelector('#report-body').replaceChildren(report.body);
   const project = source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1];
   await fetch(new URL('./project-registry.json', import.meta.url), {signal:AbortSignal.timeout(5000)})

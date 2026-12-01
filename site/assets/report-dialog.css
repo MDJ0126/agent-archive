@@ -47,7 +47,7 @@ html:has(.report-dialog[open]) {
   overflow-wrap: anywhere;
 }
 
-.report-dialog-date {
+.report-published {
   display: block;
   margin-top: 5px;
   color: var(--muted);

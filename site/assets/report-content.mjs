@@ -25,6 +25,7 @@ export async function loadReportContent(path, signal = AbortSignal.timeout(10000
   }
   return {
     title: /^title:\s*(.+)$/m.exec(sections[1])?.[1].trim(),
+    date: /^date:[ \t]*(.+)$/m.exec(sections[1])?.[1].trim(),
     body: template.content,
     source,
   };

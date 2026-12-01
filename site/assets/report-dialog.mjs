@@ -2,7 +2,7 @@ import {loadReportContent} from './report-content.mjs';
 
 export function bindReportDialog(board, dialog) {
   const heading = dialog.querySelector('#report-dialog-title');
-  const date = dialog.querySelector('.report-dialog-date');
+  const date = dialog.querySelector('.report-published');
   const content = dialog.querySelector('.post-body');
   const scrollArea = dialog.querySelector('.report-dialog-scroll');
   const status = dialog.querySelector('.report-dialog-status');
@@ -47,8 +47,7 @@ export function bindReportDialog(board, dialog) {
     heading.textContent = link.querySelector('.report-list-title').textContent;
     const published = link.querySelector('time');
     date.dateTime = published.dateTime;
-    date.title = published.dataset.exactTime;
-    date.textContent = date.title.split(' ')[0];
+    date.textContent = published.dataset.exactTime;
     copy.dataset.copyUrl = link.href;
     copyText.textContent = '링크 복사';
     copy.removeAttribute('data-copied');
