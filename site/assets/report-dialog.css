@@ -139,7 +139,7 @@ html:has(.report-dialog[open]) {
   transform: rotate(45deg);
 }
 
-.report-dialog-actions button:focus-visible {
+.report-dialog button:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
@@ -175,6 +175,30 @@ html:has(.report-dialog[open]) {
 .report-dialog-scroll .post-body:empty { display: none; }
 .report-dialog-scroll .post-body { padding: 20px 28px 28px; }
 .report-dialog-scroll .post-body > :first-child { margin-top: 0; padding-top: 0; }
+
+.report-dialog-footer { display: none; }
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .report-dialog-footer {
+    display: block;
+    flex: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .report-dialog-footer button {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 0;
+    background: color-mix(in srgb, var(--green) 12%, var(--paper));
+    color: var(--ink);
+    font: inherit;
+    font-weight: 650;
+  }
+
+  .report-dialog-footer button:focus-visible { outline-offset: -3px; }
+}
 
 .report-dialog[open] { animation: report-dialog-in 280ms cubic-bezier(.2,.8,.2,1) both; }
 .report-dialog[open]::backdrop { animation: report-backdrop-in 240ms ease-out both; }

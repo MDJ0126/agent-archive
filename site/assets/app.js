@@ -1,7 +1,7 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js?v=board-tabs';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs?v=journal';
+import {bindReportDialog} from './report-dialog.mjs?v=mobile-close';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs?v=visibility-refresh';
 import {fetchJournalRecords} from './journal-records.mjs?v=visibility-refresh';
 
@@ -258,6 +258,7 @@ try {
   restore();
   await activityReady;
 
+  const mobile = window.matchMedia('(max-width: 600px), (hover: none) and (pointer: coarse)');
   let refreshTimer;
   let refreshProgress;
   let refreshRequest;
@@ -267,7 +268,6 @@ try {
   refreshStatus.className = 'archive-refresh';
   refreshStatus.setAttribute('aria-label', '자동 갱신 상태');
   refreshStatus.innerHTML = '<span class="archive-refresh-icon" aria-hidden="true"></span><span class="archive-refresh-last">마지막 갱신 <time data-absolute-time>—</time></span>';
-  document.body.append(refreshStatus);
   const progressIcon = refreshStatus.querySelector('.archive-refresh-icon');
   const refreshedAt = refreshStatus.querySelector('time');
   const localDate = new Intl.DateTimeFormat('ko-KR', {
@@ -284,7 +284,7 @@ try {
   const dialog = document.querySelector('#report-dialog');
   const differs = (next, previous) => next !== null && JSON.stringify(next) !== JSON.stringify(previous);
   function scheduleRefresh() {
-    if (document.hidden) return;
+    if (mobile.matches || document.hidden) return;
     const remaining = Math.max(0, refreshDueAt - performance.now());
     const elapsed = refreshInterval - remaining;
     refreshProgress?.cancel();
@@ -295,7 +295,7 @@ try {
     refreshTimer = setTimeout(refresh, remaining);
   }
   async function refresh() {
-    if (document.hidden || refreshRequest) return;
+    if (mobile.matches || document.hidden || refreshRequest) return;
     refreshProgress.finish();
     const request = refreshRequest = new AbortController();
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(5000)]);
@@ -310,7 +310,7 @@ try {
           .then(posts => decorate(mergeReportRecords([], posts))).catch(() => null) : null,
         previousFull?.catch(() => null),
       ]);
-      if (request.signal.aborted || document.hidden) return;
+      if (request.signal.aborted || mobile.matches || document.hidden) return;
       // Keep the dialog's return focus target and the expanded list intact.
       if (dialog.open || more.disabled || board.contains(document.activeElement)) return;
       const fullChanged = differs(nextFull, previousPosts);
@@ -382,7 +382,21 @@ try {
     if (document.hidden) refreshProgress?.pause();
     scheduleRefresh();
   });
-  scheduleRefresh();
+  function updateRefreshMode() {
+    if (mobile.matches) {
+      clearTimeout(refreshTimer);
+      refreshRequest?.abort();
+      refreshRequest = undefined;
+      refreshProgress?.cancel();
+      refreshStatus.remove();
+      return;
+    }
+    document.body.append(refreshStatus);
+    refreshDueAt = performance.now() + refreshInterval;
+    scheduleRefresh();
+  }
+  mobile.addEventListener('change', updateRefreshMode);
+  updateRefreshMode();
 } catch {
   board.textContent = '게시물 목록을 불러오지 못했습니다.';
 } finally { void finishPageLoading(); }

@@ -27,6 +27,9 @@ const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labe
       </div>
       <div class="post-body"></div>
     </div>
+    <div class="report-dialog-footer">
+      <button type="button" data-report-close>닫기</button>
+    </div>
   </div>
 </dialog>`;
 export function trackerRecords(posts,projects,projectGroups={}){
