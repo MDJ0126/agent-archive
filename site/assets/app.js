@@ -259,16 +259,16 @@ try {
   await activityReady;
 
   let refreshTimer;
-  let countdownTimer;
+  let refreshProgress;
   let refreshRequest;
   const refreshInterval = 10000;
   let refreshDueAt = performance.now() + refreshInterval;
   const refreshStatus = document.createElement('aside');
   refreshStatus.className = 'archive-refresh';
   refreshStatus.setAttribute('aria-label', '자동 갱신 상태');
-  refreshStatus.innerHTML = '<span class="archive-refresh-icon" aria-hidden="true"></span><div><span data-refresh-countdown></span><span class="archive-refresh-last">마지막 갱신 <time>—</time></span></div>';
+  refreshStatus.innerHTML = '<span class="archive-refresh-icon" aria-hidden="true"></span><span class="archive-refresh-last">마지막 갱신 <time>—</time></span>';
   document.body.append(refreshStatus);
-  const countdown = refreshStatus.querySelector('[data-refresh-countdown]');
+  const progressIcon = refreshStatus.querySelector('.archive-refresh-icon');
   const refreshedAt = refreshStatus.querySelector('time');
   const kstClock = new Intl.DateTimeFormat('ko-KR', {
     timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
@@ -282,20 +282,18 @@ try {
   const differs = (next, previous) => next !== null && JSON.stringify(next) !== JSON.stringify(previous);
   function scheduleRefresh() {
     if (document.hidden) return;
-    refreshStatus.classList.add('is-active');
-    function updateCountdown() {
-      const remaining = Math.max(0, refreshDueAt - performance.now());
-      const seconds = Math.ceil(remaining / 1000);
-      countdown.textContent = seconds ? `다음 확인 ${seconds}초` : '갱신 확인 중';
-      if (seconds) countdownTimer = setTimeout(updateCountdown, remaining - (seconds - 1) * 1000);
-    }
-    refreshTimer = setTimeout(refresh, Math.max(0, refreshDueAt - performance.now()));
-    updateCountdown();
+    const remaining = Math.max(0, refreshDueAt - performance.now());
+    const elapsed = refreshInterval - remaining;
+    refreshProgress?.cancel();
+    refreshProgress = progressIcon.animate(
+      [{ '--archive-refresh-fill': '0%' }, { '--archive-refresh-fill': '100%' }],
+      { duration: refreshInterval, delay: -elapsed, fill: 'forwards', easing: 'linear' },
+    );
+    refreshTimer = setTimeout(refresh, remaining);
   }
   async function refresh() {
     if (document.hidden || refreshRequest) return;
-    clearTimeout(countdownTimer);
-    countdown.textContent = '갱신 확인 중';
+    refreshProgress.finish();
     const request = refreshRequest = new AbortController();
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(5000)]);
     const started = performance.now();
@@ -376,11 +374,9 @@ try {
   }
   document.addEventListener('visibilitychange', () => {
     clearTimeout(refreshTimer);
-    clearTimeout(countdownTimer);
     refreshRequest?.abort();
     refreshRequest = undefined;
-    refreshStatus.classList.remove('is-active');
-    if (document.hidden) countdown.textContent = '자동 갱신 일시 정지';
+    if (document.hidden) refreshProgress?.pause();
     scheduleRefresh();
   });
   scheduleRefresh();

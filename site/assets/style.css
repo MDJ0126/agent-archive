@@ -142,16 +142,14 @@ html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-arc
   pointer-events: none;
 }
 .archive-refresh-last { display: block; color: var(--muted); }
-.archive-refresh-icon {
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--line);
-  border-top-color: currentColor;
-  border-radius: 50%;
-  color: var(--ink);
+@property --archive-refresh-fill {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
 }
-.archive-refresh.is-active .archive-refresh-icon { animation: archive-refresh-spin .8s linear infinite; }
-@keyframes archive-refresh-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .archive-refresh.is-active .archive-refresh-icon { animation-duration: 2s; }
+.archive-refresh-icon {
+  flex: 0 0 18px;
+  height: 18px;
+  background: conic-gradient(currentColor var(--archive-refresh-fill), var(--line) 0);
+  mask-image: radial-gradient(circle, transparent 5.5px, #000 6px 8.5px, transparent 9px);
 }
