@@ -1,4 +1,4 @@
-import {finishPageLoading} from './page-loading.mjs';
+import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {Marked} from '../vendor/marked/marked.esm.js';
 import {reportMarkdownURL,projectIcon} from './report-source.mjs';
 

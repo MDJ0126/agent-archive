@@ -1,4 +1,4 @@
-import {finishPageLoading} from './page-loading.mjs';
+import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js';
 import {exactTime} from './relative-time.mjs';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs';
