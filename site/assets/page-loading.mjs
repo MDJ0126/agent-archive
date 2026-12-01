@@ -10,6 +10,14 @@ export async function finishPageLoading() {
     ]);
   } finally {
     clearTimeout(timeout);
-    requestAnimationFrame(() => requestAnimationFrame(() => overlay.remove()));
+    requestAnimationFrame(() => {
+      if (!overlay.isConnected) return;
+      const fade = overlay.animate([{opacity: 1}, {opacity: 0}], {
+        duration: 220,
+        easing: 'ease-out',
+        fill: 'forwards',
+      });
+      fade.finished.then(() => overlay.remove(), () => overlay.remove());
+    });
   }
 }
