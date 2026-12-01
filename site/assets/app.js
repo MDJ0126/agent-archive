@@ -2,8 +2,8 @@ import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js?v=board-tabs';
 import {exactTime} from './relative-time.mjs';
 import {bindReportDialog} from './report-dialog.mjs?v=journal';
-import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs';
-import {fetchJournalRecords} from './journal-records.mjs';
+import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs?v=visibility-refresh';
+import {fetchJournalRecords} from './journal-records.mjs?v=visibility-refresh';
 
 const board = document.querySelector('#project-reports');
 const nav = document.querySelector('#project-nav');
@@ -16,24 +16,30 @@ const isJournal = () => location.pathname.startsWith(journalURL.pathname);
 bindReportDialog(board, document.querySelector('#report-dialog'));
 try {
   const labelsURL = new URL('./project-registry.json', import.meta.url);
-  const [registry, recent, journals] = await Promise.all([
+  const [registry, initialRecent, initialJournals] = await Promise.all([
     fetch(labelsURL).then(response => response.ok ? response.json() : {}),
     fetchReportRecords([], 'tracker-summary.json').catch(() => null),
     fetchJournalRecords().catch(() => null),
   ]);
+  let recent = initialRecent, journals = initialJournals;
   const decorate = posts => posts.map(post => ({
     ...post,
     href: new URL(post.href, archiveURL).href,
     projectName: registry[post.project]?.name || post.project || '일지',
   }));
   const projects = new Map(Object.keys(registry).map(project => [project, []]));
-  const recentReports = decorate(mergeReportRecords([], recent || []));
-  const journalEntries = decorate(journals || []);
-  for (const report of recentReports) {
-    if (!projects.has(report.project)) projects.set(report.project, []);
-    projects.get(report.project).push(report);
+  let recentReports, journalEntries, activityPosts;
+  function updatePosts() {
+    recentReports = decorate(mergeReportRecords([], recent || []));
+    journalEntries = decorate(journals || []);
+    for (const rows of projects.values()) rows.length = 0;
+    for (const report of recentReports) {
+      if (!projects.has(report.project)) projects.set(report.project, []);
+      projects.get(report.project).push(report);
+    }
+    activityPosts = [...recentReports, ...journalEntries].sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated));
   }
-  const activityPosts = [...recentReports, ...journalEntries].sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated));
+  updatePosts();
   const expanded = new Map();
   const activitySection = document.querySelector('.activity-board');
   let activity;
@@ -63,28 +69,41 @@ try {
       if (day === date && title.dataset.project === project && isJournal() === journal) board.textContent = '게시물 목록을 불러오지 못했습니다.';
     }
   }
-  const activityReady = fetch(reportSourceURL('tracker-activity.json'), {cache:'no-cache', signal:AbortSignal.timeout(5000)})
-    .then(response => response.ok ? response.json() : Promise.reject())
-    .then(data => {
-      if (!data.all || !data.projects) throw new Error('Invalid activity data');
-      for (const {date,project} of journalEntries) {
-        data.all[date] = (data.all[date] || 0) + 1;
-        if (Object.hasOwn(registry, project)) {
-          const counts = data.projects[project] ||= {};
-          counts[date] = (counts[date] || 0) + 1;
-        }
+  async function fetchActivity(signal = AbortSignal.timeout(5000)) {
+    const response = await fetch(reportSourceURL('tracker-activity.json'), {cache:'no-cache', signal});
+    if (!response.ok) throw new Error('Activity index unavailable');
+    const data = await response.json();
+    if (!data.all || !data.projects) throw new Error('Invalid activity data');
+    return data;
+  }
+  let activityIndex;
+  function updateActivityCounts() {
+    if (!activityIndex) return;
+    const data = structuredClone(activityIndex);
+    for (const {date,project} of journalEntries) {
+      data.all[date] = (data.all[date] || 0) + 1;
+      if (Object.hasOwn(registry, project)) {
+        const counts = data.projects[project] ||= {};
+        counts[date] = (counts[date] || 0) + 1;
       }
-      activity = data;
-      updateActivity(title.dataset.project || '');
-    }).catch(() => { activitySection.hidden = true; });
+    }
+    activity = data;
+    activitySection.hidden = false;
+  }
+  const activityReady = fetchActivity().then(data => {
+    activityIndex = data;
+    updateActivityCounts();
+    updateActivity(title.dataset.project || '');
+  }).catch(() => { activitySection.hidden = true; });
   let allReports;
   async function loadAllPosts() {
     if (isJournal()) {
       if (!journals) throw new Error('Journal index unavailable');
       return journalEntries;
     }
-    return allReports ||= fetchReportRecords().then(posts => decorate(mergeReportRecords([], posts))).catch(error => {
-      allReports = undefined;
+    const pending = allReports ||= fetchReportRecords().then(posts => decorate(mergeReportRecords([], posts)));
+    return pending.catch(error => {
+      if (allReports === pending) allReports = undefined;
       throw error;
     });
   }
@@ -103,7 +122,6 @@ try {
   });
   const visibleProjectLimit = 5;
   const recentTime = rows => Date.parse(rows[0]?.updated) || 0;
-  const projectEntries = [...projects].sort(([, left], [, right]) => recentTime(right) - recentTime(left));
   const extraProjects = document.createElement('div');
   extraProjects.id = 'project-extra';
   extraProjects.hidden = true;
@@ -191,25 +209,31 @@ try {
     }
   });
 
-  for (const [index, [project, reports]] of [['', []], ...projectEntries].entries()) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    const label = document.createElement('span');
-    label.textContent = project ? registry[project]?.name || reports[0]?.projectName || project : '전체';
-    if (project) button.append(projectIcon(registry[project],label.textContent));
-    button.append(label);
-    button.addEventListener('click', () => {
-      const url = new URL(location.href);
-      if (project) url.searchParams.set('project', project); else url.searchParams.delete('project');
-      search.value = '';
-      day = '';
-      history.pushState(null, '', url);
-      show(project);
-    });
-    buttons.set(project, button);
-    (index <= visibleProjectLimit ? nav : extraProjects).append(button);
+  function addProjectButtons() {
+    const projectEntries = [...projects].sort(([, left], [, right]) => recentTime(right) - recentTime(left));
+    for (const [project, reports] of [['', []], ...projectEntries]) {
+      if (buttons.has(project)) continue;
+      const index = buttons.size;
+      const button = document.createElement('button');
+      button.type = 'button';
+      const label = document.createElement('span');
+      label.textContent = project ? registry[project]?.name || reports[0]?.projectName || project : '전체';
+      if (project) button.append(projectIcon(registry[project],label.textContent));
+      button.append(label);
+      button.addEventListener('click', () => {
+        const url = new URL(location.href);
+        if (project) url.searchParams.set('project', project); else url.searchParams.delete('project');
+        search.value = '';
+        day = '';
+        history.pushState(null, '', url);
+        show(project);
+      });
+      buttons.set(project, button);
+      (index <= visibleProjectLimit ? nav : extraProjects).append(button);
+    }
+    if (projectEntries.length > visibleProjectLimit && !toggle.isConnected) nav.append(toggle, extraProjects);
   }
-  if (projectEntries.length > visibleProjectLimit) nav.append(toggle, extraProjects);
+  addProjectButtons();
   for (const tab of tabs) tab.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -232,6 +256,66 @@ try {
   window.addEventListener('popstate', restore);
   restore();
   await activityReady;
+
+  let refreshTimer;
+  let refreshRequest;
+  const dialog = document.querySelector('#report-dialog');
+  const differs = (next, previous) => next !== null && JSON.stringify(next) !== JSON.stringify(previous);
+  function scheduleRefresh(delay) {
+    if (!document.hidden) refreshTimer = setTimeout(refresh, delay);
+  }
+  async function refresh() {
+    if (document.hidden || refreshRequest) return;
+    const request = refreshRequest = new AbortController();
+    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(5000)]);
+    const started = performance.now();
+    try {
+      const previousFull = allReports;
+      const [nextRecent, nextJournals, nextActivity, nextFull, previousPosts] = await Promise.all([
+        fetchReportRecords([], 'tracker-summary.json', signal).catch(() => null),
+        fetchJournalRecords(signal).catch(() => null),
+        fetchActivity(signal).catch(() => null),
+        previousFull ? fetchReportRecords([], 'tracker-data.json', signal)
+          .then(posts => decorate(mergeReportRecords([], posts))).catch(() => null) : null,
+        previousFull?.catch(() => null),
+      ]);
+      if (request.signal.aborted || document.hidden) return;
+      // Keep the dialog's return focus target and the expanded list intact.
+      if (dialog.open || more.disabled || board.contains(document.activeElement)) return;
+      const fullChanged = differs(nextFull, previousPosts);
+      const recentChanged = differs(nextRecent, recent);
+      const journalsChanged = differs(nextJournals, journals);
+      const activityChanged = differs(nextActivity, activityIndex);
+      if (!fullChanged && !recentChanged && !journalsChanged && !activityChanged) return;
+      recent = nextRecent ?? recent;
+      journals = nextJournals ?? journals;
+      activityIndex = nextActivity ?? activityIndex;
+      if (fullChanged) {
+        allReports = Promise.resolve(nextFull);
+        for (const project of expanded.keys()) {
+          expanded.set(project, nextFull.filter(report => !project || report.project === project));
+        }
+      }
+      if (recentChanged || journalsChanged) updatePosts();
+      if (activityChanged || journalsChanged) updateActivityCounts();
+      addProjectButtons();
+      if (search.value.trim()) search.dispatchEvent(new Event('input'));
+      else if (day) void selectDay(day);
+      else show(title.dataset.project);
+    } finally {
+      if (refreshRequest === request) {
+        refreshRequest = undefined;
+        scheduleRefresh(Math.max(0, 10000 - (performance.now() - started)));
+      }
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(refreshTimer);
+    refreshRequest?.abort();
+    refreshRequest = undefined;
+    scheduleRefresh(0);
+  });
+  scheduleRefresh(10000);
 } catch {
   board.textContent = '게시물 목록을 불러오지 못했습니다.';
 } finally { void finishPageLoading(); }

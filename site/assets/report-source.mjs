@@ -20,8 +20,8 @@ export function journalMarkdownURL(filename) {
   return new URL('journals/entries/' + encodeURIComponent(filename), archiveRoot);
 }
 
-export async function fetchReportRecords(localRecords = [], indexPath = 'tracker-data.json') {
-  const response = await fetch(reportSourceURL(indexPath), {cache: 'no-cache', signal: AbortSignal.timeout(5000)});
+export async function fetchReportRecords(localRecords = [], indexPath = 'tracker-data.json', signal = AbortSignal.timeout(5000)) {
+  const response = await fetch(reportSourceURL(indexPath), {cache: 'no-cache', signal});
   if (!response.ok) throw new Error(`Report index HTTP ${response.status}`);
   const index = await response.json();
   if (Array.isArray(index) && index.every(entry => typeof entry === 'string' || typeof entry?.path === 'string')) {
