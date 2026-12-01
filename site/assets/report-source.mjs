@@ -5,6 +5,9 @@ export function reportSourceURL(path) {
   if (segments.some(segment => !segment || segment === '.' || segment === '..' || /[\\?#\u0000-\u001f]/u.test(segment))) {
     throw new Error('Invalid report path');
   }
+  if (segments[0] === 'projects' && segments[1] === 'dotaction') {
+    segments[1] = 'camp-guardian';
+  }
   return new URL(segments.map(encodeURIComponent).join('/'), reportRoot);
 }
 

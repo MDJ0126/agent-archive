@@ -3,92 +3,12 @@
     "name": "에이전트 아카이브",
     "logo": "assets/brand/tracefolio-mark.png"
   },
-  "affinity-cli": {
-    "name": "Affinity CLI",
-    "logo": null
-  },
-  "pixora": {
-    "name": "Pixora",
-    "logo": "projects/pixora/assets/logo.png"
-  },
-  "designdatatable": {
-    "name": "Design Data Table",
-    "logo": "projects/designdatatable/assets/2026-11-04-logo-refresh/Logo.png"
-  },
-  "enginemigrator": {
-    "name": "EngineMigrator",
-    "logo": "projects/enginemigrator/assets/logo.png"
-  },
-  "codeassist": {
-    "name": "CodeAssist",
-    "logo": "projects/codeassist/assets/logo.png"
-  },
-  "windowsfoldersize": {
-    "name": "WindowsFolderSize",
-    "logo": "projects/windowsfoldersize/assets/logo.png"
-  },
-  "turnroom": {
-    "name": "턴룸 · TurnRoom",
-    "logo": null
-  },
-  "moa": {
-    "name": "MOA · 모아",
-    "logo": "projects/moa/assets/logo.png"
-  },
-  "last37n": {
-    "name": "LAST37N · 수원 생존 샌드박스",
-    "logo": null
-  },
-  "pixelcamera": {
-    "name": "Pixel Camera",
-    "logo": "projects/pixelcamera/assets/logo.png"
+  "camp-guardian": {
+    "name": "캠프 가디언",
+    "logo": "projects/camp-guardian/assets/camp-guardian-symbol.png"
   },
   "sampleprojectforunity": {
     "name": "SampleProjectForUnity",
     "logo": null
-  },
-  "pengutown": {
-    "name": "PenguTown",
-    "logo": null
-  },
-  "entityforge": {
-    "name": "Entity Forge",
-    "logo": "projects/entityforge/assets/2026-11-04-logo-refresh/Logo.png"
-  },
-  "pixelfoliage": {
-    "name": "Pixel Foliage",
-    "logo": null
-  },
-  "afternoon-pause": {
-    "name": "오후의 틈",
-    "logo": null
-  },
-  "fantasya": {
-    "name": "Fantasya",
-    "logo": "projects/fantasya/assets/logo.png"
-  },
-  "growingcity": {
-    "logo": null,
-    "name": "성장하는 도시"
-  },
-  "blog-manager": {
-    "name": "미로 블로그 매니저",
-    "logo": null
-  },
-  "github-blog": {
-    "name": "MIRO",
-    "logo": "projects/github-blog/assets/miro-logo.svg"
-  },
-  "overdox": {
-    "name": "OVERDOX 복원",
-    "logo": null
-  },
-  "dotaction": {
-    "name": "캠프 가디언",
-    "logo": "projects/dotaction/assets/camp-guardian-symbol.png"
-  },
-  "snsmanager": {
-    "logo": null,
-    "name": "SNSManager"
   }
 }

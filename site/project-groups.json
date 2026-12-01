@@ -1,16 +1,1 @@
-{
-  "products": {
-    "name": "턴룸",
-    "projects": [
-      "turnroom",
-      "pixora",
-      "designdatatable",
-      "pixelcamera",
-      "entityforge",
-      "pixelfoliage"
-    ],
-    "labels": {
-      "turnroom": "공통 · 통합 작업"
-    }
-  }
-}
+{}
