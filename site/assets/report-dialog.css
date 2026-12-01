@@ -60,6 +60,9 @@ html:has(.report-dialog[open]) {
   overflow-wrap: anywhere;
 }
 
+/* The heading receives initial dialog focus and is outside the Tab order. */
+.report-dialog-toolbar h2[autofocus]:focus-visible { outline: none; }
+
 .report-published {
   display: block;
   margin-top: 5px;
