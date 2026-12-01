@@ -57,3 +57,57 @@ html:has(#page-loading:not(.page-loading-ready)){overflow:hidden}
 .page-loading{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;background:var(--paper,#fff);color:var(--ink,#172030);font-size:.9rem}
 .page-loading-spinner{width:2rem;height:2rem;border:2px solid var(--line,#d7dce5);border-top-color:currentColor;border-radius:50%;animation:page-loading-spin .8s linear infinite}
 @keyframes page-loading-spin{to{transform:rotate(360deg)}}
+
+.tracker > .tracker-rail {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  width: var(--tracker-rail);
+  margin-inline-end: var(--tracker-gap);
+  min-width: 0;
+}
+
+.board-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+}
+
+.board-tabs a {
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+
+.board-tabs a:hover,
+.board-tabs a[aria-current="page"] {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 12%, var(--paper));
+}
+
+.board-tabs a[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--green) 42%, var(--line));
+}
+
+.board-tabs a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+@media(max-width:1100px) {
+  .tracker > .tracker-rail { width: 100%; margin: 0 0 22px; }
+  .tracker-rail > .project-sidebar {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 9px;
+  }
+}

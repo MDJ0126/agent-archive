@@ -1,6 +1,6 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {projectIcon} from './report-source.mjs';
-import {loadReportContent} from './report-content.mjs?v=journal';
+import {loadReportContent} from './report-content.mjs?v=journal-project';
 import {exactTime} from './relative-time.mjs?v=absolute-date';
 
 const title = document.querySelector('#report-title');
@@ -25,13 +25,13 @@ try {
     title.after(published);
   }
   document.querySelector('#report-body').replaceChildren(report.body);
-  const project = source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1];
-  const registry = journal ? {} : await fetch(new URL('./project-registry.json', import.meta.url), {signal:AbortSignal.timeout(5000)})
+  const project = journal ? report.project : source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1];
+  const registry = !project ? {} : await fetch(new URL('./project-registry.json', import.meta.url), {signal:AbortSignal.timeout(5000)})
     .then(response => response.ok ? response.json() : {}).catch(() => ({}));
   const info = registry[project];
   const label = document.createElement('div');
   label.className = 'report-project-label';
-  const labelText = journal ? '일지' : info?.name || project;
+  const labelText = info?.name || project || '일지';
   label.append(projectIcon(info, labelText), labelText);
   title.before(label);
   const original = document.querySelector('#report-source');
