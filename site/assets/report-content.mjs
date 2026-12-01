@@ -1,0 +1,31 @@
+import {Marked} from '../vendor/marked/marked.esm.js';
+import {reportMarkdownURL} from './report-source.mjs';
+
+const parser = new Marked({gfm: true, renderer: {html: () => ''}});
+
+export async function loadReportContent(path, signal = AbortSignal.timeout(10000)) {
+  const source = reportMarkdownURL(path);
+  const response = await fetch(source, {cache: 'no-cache', signal});
+  if (!response.ok) throw new Error(`Report HTTP ${response.status}`);
+  const markdown = await response.text();
+  const sections = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(markdown);
+  if (!sections) throw new Error('Report metadata missing');
+
+  const template = document.createElement('template');
+  template.innerHTML = parser.parse(sections[2].replace(/^\s*# [^\n]+\n+/, ''));
+  for (const element of template.content.querySelectorAll('[href], [src]')) {
+    const attribute = element.hasAttribute('href') ? 'href' : 'src';
+    try {
+      const target = new URL(element.getAttribute(attribute), source);
+      if (!['https:', 'http:'].includes(target.protocol)) throw new Error('Invalid link');
+      element.setAttribute(attribute, target.href);
+    } catch {
+      element.removeAttribute(attribute);
+    }
+  }
+  return {
+    title: /^title:\s*(.+)$/m.exec(sections[1])?.[1].trim(),
+    body: template.content,
+    source,
+  };
+}

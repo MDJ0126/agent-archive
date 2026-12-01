@@ -1,12 +1,14 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js';
 import {exactTime} from './relative-time.mjs';
+import {bindReportDialog} from './report-dialog.mjs';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs';
 
 const board = document.querySelector('#project-reports');
 const nav = document.querySelector('#project-nav');
 const title = document.querySelector('#project-title');
 const search = document.querySelector('#report-search');
+bindReportDialog(board, document.querySelector('#report-dialog'));
 try {
   const labelsURL = new URL('./project-registry.json', import.meta.url);
   const [registry, recent] = await Promise.all([
@@ -115,7 +117,9 @@ try {
       const label = document.createElement('span');
       const date = document.createElement('time');
       link.className = 'report-list-row';
+      link.setAttribute('aria-haspopup', 'dialog');
       link.href = report.href;
+      label.className = 'report-list-title';
       label.textContent = report.title;
       date.dateTime = report.updated;
       date.dataset.exactTime = exactTime(report.updated);

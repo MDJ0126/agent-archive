@@ -5,11 +5,26 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {WORKFLOW} from './assets/report-contract.mjs';
 const appVersion=createHash('sha256').update(readFileSync(new URL('./assets/app.js',import.meta.url))).update(readFileSync(new URL('./assets/tracker-record-view.mjs',import.meta.url))).digest('hex').slice(0,12);
+const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labelledby="report-dialog-title">
+  <div class="report-dialog-panel">
+    <div class="report-dialog-toolbar">
+      <h2 id="report-dialog-title"></h2>
+      <div class="report-dialog-actions">
+        <button type="button" class="copy-link" data-copy-url aria-live="polite">링크 복사</button>
+        <button type="button" class="report-dialog-close" data-report-close aria-label="게시물 닫기" autofocus>×</button>
+      </div>
+    </div>
+    <div class="report-dialog-scroll" tabindex="0" role="region" aria-label="게시물 본문">
+      <p class="report-dialog-status" role="status"></p>
+      <div class="post-body"></div>
+    </div>
+  </div>
+</dialog>`;
 export function trackerRecords(posts,projects,projectGroups={}){
  const membership=projectMembership(projectGroups,projects),latest=new Map();for(const p of posts)if(p.issue&&!latest.has(p.issue))latest.set(p.issue,p);
  return posts.filter(p=>!p.issue||latest.get(p.issue)===p).map(p=>({title:p.title,summary:p.summary,project:p.project,type:p.type,group:p.type==='버그'?'bug':'result',stage:p.type==='버그'?(p.workflow||'unclassified'):'none',collection:membership[p.project]||'',href:p.reportPath.split('/').map(encodeURIComponent).join('/'),date:kstDate(p.date),updated:p.date,state:p.state||'',status:p.type==='버그'?(WORKFLOW.find(([id])=>id===p.workflow)?.[1]||'단계 미분류'):p.status,priority:p.priority||'',version:p.version,category:p.category,projectName:projects[p.project].name,logo:projects[p.project].logo||'',ticket:p.issue?'TF-'+p.issue:'AR-'+createHash('sha256').update(p.file).digest('hex').slice(0,5).toUpperCase()}));
 }
 export function trackerPage(posts,projects,projectIcon,projectGroups={}) {
   const dataVersion=createHash('sha256').update(JSON.stringify(trackerRecords(posts,projects,projectGroups))).digest('hex').slice(0,12);
-  return `<main class="tracker"><nav class="project-sidebar" aria-label="프로젝트" id="project-nav"></nav><section class="tracker-content"><div class="tracker-heading"><h1 id="project-title">프로젝트 보고서</h1><input id="report-search" type="search" aria-label="게시물 제목 검색" placeholder="제목 검색" disabled></div>${activityView()}<div id="project-reports" class="archive" aria-live="polite">보고서를 불러오는 중입니다.</div><button type="button" id="report-more" hidden>더보기</button></section></main><script type="module" data-records-url="./tracker-data.json?v=${dataVersion}" src="assets/app.js?v=${appVersion}"></script>`;
+  return `<main class="tracker"><nav class="project-sidebar" aria-label="프로젝트" id="project-nav"></nav><section class="tracker-content"><div class="tracker-heading"><h1 id="project-title">프로젝트 보고서</h1><input id="report-search" type="search" aria-label="게시물 제목 검색" placeholder="제목 검색" disabled></div>${activityView()}<div id="project-reports" class="archive" aria-live="polite">보고서를 불러오는 중입니다.</div><button type="button" id="report-more" hidden>더보기</button></section></main>${reportDialog}<script type="module" data-records-url="./tracker-data.json?v=${dataVersion}" src="assets/app.js?v=${appVersion}"></script>`;
 }
