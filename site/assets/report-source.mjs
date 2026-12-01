@@ -1,4 +1,4 @@
-const reportRoot = new URL('https://raw.githubusercontent.com/MDJ0126/agent-archive-reports/main/reports/');
+const reportRoot = new URL('https://raw.githubusercontent.com/MDJ0126/agent-archive-reports/refs/heads/main/reports/');
 
 export function reportSourceURL(path) {
   const segments = String(path).split('/');
