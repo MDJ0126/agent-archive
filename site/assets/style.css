@@ -150,8 +150,8 @@ html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-arc
   border-radius: 50%;
   color: var(--ink);
 }
-.archive-refresh.is-refreshing .archive-refresh-icon { animation: archive-refresh-spin .8s linear infinite; }
+.archive-refresh.is-active .archive-refresh-icon { animation: archive-refresh-spin .8s linear infinite; }
 @keyframes archive-refresh-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .archive-refresh.is-refreshing .archive-refresh-icon { animation: none; }
+  .archive-refresh.is-active .archive-refresh-icon { animation-duration: 2s; }
 }

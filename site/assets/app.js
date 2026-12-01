@@ -12,6 +12,7 @@ const search = document.querySelector('#report-search');
 const archiveURL = new URL('../', import.meta.url);
 const journalURL = new URL('journal/', archiveURL);
 const tabs = [...document.querySelectorAll('.board-tabs a')];
+const enteredAt = new Date();
 const isJournal = () => location.pathname.startsWith(journalURL.pathname);
 bindReportDialog(board, document.querySelector('#report-dialog'));
 try {
@@ -270,17 +271,16 @@ try {
   const kstClock = new Intl.DateTimeFormat('ko-KR', {
     timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
   });
-  function markRefreshed() {
-    const now = new Date();
-    refreshedAt.dateTime = now.toISOString();
-    refreshedAt.textContent = kstClock.format(now) + ' KST';
+  function markRefreshed(at) {
+    refreshedAt.dateTime = at.toISOString();
+    refreshedAt.textContent = kstClock.format(at) + ' KST';
   }
-  if (recent || journals || activityIndex) markRefreshed();
+  markRefreshed(enteredAt);
   const dialog = document.querySelector('#report-dialog');
   const differs = (next, previous) => next !== null && JSON.stringify(next) !== JSON.stringify(previous);
   function scheduleRefresh(delay) {
     if (document.hidden) return;
-    refreshStatus.classList.remove('is-refreshing');
+    refreshStatus.classList.add('is-active');
     const deadline = performance.now() + delay;
     function updateCountdown() {
       const remaining = Math.max(0, deadline - performance.now());
@@ -294,7 +294,6 @@ try {
   async function refresh() {
     if (document.hidden || refreshRequest) return;
     clearTimeout(countdownTimer);
-    refreshStatus.classList.add('is-refreshing');
     countdown.textContent = '갱신 확인 중';
     const request = refreshRequest = new AbortController();
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(5000)]);
@@ -365,7 +364,7 @@ try {
         top: replacement ? window.scrollY + replacement.getBoundingClientRect().top - rowTop : scrollY,
         behavior: 'instant',
       });
-      markRefreshed();
+      markRefreshed(new Date());
     } finally {
       if (refreshRequest === request) {
         refreshRequest = undefined;
@@ -378,7 +377,7 @@ try {
     clearTimeout(countdownTimer);
     refreshRequest?.abort();
     refreshRequest = undefined;
-    refreshStatus.classList.remove('is-refreshing');
+    refreshStatus.classList.remove('is-active');
     if (document.hidden) countdown.textContent = '자동 갱신 일시 정지';
     scheduleRefresh(0);
   });
