@@ -141,6 +141,7 @@ try {
   function show(project) {
     const id = projects.has(project) ? project : '';
     const journal = isJournal();
+    addProjectButtons();
     const posts = journal
       ? (id ? journalEntries.filter(post => post.project === id) : journalEntries)
       : expanded.get(id) || (id ? projects.get(id) : recentReports);
@@ -211,10 +212,11 @@ try {
   });
 
   function addProjectButtons() {
-    const projectEntries = [...projects].sort(([, left], [, right]) => recentTime(right) - recentTime(left));
+    const projectEntries = [...projects]
+      .filter(([project]) => !isJournal() || project !== 'reddit')
+      .sort(([, left], [, right]) => recentTime(right) - recentTime(left));
     for (const [project, reports] of [['', []], ...projectEntries]) {
       if (buttons.has(project)) continue;
-      const index = buttons.size;
       const button = document.createElement('button');
       button.type = 'button';
       const label = document.createElement('span');
@@ -230,11 +232,19 @@ try {
         show(project);
       });
       buttons.set(project, button);
-      (index <= visibleProjectLimit ? nav : extraProjects).append(button);
     }
-    if (projectEntries.length > visibleProjectLimit && !toggle.isConnected) nav.append(toggle, extraProjects);
+    const ordered = [buttons.get(''), ...projectEntries.map(([project]) => buttons.get(project))];
+    const boundary = visibleProjectLimit + 1;
+    const overflow = ordered.slice(boundary);
+    const visible = ordered.slice(0, boundary);
+    if (overflow.length) visible.push(toggle, extraProjects);
+    if (nav.childElementCount !== visible.length || visible.some((element, index) => nav.children[index] !== element)) {
+      nav.replaceChildren(...visible);
+    }
+    if (extraProjects.childElementCount !== overflow.length || overflow.some((element, index) => extraProjects.children[index] !== element)) {
+      extraProjects.replaceChildren(...overflow);
+    }
   }
-  addProjectButtons();
   for (const tab of tabs) tab.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
