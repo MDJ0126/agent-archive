@@ -153,4 +153,27 @@ html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-arc
   background: conic-gradient(currentColor var(--archive-refresh-fill), var(--line) 0);
   mask-image: radial-gradient(circle, transparent 5.5px, #000 6px 8.5px, transparent 9px);
 }
-.activity-day[aria-current="date"]{border:2px solid #c75a00}html[data-theme=dark] .activity-day[aria-current="date"]{border-color:#ff9b45}
+.activity-day[aria-current="date"] {
+  position: relative;
+  --today-outline: #c75a00;
+}
+html[data-theme=dark] .activity-day[aria-current="date"] {
+  --today-outline: #ff9b45;
+}
+.activity-day[aria-current="date"]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  --horizontal-dashes: repeating-linear-gradient(90deg, var(--today-outline) 0 3px, transparent 3px 5px);
+  --vertical-dashes: repeating-linear-gradient(var(--today-outline) 0 3px, transparent 3px 5px);
+  background-image: var(--horizontal-dashes), var(--vertical-dashes), var(--horizontal-dashes), var(--vertical-dashes);
+  background-size: 5px 2px, 2px 5px, 5px 2px, 2px 5px;
+  background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+  animation: activity-today-dashes .65s linear infinite;
+}
+@keyframes activity-today-dashes {
+  from { background-position: 0 0, right 0 top 0, 0 100%, left 0 top 0; }
+  to { background-position: 5px 0, right 0 top 5px, -5px 100%, left 0 top -5px; }
+}
