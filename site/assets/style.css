@@ -153,3 +153,4 @@ html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-arc
   background: conic-gradient(currentColor var(--archive-refresh-fill), var(--line) 0);
   mask-image: radial-gradient(circle, transparent 5.5px, #000 6px 8.5px, transparent 9px);
 }
+.activity-day[aria-current="date"]{border:2px solid #c75a00}html[data-theme=dark] .activity-day[aria-current="date"]{border-color:#ff9b45}

@@ -20,6 +20,7 @@ export function createActivityGrass(section,onSelect){
    for(const [i,day]of calendar.days.entries()){
     if(i%7===0){const label=document.createElement('span'),month=day.date.slice(0,7);label.textContent=month!==lastMonth?Number(day.date.slice(5,7))+'월':'';lastMonth=month;months.append(label);}
     const cell=document.createElement('button'),items=byDate.get(day.date)||[];cell.type='button';cell.className='activity-day';cell.dataset.date=day.date;cell.dataset.level=day.level;cell.dataset.count=day.count;cell.disabled=!day.inRange;cell.dataset.inRange=String(day.inRange);cell.setAttribute('aria-label',day.date+(day.inRange?' · '+day.count+'건':' · 집계 기간 밖 · 비활성')+(items.length?' · '+items.slice(0,5).map(r=>r.title).join(', '):''));cell.setAttribute('aria-controls',popup.id);cell.setAttribute('aria-expanded','false');
+    if(day.date===calendar.today)cell.setAttribute('aria-current','date');
     const panel=document.createElement('div'),heading=document.createElement('strong');heading.innerHTML=timeHTML(day.date)+' · '+day.count+'건';panel.append(heading);
     for(const item of items.slice(0,5)){const link=document.createElement('a');link.className='activity-report-link';link.textContent=item.title||'제목 없음';link.href=item.href;panel.append(link);}
     if(day.count>Math.min(items.length,5)){const more=document.createElement('button');more.className='activity-more';more.textContent='그날 게시물 보기 · '+day.count+'건';more.addEventListener('click',()=>{onSelect(day.date);hide();});panel.append(more);}
