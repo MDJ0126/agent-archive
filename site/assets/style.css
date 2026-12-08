@@ -155,10 +155,13 @@ html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-arc
 }
 .activity-day[aria-current="date"] {
   position: relative;
-  --today-outline: #c75a00;
+  --today-outline: var(--grass-4);
 }
-html[data-theme=dark] .activity-day[aria-current="date"] {
-  --today-outline: #ff9b45;
+.activity-day[aria-current="date"]:not([data-level="0"]) {
+  --today-outline: #111720;
+}
+html[data-theme=dark] .activity-day[aria-current="date"]:not([data-level="0"]) {
+  --today-outline: var(--paper);
 }
 .activity-day[aria-current="date"]::after {
   content: "";
