@@ -1,7 +1,7 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js?v=board-tabs';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs?v=mobile-close';
+import {bindReportDialog} from './report-dialog.mjs?v=last-opened';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs?v=visibility-refresh';
 import {fetchJournalRecords} from './journal-records.mjs?v=visibility-refresh';
 
@@ -174,6 +174,7 @@ try {
       link.className = 'report-list-row';
       link.setAttribute('aria-haspopup', 'dialog');
       link.href = report.href;
+      link.toggleAttribute('data-last-opened', link.href === board.dataset.lastOpenedHref);
       link.dataset.projectName = report.projectName;
       label.className = 'report-list-title';
       label.textContent = report.title;

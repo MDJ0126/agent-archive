@@ -44,7 +44,10 @@ export function bindReportDialog(board, dialog) {
     if (!path) return;
     event.preventDefault();
 
+    board.querySelector('[data-last-opened]')?.removeAttribute('data-last-opened');
     opener = link;
+    board.dataset.lastOpenedHref = link.href;
+    opener.setAttribute('data-last-opened', '');
     request = new AbortController();
     const signal = request.signal;
     heading.textContent = link.querySelector('.report-list-title').textContent;

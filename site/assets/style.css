@@ -44,6 +44,11 @@
 .report-list-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:14px 18px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .report-list-row:last-child{border-bottom:0}
 .report-list-row:hover,.report-list-row:focus-visible{background:var(--hover,rgba(128,128,128,.10))}
+.report-list-row[data-last-opened] {
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  border-inline-start: 4px solid var(--green);
+  padding-inline-start: 14px;
+}
 .report-list-row time{color:var(--muted);font-size:.8rem;white-space:nowrap}
 
 .report-list-row{justify-content:initial;align-items:center}.report-list-row>span:not(.project-fallback){flex:1}.report-list-row .project-logo,.report-list-row .project-fallback{width:24px;height:24px;flex:none}#report-title .project-logo,#report-title .project-fallback{display:inline-flex;width:32px;height:32px;margin-inline-end:.55em;vertical-align:middle}
