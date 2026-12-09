@@ -1,7 +1,7 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js?v=today-outline';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs?v=last-opened';
+import {bindReportDialog} from './report-dialog.mjs?v=share-link';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs?v=visibility-refresh';
 import {fetchJournalRecords} from './journal-records.mjs?v=visibility-refresh';
 
@@ -14,7 +14,8 @@ const journalURL = new URL('journal/', archiveURL);
 const tabs = [...document.querySelectorAll('.board-tabs a')];
 const enteredAt = new Date();
 const isJournal = () => location.pathname.startsWith(journalURL.pathname);
-bindReportDialog(board, document.querySelector('#report-dialog'));
+const dialog = document.querySelector('#report-dialog');
+const openReport = bindReportDialog(board, dialog);
 try {
   const labelsURL = new URL('./project-registry.json', import.meta.url);
   const [registry, initialRecent, initialJournals] = await Promise.all([
@@ -165,9 +166,7 @@ try {
     updateActivity(id);
   }
 
-  function renderRows(reports) {
-    const rows = document.createDocumentFragment();
-    for (const report of reports) {
+  function reportRow(report) {
       const link = document.createElement('a');
       const label = document.createElement('span');
       const date = document.createElement('time');
@@ -182,9 +181,36 @@ try {
       date.dataset.exactTime = exactTime(report.updated);
       date.textContent = date.dataset.exactTime;
       link.append(projectIcon(registry[report.project],report.projectName),label,date);
-      rows.append(link);
-    }
+      return link;
+  }
+
+  function renderRows(reports) {
+    const rows = document.createDocumentFragment();
+    for (const report of reports) rows.append(reportRow(report));
     board.replaceChildren(rows);
+  }
+
+  async function openSharedPost(url) {
+    const key = isJournal() ? 'journal' : 'report';
+    const path = url.searchParams.get(key);
+    if (!path) return;
+    const matches = href => new URL(href).searchParams.get(key) === path;
+    const findRow = () => [...board.querySelectorAll('.report-list-row')].find(row => matches(row.href));
+    let row = findRow();
+    if (!row) {
+      const posts = await loadAllPosts().catch(() => []);
+      if (location.href !== url.href || day || search.value.trim() || dialog.open) return;
+      row = findRow();
+      if (!row) {
+        const post = posts.find(post => matches(post.href));
+        if (!post) return;
+        row = reportRow(post);
+        if (!board.querySelector('.report-list-row')) board.replaceChildren(row);
+        else board.prepend(row);
+      }
+    }
+    row.scrollIntoView({block: 'nearest'});
+    void openReport(row);
   }
 
   search.disabled = false;
@@ -224,6 +250,8 @@ try {
       button.append(label);
       button.addEventListener('click', () => {
         const url = new URL(location.href);
+        url.searchParams.delete('report');
+        url.searchParams.delete('journal');
         if (project) url.searchParams.set('project', project); else url.searchParams.delete('project');
         search.value = '';
         day = '';
@@ -250,10 +278,12 @@ try {
   const restore = () => {
     search.value = '';
     day = '';
-    const project = new URL(location.href).searchParams.get('project');
+    const url = new URL(location.href);
+    const project = url.searchParams.get('project');
     document.title = (isJournal() ? '일지' : '프로젝트 보고서') + ' · 에이전트 아카이브';
     if (extraProjects.contains(buttons.get(project) || null)) showExtra(true);
     show(project);
+    void openSharedPost(url);
   };
   window.addEventListener('popstate', restore);
   restore();
@@ -282,7 +312,6 @@ try {
     refreshedAt.textContent = `${localDate.format(at)} ${localClock.format(at)}`;
   }
   markRefreshed(enteredAt);
-  const dialog = document.querySelector('#report-dialog');
   const differs = (next, previous) => next !== null && JSON.stringify(next) !== JSON.stringify(previous);
   function scheduleRefresh() {
     if (mobile.matches || document.hidden) return;

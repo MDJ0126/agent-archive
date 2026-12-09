@@ -14,6 +14,16 @@ export function bindReportDialog(board, dialog) {
   let request;
   let pressedBackdrop;
 
+  function getShareURL(key, path) {
+    const url = new URL(location.href);
+    const project = url.searchParams.get('project');
+    url.search = '';
+    url.hash = '';
+    if (project) url.searchParams.set('project', project);
+    url.searchParams.set(key, path);
+    return url;
+  }
+
   async function close() {
     if (!dialog.open || dialog.classList.contains('is-closing')) return;
     request?.abort();
@@ -21,6 +31,14 @@ export function bindReportDialog(board, dialog) {
     await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished));
     dialog.close();
     dialog.classList.remove('is-closing');
+    const url = new URL(location.href);
+    const shared = new URL(copy.dataset.copyUrl).searchParams;
+    for (const key of ['report', 'journal']) {
+      if (url.searchParams.has(key) && url.searchParams.get(key) === shared.get(key)) {
+        url.searchParams.delete(key);
+        history.replaceState(history.state, '', url);
+      }
+    }
     opener?.focus({preventScroll: true});
   }
 
@@ -34,15 +52,21 @@ export function bindReportDialog(board, dialog) {
     if (pressedBackdrop && event.target === dialog) void close();
   });
 
-  board.addEventListener('click', async event => {
+  board.addEventListener('click', event => {
     const link = event.target.closest('a.report-list-row');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
+    event.preventDefault();
+    void open(link);
+  });
+
+  async function open(link) {
+    if (dialog.open) return;
     const params = new URL(link.href).searchParams;
     const journal = params.has('journal');
-    const path = journal ? params.get('journal') : params.get('report');
+    const key = journal ? 'journal' : 'report';
+    const path = params.get(key);
     if (!path) return;
-    event.preventDefault();
 
     board.querySelector('[data-last-opened]')?.removeAttribute('data-last-opened');
     opener = link;
@@ -55,7 +79,7 @@ export function bindReportDialog(board, dialog) {
     const published = link.querySelector('time');
     date.dateTime = published.dateTime;
     date.textContent = published.dataset.exactTime;
-    copy.dataset.copyUrl = link.href;
+    copy.dataset.copyUrl = getShareURL(key, path).href;
     copyText.textContent = '링크 복사';
     copy.removeAttribute('data-copied');
     status.dataset.state = 'loading';
@@ -76,5 +100,7 @@ export function bindReportDialog(board, dialog) {
         statusText.textContent = '게시물을 불러오지 못했습니다. 닫은 뒤 다시 열어 주세요.';
       }
     }
-  });
+  }
+
+  return open;
 }
