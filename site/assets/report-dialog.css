@@ -243,46 +243,63 @@ html:has(.report-dialog[open]) {
 
 .report-related {
   margin-block: 14px 24px;
-  padding: 10px 12px 6px;
+  padding: 8px 6px 6px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--ink) 3%, var(--paper));
+  border-radius: 12px;
+  background: var(--paper);
 }
 
 .report-related-label {
-  padding: 2px 8px 6px;
+  padding: 3px 12px 5px;
   color: var(--muted);
-  font-size: .76rem;
+  font-size: .8rem;
   font-weight: 700;
 }
 
-.report-related a {
+.report-dialog .post-body .report-related a[href] {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 8px;
-  border-radius: 5px;
-  color: inherit;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: var(--ink);
   font-size: .875rem;
   line-height: 1.45;
   text-decoration: none;
+  transition: background-color 150ms, color 150ms;
 }
 
-.report-related a + a { border-top: 1px solid var(--line); }
-.report-related a:hover {
-  background: color-mix(in srgb, var(--green) 10%, var(--paper));
-  text-decoration: underline;
+.report-related a + a::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 12px;
+  border-block-start: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.report-dialog .post-body .report-related a[href]:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--green) 12%, var(--paper));
+  color: var(--green);
+  text-decoration: none;
+}
+
+.report-related a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
 }
 
 .report-related a::after {
   content: '';
   flex: none;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   margin-inline-end: 3px;
-  border-top: 1.5px solid currentColor;
-  border-right: 1.5px solid currentColor;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
   transform: rotate(45deg);
 }
 
