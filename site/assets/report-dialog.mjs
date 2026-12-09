@@ -30,6 +30,7 @@ export function bindReportDialog(board, dialog) {
     dialog.classList.add('is-closing');
     await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished));
     dialog.close();
+    document.removeEventListener('wheel', scrollFromOutsideBody, true);
     dialog.classList.remove('is-closing');
     const url = new URL(location.href);
     const shared = new URL(copy.dataset.copyUrl).searchParams;
@@ -51,6 +52,15 @@ export function bindReportDialog(board, dialog) {
   dialog.addEventListener('click', event => {
     if (pressedBackdrop && event.target === dialog) void close();
   });
+  function scrollFromOutsideBody(event) {
+    if (!dialog.contains(event.target) || scrollArea.contains(event.target) ||
+        event.ctrlKey || !event.deltaY) return;
+    const unit = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? scrollArea.clientHeight
+      : event.deltaMode === WheelEvent.DOM_DELTA_LINE ? parseFloat(getComputedStyle(scrollArea).lineHeight) || 16
+      : 1;
+    if (event.cancelable) event.preventDefault();
+    scrollArea.scrollTop += event.deltaY * unit;
+  }
 
   board.addEventListener('click', event => {
     const link = event.target.closest('a.report-list-row');
@@ -86,6 +96,7 @@ export function bindReportDialog(board, dialog) {
     statusText.textContent = '불러오는 중';
     content.replaceChildren();
     dialog.showModal();
+    document.addEventListener('wheel', scrollFromOutsideBody, {capture: true, passive: false});
     scrollArea.scrollTop = 0;
 
     try {
