@@ -1,7 +1,7 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js?v=today-outline';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs?v=last-opened';
+import {bindReportExpansion} from './report-expansion.mjs';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs?v=visibility-refresh';
 import {fetchJournalRecords} from './journal-records.mjs?v=visibility-refresh';
 
@@ -14,7 +14,11 @@ const journalURL = new URL('journal/', archiveURL);
 const tabs = [...document.querySelectorAll('.board-tabs a')];
 const enteredAt = new Date();
 const isJournal = () => location.pathname.startsWith(journalURL.pathname);
-bindReportDialog(board, document.querySelector('#report-dialog'));
+const reportExpansion = bindReportExpansion(board, document.querySelector('#report-expansion-template'));
+function showBoardMessage(message) {
+  reportExpansion.close();
+  board.textContent = message;
+}
 try {
   const labelsURL = new URL('./project-registry.json', import.meta.url);
   const [registry, initialRecent, initialJournals] = await Promise.all([
@@ -59,15 +63,15 @@ try {
     day = date;
     show(project);
     if (!date) return;
-    board.textContent = '해당 날짜의 게시물을 불러오는 중입니다.';
+    showBoardMessage('해당 날짜의 게시물을 불러오는 중입니다.');
     try {
       const reports = await loadAllPosts();
       if (day !== date || title.dataset.project !== project || search.value.trim() || isJournal() !== journal) return;
       const matches = reports.filter(report => report.date === date && (!project || report.project === project));
       if (matches.length) renderRows(matches);
-      else board.textContent = '이 날짜에 작성된 게시물이 없습니다.';
+      else showBoardMessage('이 날짜에 작성된 게시물이 없습니다.');
     } catch {
-      if (day === date && title.dataset.project === project && isJournal() === journal) board.textContent = '게시물 목록을 불러오지 못했습니다.';
+      if (day === date && title.dataset.project === project && isJournal() === journal) showBoardMessage('게시물 목록을 불러오지 못했습니다.');
     }
   }
   async function fetchActivity(signal = AbortSignal.timeout(5000)) {
@@ -160,8 +164,8 @@ try {
       button.setAttribute('aria-pressed', String(key === id));
     }
     if (posts.length) renderRows(posts);
-    else board.textContent = !(journal ? journals : recent) ? '게시물 목록을 불러오지 못했습니다.'
-      : (journal ? '작성된 일지가 없습니다.' : '작성된 보고서가 없습니다.');
+    else showBoardMessage(!(journal ? journals : recent) ? '게시물 목록을 불러오지 못했습니다.'
+      : (journal ? '작성된 일지가 없습니다.' : '작성된 보고서가 없습니다.'));
     updateActivity(id);
   }
 
@@ -172,7 +176,7 @@ try {
       const label = document.createElement('span');
       const date = document.createElement('time');
       link.className = 'report-list-row';
-      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-expanded', 'false');
       link.href = report.href;
       link.toggleAttribute('data-last-opened', link.href === board.dataset.lastOpenedHref);
       link.dataset.projectName = report.projectName;
@@ -184,6 +188,7 @@ try {
       link.append(projectIcon(registry[report.project],report.projectName),label,date);
       rows.append(link);
     }
+    reportExpansion.close();
     board.replaceChildren(rows);
   }
 
@@ -199,15 +204,15 @@ try {
     updateActivity(title.dataset.project);
     title.textContent = '제목 검색 결과';
     more.hidden = true;
-    board.textContent = '전체 게시물에서 검색 중입니다.';
+    showBoardMessage('전체 게시물에서 검색 중입니다.');
     try {
       const reports = await loadAllPosts();
       if (query !== search.value.trim().toLowerCase() || isJournal() !== journal) return;
       const results = reports.filter(report => report.title.toLowerCase().includes(query));
       if (results.length) renderRows(results);
-      else board.textContent = '일치하는 제목이 없습니다.';
+      else showBoardMessage('일치하는 제목이 없습니다.');
     } catch {
-      if (query === search.value.trim().toLowerCase() && isJournal() === journal) board.textContent = '목록을 불러오지 못했습니다. 검색어를 다시 입력해 주세요.';
+      if (query === search.value.trim().toLowerCase() && isJournal() === journal) showBoardMessage('목록을 불러오지 못했습니다. 검색어를 다시 입력해 주세요.');
     }
   });
 
@@ -282,7 +287,6 @@ try {
     refreshedAt.textContent = `${localDate.format(at)} ${localClock.format(at)}`;
   }
   markRefreshed(enteredAt);
-  const dialog = document.querySelector('#report-dialog');
   const differs = (next, previous) => next !== null && JSON.stringify(next) !== JSON.stringify(previous);
   function scheduleRefresh() {
     if (mobile.matches || document.hidden) return;
@@ -312,8 +316,8 @@ try {
         previousFull?.catch(() => null),
       ]);
       if (request.signal.aborted || mobile.matches || document.hidden) return;
-      // Keep the dialog's return focus target and the expanded list intact.
-      if (dialog.open || more.disabled || board.contains(document.activeElement)) return;
+      // Keep the reader's place while a post is expanded.
+      if (reportExpansion.open || more.disabled || board.contains(document.activeElement)) return;
       const fullChanged = differs(nextFull, previousPosts);
       const recentChanged = differs(nextRecent, recent);
       const journalsChanged = differs(nextJournals, journals);
@@ -351,7 +355,7 @@ try {
             ? posts.filter(post => post.title.toLowerCase().includes(query))
             : posts.filter(post => post.date === day && (!project || post.project === project));
           if (matches.length) renderRows(matches);
-          else board.textContent = query ? '일치하는 제목이 없습니다.' : '이 날짜에 작성된 게시물이 없습니다.';
+          else showBoardMessage(query ? '일치하는 제목이 없습니다.' : '이 날짜에 작성된 게시물이 없습니다.');
         }
         updateActivity(project);
       } else if (isJournal() ? journalsChanged : recentChanged || fullChanged) {
@@ -399,5 +403,5 @@ try {
   mobile.addEventListener('change', updateRefreshMode);
   updateRefreshMode();
 } catch {
-  board.textContent = '게시물 목록을 불러오지 못했습니다.';
+  showBoardMessage('게시물 목록을 불러오지 못했습니다.');
 } finally { void finishPageLoading(); }

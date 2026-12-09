@@ -1,0 +1,64 @@
+.report-expansion {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 28px);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.report-expansion-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-expansion-toolbar h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.report-project-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.report-project-label :is(.project-logo, .project-fallback) { width: 18px; height: 18px; flex: none; }
+.report-project-label + #report-title { margin-top: 0; }
+
+.report-published {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-expansion-actions { display: flex; gap: 8px; }
+
+.report-expansion-actions button {
+  min-height: 40px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.report-expansion-actions button:hover { background: var(--hover); }
+.report-expansion-actions button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.report-expansion-status { margin-top: 16px; color: var(--muted); }
+.report-expansion-status:empty, .report-expansion .post-body:empty { display: none; }
+.report-expansion .post-body { padding-top: 16px; }
+.report-expansion .post-body > :first-child { margin-top: 0; padding-top: 0; }
+.report-expansion .post-body pre { overflow-x: auto; }
+.report-expansion .post-body table { display: block; max-width: 100%; overflow-x: auto; }
