@@ -29,7 +29,7 @@ html:has(.report-dialog[open]) {
 
 .report-dialog-toolbar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   flex-shrink: 0;
   gap: 20px;
@@ -57,6 +57,7 @@ html:has(.report-dialog[open]) {
   font-size: clamp(1.15rem, 2.4vw, 1.6rem);
   line-height: 1.4;
   letter-spacing: -.04em;
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
@@ -81,9 +82,19 @@ html:has(.report-dialog[open]) {
 }
 
 .report-dialog-history {
+  position: relative;
   display: flex;
   border: 1px solid var(--line);
   border-radius: 12px;
+}
+
+.report-dialog-history::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  border-inline-start: 1px solid var(--line);
+  pointer-events: none;
 }
 
 .report-dialog-actions button {
@@ -102,12 +113,14 @@ html:has(.report-dialog[open]) {
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: 11px;
+  border-radius: 0;
   cursor: pointer;
 }
 
-.report-dialog-history button + button { border-inline-start: 1px solid var(--line); }
-.report-dialog-history button:disabled { opacity: .4; cursor: default; }
+.report-dialog-history [data-report-back] { border-start-start-radius: 11px; border-end-start-radius: 11px; }
+.report-dialog-history [data-report-forward] { border-start-end-radius: 11px; border-end-end-radius: 11px; }
+.report-dialog-history button:disabled { cursor: default; }
+.report-dialog-history button:disabled::before { opacity: .4; }
 .report-dialog-history button:enabled:hover {
   background: color-mix(in srgb, var(--green) 12%, var(--paper));
   color: var(--green);
@@ -184,6 +197,8 @@ html:has(.report-dialog[open]) {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
+
+.report-dialog-history button:focus-visible { outline-offset: -3px; }
 
 .report-dialog-scroll {
   display: grid;
