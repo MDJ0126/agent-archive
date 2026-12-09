@@ -7,19 +7,26 @@ import {WORKFLOW} from './assets/report-contract.mjs';
 const appVersion=createHash('sha256').update(readFileSync(new URL('./assets/app.js',import.meta.url))).update(readFileSync(new URL('./assets/tracker-record-view.mjs',import.meta.url))).digest('hex').slice(0,12);
 const reportExpansion = `<template id="report-expansion-template">
   <section id="report-expansion" class="report-expansion" aria-labelledby="report-expansion-title">
-    <div class="report-expansion-toolbar">
-      <div>
-        <div class="report-project-label"></div>
-        <h2 id="report-expansion-title"></h2>
-        <time class="report-published" data-absolute-time></time>
-      </div>
-      <div class="report-expansion-actions">
-        <button type="button" class="copy-link" data-copy-url><span data-copy-text aria-live="polite">링크 복사</span></button>
-        <button type="button" data-report-close>접기</button>
+    <div class="report-expansion-status" role="status">
+      <span class="page-loading-spinner" aria-hidden="true"></span>
+      <span data-report-status></span>
+    </div>
+    <div class="report-expansion-reveal">
+      <div class="report-expansion-inner" hidden>
+        <div class="report-expansion-toolbar">
+          <div>
+            <div class="report-project-label"></div>
+            <h2 id="report-expansion-title"></h2>
+            <time class="report-published" data-absolute-time></time>
+          </div>
+          <div class="report-expansion-actions">
+            <button type="button" class="copy-link" data-copy-url><span data-copy-text aria-live="polite">링크 복사</span></button>
+            <button type="button" data-report-close>접기</button>
+          </div>
+        </div>
+        <div class="post-body"></div>
       </div>
     </div>
-    <div class="report-expansion-status" role="status" data-report-status></div>
-    <div class="post-body"></div>
   </section>
 </template>`;
 export function trackerRecords(posts,projects,projectGroups={}){

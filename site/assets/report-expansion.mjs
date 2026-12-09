@@ -7,14 +7,18 @@ export function bindReportExpansion(board, template) {
   const date = panel.querySelector('.report-published');
   const content = panel.querySelector('.post-body');
   const status = panel.querySelector('[data-report-status]');
+  const reveal = panel.querySelector('.report-expansion-reveal');
+  const inner = panel.querySelector('.report-expansion-inner');
   const copy = panel.querySelector('[data-copy-url]');
   const copyText = copy.querySelector('[data-copy-text]');
   let opener;
   let request;
+  let animation;
 
   function close() {
     if (!opener) return;
     request.abort();
+    animation?.cancel();
     opener.setAttribute('aria-expanded', 'false');
     opener.removeAttribute('aria-controls');
     panel.remove();
@@ -57,19 +61,40 @@ export function bindReportExpansion(board, template) {
     copy.dataset.copyUrl = link.href;
     copyText.textContent = '링크 복사';
     copy.removeAttribute('data-copied');
-    status.textContent = '불러오는 중';
+    inner.hidden = true;
+    panel.dataset.state = 'loading';
+    status.textContent = '게시물을 불러오는 중입니다.';
     content.replaceChildren();
     link.after(panel);
-    link.scrollIntoView({block: 'nearest'});
 
     try {
-      const report = await loadReportContent(path, AbortSignal.any([signal, AbortSignal.timeout(10000)]), {journal});
+      const [report] = await Promise.all([
+        loadReportContent(path, AbortSignal.any([signal, AbortSignal.timeout(10000)]), {journal}),
+        new Promise(resolve => setTimeout(resolve, 160)),
+      ]);
+      if (signal.aborted) return;
+      content.append(report.body);
+      const images = [...content.querySelectorAll('img[src]')];
+      if (images.length) {
+        await Promise.race([
+          Promise.allSettled(images.map(image => image.decode())),
+          new Promise(resolve => setTimeout(resolve, 400)),
+        ]);
+      }
       if (signal.aborted) return;
       heading.textContent = report.title || heading.textContent;
-      content.append(report.body);
       status.textContent = '';
+      panel.dataset.state = 'ready';
+      inner.hidden = false;
+      animation = reveal.animate(
+        [{gridTemplateRows: '0fr'}, {gridTemplateRows: '1fr'}],
+        {duration: 420, easing: 'cubic-bezier(.4, 0, .2, 1)'},
+      );
     } catch {
-      if (!signal.aborted) status.textContent = '게시물을 불러오지 못했습니다. 접은 뒤 다시 열어 주세요.';
+      if (!signal.aborted) {
+        panel.dataset.state = 'error';
+        status.textContent = '게시물을 불러오지 못했습니다. 접은 뒤 다시 열어 주세요.';
+      }
     }
   });
 
