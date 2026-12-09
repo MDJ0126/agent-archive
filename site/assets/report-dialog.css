@@ -1,0 +1,235 @@
+html:has(.report-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.report-dialog {
+  width: min(840px, calc(100% - 48px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 90px #0005;
+  overflow: hidden;
+}
+
+.report-dialog::backdrop {
+  background: rgb(9 15 24 / 62%);
+  backdrop-filter: blur(4px);
+}
+
+.report-dialog-panel {
+  display: flex;
+  flex-direction: column;
+  height: min(760px, calc(100dvh - 64px));
+}
+
+.report-dialog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 20px;
+  padding: 24px 28px 21px;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-dialog-heading { min-width: 0; }
+
+.report-project-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.report-project-label :is(.project-logo, .project-fallback) { width: 18px; height: 18px; flex: none; }
+.report-project-label + #report-title { margin-top: 0; }
+
+.report-dialog-toolbar h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  line-height: 1.4;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+
+/* The heading receives initial dialog focus and is outside the Tab order. */
+.report-dialog-toolbar h2[autofocus]:focus-visible { outline: none; }
+
+.report-published {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-dialog-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.report-dialog-actions button {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.report-dialog-actions .copy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 102px;
+  padding-inline: 11px;
+  border-color: color-mix(in srgb, var(--green) 42%, var(--line));
+  background: color-mix(in srgb, var(--green) 12%, var(--paper));
+  color: var(--green);
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.report-dialog-actions .copy-link:hover {
+  background: color-mix(in srgb, var(--green) 22%, var(--paper));
+  border-color: var(--green);
+}
+
+.report-dialog-actions .copy-link[data-copied] {
+  border-color: color-mix(in srgb, var(--success-ink) 38%, var(--line));
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.report-dialog-copy-icon {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.report-dialog-copy-icon::before,
+.report-dialog-copy-icon::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 10px;
+  border: 1.4px solid currentColor;
+  border-radius: 2px;
+}
+
+.report-dialog-copy-icon::before { inset: 0 auto auto 0; }
+.report-dialog-copy-icon::after { inset: auto 0 0 auto; background: var(--paper); }
+
+.report-dialog-actions [data-copied] .report-dialog-copy-icon::before { content: none; }
+.report-dialog-actions [data-copied] .report-dialog-copy-icon::after {
+  inset: 2px 3px auto auto;
+  width: 6px;
+  height: 11px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: transparent;
+  transform: rotate(45deg);
+}
+
+.report-dialog button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.report-dialog-scroll {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 82%, var(--paper)) transparent;
+  overflow-wrap: anywhere;
+}
+
+.report-dialog-scroll:has([data-report-status]:not(:empty)) { align-content: center; }
+
+.report-dialog-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 28px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.report-dialog-status .page-loading-spinner { width: 26px; height: 26px; color: var(--green); }
+.report-dialog-status:not([data-state=loading]) .page-loading-spinner,
+.report-dialog-status:has([data-report-status]:empty),
+.report-dialog-scroll .post-body:empty { display: none; }
+.report-dialog-scroll .post-body { padding: 20px 28px 28px; }
+.report-dialog-scroll .post-body > :first-child { margin-top: 0; padding-top: 0; }
+
+.report-dialog-footer { display: none; }
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .report-dialog-footer {
+    display: block;
+    flex: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .report-dialog-footer button {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 0;
+    background: color-mix(in srgb, var(--green) 12%, var(--paper));
+    color: var(--green);
+    font: inherit;
+    font-weight: 650;
+  }
+
+  .report-dialog-footer button:focus-visible { outline-offset: -3px; }
+}
+
+.report-dialog[open] { animation: report-dialog-in 280ms cubic-bezier(.2,.8,.2,1) both; }
+.report-dialog[open]::backdrop { animation: report-backdrop-in 240ms ease-out both; }
+.report-dialog[open].is-closing { animation: report-dialog-out 180ms ease-in both; }
+.report-dialog[open].is-closing::backdrop { animation: report-backdrop-out 180ms ease-in both; }
+
+@keyframes report-dialog-in {
+  from { opacity: 0; transform: translateY(22px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes report-dialog-out {
+  to { opacity: 0; transform: translateY(12px) scale(.985); }
+}
+
+@keyframes report-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes report-backdrop-out {
+  to { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .report-dialog { width: calc(100% - 24px); border-radius: 16px; }
+  .report-dialog-panel { height: min(760px, calc(100dvh - 36px)); }
+  .report-dialog-toolbar { gap: 10px; padding: 16px; }
+  .report-dialog-scroll .post-body { padding: 16px; }
+  .report-dialog-status { padding-inline: 16px; }
+}
