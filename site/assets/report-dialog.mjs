@@ -1,6 +1,49 @@
 import {loadReportContent} from './report-content.mjs?v=journal';
+import {exactTime} from './relative-time.mjs';
+import {journalMarkdownURL, projectIcon, reportMarkdownURL} from './report-source.mjs?v=journal';
 
-export function bindReportDialog(board, dialog) {
+const archive = new URL('../', import.meta.url);
+
+function postTarget(url) {
+  let key, path;
+  if (url.origin === archive.origin && url.pathname.startsWith(archive.pathname)) {
+    const page = url.pathname.slice(archive.pathname.length);
+    if (/^(?:index\.html|journal\/(?:index\.html)?|read\/index\.html)?$/.test(page)) {
+      key = url.searchParams.has('journal') ? 'journal' : 'report';
+      path = url.searchParams.get(key);
+    } else if (/^projects\/[a-z0-9-]+\/reports\/[^/]+\.html$/.test(page)) {
+      key = 'report';
+      path = page;
+    }
+  } else if (url.protocol === 'https:') {
+    const source = /^\/mdj0126\/agent-archive-reports\/(?:blob\/|refs\/heads\/)?[\w.-]+\/(.+)$/i.exec(url.pathname)?.[1];
+    if (source && ['github.com', 'raw.githubusercontent.com'].includes(url.host)) {
+      const report = /^reports\/projects\/([a-z0-9-]+)\/posts\/([^/]+)\.md$/.exec(source);
+      const journal = /^journals\/entries\/([^/]+\.md)$/.exec(source);
+      if (report) {
+        key = 'report';
+        path = 'projects/' + report[1] + '/reports/' + report[2] + '.html';
+      } else if (journal) {
+        key = 'journal';
+        path = decodeURIComponent(journal[1]);
+      }
+    }
+  }
+  if (!path) return;
+  const source = key === 'journal' ? journalMarkdownURL(path) : reportMarkdownURL(path);
+  return {key, path, source: source.href};
+}
+
+function targetOf(link) {
+  try { return postTarget(new URL(link.href)); } catch { return undefined; }
+}
+
+function normalClick(event) {
+  return !event.defaultPrevented && event.button === 0 && !event.metaKey &&
+    !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
+export function bindReportDialog(board, dialog, registry) {
   const heading = dialog.querySelector('#report-dialog-title');
   const project = dialog.querySelector('.report-project-label');
   const date = dialog.querySelector('.report-published');
@@ -10,16 +53,19 @@ export function bindReportDialog(board, dialog) {
   const statusText = status.querySelector('[data-report-status]');
   const copy = dialog.querySelector('[data-copy-url]');
   const copyText = copy.querySelector('[data-copy-text]');
+  const back = dialog.querySelector('[data-report-back]');
+  const forward = dialog.querySelector('[data-report-forward]');
   let opener;
+  let openedAt;
   let request;
   let pressedBackdrop;
+  let entries = [];
+  let position = 0;
 
   function getShareURL(key, path) {
-    const url = new URL(location.href);
-    const project = url.searchParams.get('project');
-    url.search = '';
-    url.hash = '';
-    if (project) url.searchParams.set('project', project);
+    const url = new URL(key === 'journal' ? 'journal/' : 'index.html', archive);
+    const filter = new URLSearchParams(location.search).get('project');
+    if (filter) url.searchParams.set('project', filter);
     url.searchParams.set(key, path);
     return url;
   }
@@ -32,14 +78,13 @@ export function bindReportDialog(board, dialog) {
     dialog.close();
     document.removeEventListener('wheel', scrollFromOutsideBody, true);
     dialog.classList.remove('is-closing');
-    const url = new URL(location.href);
-    const shared = new URL(copy.dataset.copyUrl).searchParams;
-    for (const key of ['report', 'journal']) {
-      if (url.searchParams.has(key) && url.searchParams.get(key) === shared.get(key)) {
-        url.searchParams.delete(key);
-        history.replaceState(history.state, '', url);
-      }
+    if (location.href === openedAt) {
+      const url = new URL(openedAt);
+      url.searchParams.delete('report');
+      url.searchParams.delete('journal');
+      history.replaceState(history.state, '', url);
     }
+    entries = [];
     opener?.focus({preventScroll: true});
   }
 
@@ -64,53 +109,113 @@ export function bindReportDialog(board, dialog) {
 
   board.addEventListener('click', event => {
     const link = event.target.closest('a.report-list-row');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
-        event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
+    if (!link || !normalClick(event) || dialog.open || !targetOf(link)) return;
     event.preventDefault();
     void open(link);
   });
 
-  async function open(link) {
-    if (dialog.open) return;
-    const params = new URL(link.href).searchParams;
-    const journal = params.has('journal');
-    const key = journal ? 'journal' : 'report';
-    const path = params.get(key);
-    if (!path) return;
-
+  function markSelected(link) {
     board.querySelector('[data-last-opened]')?.removeAttribute('data-last-opened');
     opener = link;
     board.dataset.lastOpenedHref = link.href;
     opener.setAttribute('data-last-opened', '');
+  }
+
+  function entryFor(target, row, label) {
+    const time = row?.querySelector('time');
+    return {
+      ...target, row, title: row?.querySelector('.report-list-title').textContent || label,
+      projectId: /^projects\/([^/]+)/.exec(target.path)?.[1],
+      date: time?.dateTime, scroll: 0,
+    };
+  }
+
+  function updateHeading(entry) {
+    heading.textContent = entry.title;
+    const id = entry.projectId === 'dotaction' ? 'camp-guardian' : entry.projectId;
+    const name = entry.row?.dataset.projectName || registry[id]?.name || id;
+    project.hidden = !name;
+    if (name) project.replaceChildren(projectIcon(registry[id], name), name);
+    date.hidden = !entry.date;
+    date.dateTime = entry.date || '';
+    date.textContent = entry.date ? exactTime(entry.date) : '';
+  }
+
+  function showBody(entry) {
+    content.append(entry.report.body.cloneNode(true));
+    statusText.textContent = '';
+    scrollArea.scrollTop = entry.scroll;
+  }
+
+  async function showEntry() {
+    const entry = entries[position];
+    request?.abort();
     request = new AbortController();
     const signal = request.signal;
-    heading.textContent = link.querySelector('.report-list-title').textContent;
-    project.replaceChildren(link.firstElementChild.cloneNode(true), link.dataset.projectName);
-    const published = link.querySelector('time');
-    date.dateTime = published.dateTime;
-    date.textContent = published.dataset.exactTime;
-    copy.dataset.copyUrl = getShareURL(key, path).href;
+    if (entry.row?.isConnected) markSelected(entry.row);
+    back.disabled = position === 0;
+    forward.disabled = position === entries.length - 1;
+    updateHeading(entry);
+    copy.dataset.copyUrl = getShareURL(entry.key, entry.path).href;
     copyText.textContent = '링크 복사';
     copy.removeAttribute('data-copied');
     status.dataset.state = 'loading';
     statusText.textContent = '불러오는 중';
     content.replaceChildren();
-    dialog.showModal();
-    document.addEventListener('wheel', scrollFromOutsideBody, {capture: true, passive: false});
     scrollArea.scrollTop = 0;
 
+    if (entry.report) {
+      showBody(entry);
+      return;
+    }
     try {
-      const report = await loadReportContent(path, AbortSignal.any([signal, AbortSignal.timeout(10000)]), {journal});
+      const report = await loadReportContent(entry.path, AbortSignal.any([signal, AbortSignal.timeout(10000)]), {journal: entry.key === 'journal'});
       if (signal.aborted) return;
-      heading.textContent = report.title || heading.textContent;
-      content.append(report.body);
-      statusText.textContent = '';
+      entry.report = report;
+      entry.title = report.title || entry.title;
+      entry.date = report.date || entry.date;
+      entry.projectId = report.project || entry.projectId;
+      updateHeading(entry);
+      showBody(entry);
     } catch {
       if (!signal.aborted) {
         status.dataset.state = 'error';
         statusText.textContent = '게시물을 불러오지 못했습니다. 닫은 뒤 다시 열어 주세요.';
       }
     }
+  }
+
+  function move(next) {
+    if (next < 0 || next >= entries.length || dialog.classList.contains('is-closing')) return;
+    entries[position].scroll = scrollArea.scrollTop;
+    position = next;
+    void showEntry();
+    heading.focus({preventScroll: true});
+  }
+
+  back.addEventListener('click', () => move(position - 1));
+  forward.addEventListener('click', () => move(position + 1));
+  content.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || !normalClick(event)) return;
+    const target = targetOf(link);
+    if (!target) return;
+    event.preventDefault();
+    if (target.source === entries[position].source || dialog.classList.contains('is-closing')) return;
+    const row = [...board.querySelectorAll('a.report-list-row')].find(item => targetOf(item)?.source === target.source);
+    entries.splice(position + 1, entries.length, entryFor(target, row, link.textContent.trim() || target.path));
+    move(position + 1);
+  });
+
+  function open(link) {
+    const target = targetOf(link);
+    if (!target || dialog.open) return;
+    openedAt = location.href;
+    entries = [entryFor(target, link)];
+    position = 0;
+    void showEntry();
+    dialog.showModal();
+    document.addEventListener('wheel', scrollFromOutsideBody, {capture: true, passive: false});
   }
 
   return open;

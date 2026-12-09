@@ -71,10 +71,19 @@ html:has(.report-dialog[open]) {
   font-variant-numeric: tabular-nums;
 }
 
+.report-dialog :is(.report-project-label, .report-published)[hidden] { display: none; }
+
 .report-dialog-actions {
   display: flex;
   align-items: center;
   flex: none;
+  gap: 10px;
+}
+
+.report-dialog-history {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
 .report-dialog-actions button {
@@ -85,6 +94,35 @@ html:has(.report-dialog[open]) {
   color: var(--ink);
   transition: background-color 150ms, color 150ms, border-color 150ms;
 }
+
+.report-dialog-history button {
+  display: grid;
+  width: 40px;
+  min-height: 38px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.report-dialog-history button + button { border-inline-start: 1px solid var(--line); }
+.report-dialog-history button:disabled { opacity: .4; cursor: default; }
+.report-dialog-history button:enabled:hover {
+  background: color-mix(in srgb, var(--green) 12%, var(--paper));
+  color: var(--green);
+}
+
+.report-dialog-history button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(45deg) translate(-1px, 1px);
+}
+
+.report-dialog-history [data-report-back]::before { transform: rotate(-135deg) translate(-1px, 1px); }
 
 .report-dialog-actions .copy-link {
   display: inline-flex;
@@ -229,7 +267,9 @@ html:has(.report-dialog[open]) {
 @media (max-width: 600px) {
   .report-dialog { width: calc(100% - 24px); border-radius: 16px; }
   .report-dialog-panel { height: min(760px, calc(100dvh - 36px)); }
-  .report-dialog-toolbar { gap: 10px; padding: 16px; }
+  .report-dialog-toolbar { flex-wrap: wrap; gap: 10px; padding: 16px; }
+  .report-dialog-heading { width: 100%; }
+  .report-dialog-actions { order: -1; width: 100%; justify-content: space-between; }
   .report-dialog-scroll .post-body { padding: 16px; }
   .report-dialog-status { padding-inline: 16px; }
 }

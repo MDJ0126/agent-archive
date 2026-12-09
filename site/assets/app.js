@@ -1,7 +1,7 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js?v=today-outline';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs?v=backdrop-scroll';
+import {bindReportDialog} from './report-dialog.mjs?v=post-history';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs?v=visibility-refresh';
 import {fetchJournalRecords} from './journal-records.mjs?v=visibility-refresh';
 
@@ -15,7 +15,6 @@ const tabs = [...document.querySelectorAll('.board-tabs a')];
 const enteredAt = new Date();
 const isJournal = () => location.pathname.startsWith(journalURL.pathname);
 const dialog = document.querySelector('#report-dialog');
-const openReport = bindReportDialog(board, dialog);
 try {
   const labelsURL = new URL('./project-registry.json', import.meta.url);
   const [registry, initialRecent, initialJournals] = await Promise.all([
@@ -23,6 +22,7 @@ try {
     fetchReportRecords([], 'tracker-summary.json').catch(() => null),
     fetchJournalRecords().catch(() => null),
   ]);
+  const openReport = bindReportDialog(board, dialog, registry);
   let recent = initialRecent, journals = initialJournals;
   const decorate = posts => posts.map(post => ({
     ...post,

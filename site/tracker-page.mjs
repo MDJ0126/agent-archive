@@ -14,6 +14,10 @@ const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labe
         <time class="report-published" data-absolute-time></time>
       </div>
       <div class="report-dialog-actions">
+        <div class="report-dialog-history" role="group" aria-label="게시물 이동 기록">
+          <button type="button" data-report-back aria-label="뒤로 가기" title="뒤로 가기" disabled></button>
+          <button type="button" data-report-forward aria-label="앞으로 가기" title="앞으로 가기" disabled></button>
+        </div>
         <button type="button" class="copy-link" data-copy-url>
           <span class="report-dialog-copy-icon" aria-hidden="true"></span>
           <span data-copy-text aria-live="polite">링크 복사</span>
