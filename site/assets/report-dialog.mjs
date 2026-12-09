@@ -43,6 +43,36 @@ function normalClick(event) {
     !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
+function groupRelatedReports(body) {
+  const related = [];
+  for (const paragraph of body.querySelectorAll('p')) {
+    const children = [...paragraph.children];
+    const links = children.filter(element => element.matches('a[href]') &&
+      element.textContent.trim() === '관련 보고서' && targetOf(element)?.key === 'report');
+    if (!links.length ||
+        [...paragraph.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim()) ||
+        children.some(element => !links.includes(element) && !element.matches('img, br'))) continue;
+
+    const group = document.createElement('div');
+    group.className = 'report-related';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', '관련 보고서');
+    const label = document.createElement('div');
+    label.className = 'report-related-label';
+    label.textContent = '관련 보고서';
+    group.append(label);
+    links.forEach((link, index) => {
+      link.textContent = links.length === 1 ? '보고서 열기' : `보고서 ${index + 1}`;
+      group.append(link);
+    });
+    related.push(...links);
+    paragraph.after(group);
+    if (paragraph.querySelector('img')) paragraph.classList.add('report-related-media');
+    else paragraph.remove();
+  }
+  return related;
+}
+
 export function bindReportDialog(board, dialog, registry) {
   const heading = dialog.querySelector('#report-dialog-title');
   const project = dialog.querySelector('.report-project-label');
@@ -61,6 +91,19 @@ export function bindReportDialog(board, dialog, registry) {
   let pressedBackdrop;
   let entries = [];
   let position = 0;
+  const reportTitles = new Map();
+
+  function loadReportTitle(source) {
+    if (!reportTitles.has(source)) {
+      const pending = fetch(source, {signal: AbortSignal.timeout(5000)}).then(async response => {
+        if (!response.ok) return;
+        const metadata = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(await response.text())?.[1];
+        return /^title:[ \t]*(.+)$/m.exec(metadata || '')?.[1].trim();
+      }).catch(() => undefined);
+      reportTitles.set(source, pending);
+    }
+    return reportTitles.get(source);
+  }
 
   function getShareURL(key, path) {
     const url = new URL(key === 'journal' ? 'journal/' : 'index.html', archive);
@@ -145,6 +188,13 @@ export function bindReportDialog(board, dialog, registry) {
     content.append(entry.report.body.cloneNode(true));
     statusText.textContent = '';
     scrollArea.scrollTop = entry.scroll;
+    if (!entry.related?.length) return;
+    const visibleLinks = [...content.querySelectorAll('.report-related a')];
+    entry.related.forEach((link, index) => {
+      void loadReportTitle(targetOf(link).source).then(title => {
+        if (title) link.textContent = visibleLinks[index].textContent = title;
+      });
+    });
   }
 
   async function showEntry() {
@@ -171,6 +221,7 @@ export function bindReportDialog(board, dialog, registry) {
     try {
       const report = await loadReportContent(entry.path, AbortSignal.any([signal, AbortSignal.timeout(10000)]), {journal: entry.key === 'journal'});
       if (signal.aborted) return;
+      entry.related = groupRelatedReports(report.body);
       entry.report = report;
       entry.title = report.title || entry.title;
       entry.date = report.date || entry.date;

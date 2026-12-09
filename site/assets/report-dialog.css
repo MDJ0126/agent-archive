@@ -232,6 +232,60 @@ html:has(.report-dialog[open]) {
 .report-dialog-scroll .post-body { padding: 20px 28px 28px; }
 .report-dialog-scroll .post-body > :first-child { margin-top: 0; padding-top: 0; }
 
+.report-dialog-scroll .report-related-media {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.report-related-media br { display: none; }
+
+.report-related {
+  margin-block: 14px 24px;
+  padding: 10px 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 3%, var(--paper));
+}
+
+.report-related-label {
+  padding: 2px 8px 6px;
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.report-related a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 8px;
+  border-radius: 5px;
+  color: inherit;
+  font-size: .875rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.report-related a + a { border-top: 1px solid var(--line); }
+.report-related a:hover {
+  background: color-mix(in srgb, var(--green) 10%, var(--paper));
+  text-decoration: underline;
+}
+
+.report-related a::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 3px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
 .report-dialog-footer { display: none; }
 
 @media (max-width: 600px), (hover: none) and (pointer: coarse) {
