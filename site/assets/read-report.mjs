@@ -1,6 +1,6 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {projectIcon} from './report-source.mjs';
-import {loadReportContent} from './report-content.mjs?v=file-icons';
+import {loadReportContent} from './report-content.mjs?v=media-space';
 import {exactTime} from './relative-time.mjs?v=absolute-date';
 
 const title = document.querySelector('#report-title');

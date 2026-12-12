@@ -110,6 +110,19 @@ html:has(.report-dialog[open]) {
   vertical-align: middle;
 }
 
+.post-body :is(.report-image-reserved, .report-media-image) {
+  width: min(100%, var(--report-image-width, 100%));
+}
+
+.post-body .report-media-image {
+  display: block;
+  height: auto;
+  aspect-ratio: var(--report-image-ratio, 16 / 9);
+  object-fit: scale-down;
+}
+
+.report-image-reserved .report-image-zoom { width: 100%; }
+
 .report-image-format {
   position: absolute;
   inset-inline-end: 7px;

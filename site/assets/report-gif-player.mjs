@@ -1,4 +1,4 @@
-import {createImageFormatBadge} from './report-image-actions.mjs?v=image-actions-vertical';
+import {createImageFormatBadge} from './report-image-actions.mjs?v=media-space';
 
 const framesPerPage = 24;
 const motionIcons = {
@@ -95,6 +95,10 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
   canvas.height = first.displayHeight;
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', image.alt || 'GIF');
+  if (image.classList.contains('report-media-image')) {
+    canvas.classList.add('report-media-image');
+    canvas.style.cssText = image.style.cssText;
+  }
   const context = canvas.getContext('2d');
   context.drawImage(first, 0, 0);
   image.replaceWith(canvas);

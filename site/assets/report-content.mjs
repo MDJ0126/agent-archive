@@ -84,6 +84,23 @@ export async function loadReportContent(path, signal = AbortSignal.timeout(10000
       // Keep the GIF usable when its optional sheet URL is malformed.
     }
   }
+  const images = [...template.content.querySelectorAll('img[src]')];
+  images.forEach((image, index) => {
+    image.decoding = 'async';
+    if (index > 0) image.loading = 'lazy';
+    const media = image.parentElement?.matches('a') ? image.parentElement : image;
+    const block = media.parentElement;
+    if (!block?.matches('p') || block.textContent.trim()) return;
+    image.classList.add('report-media-image');
+    const size = /^size:\s*([1-9]\d{0,4})\s*[x×]\s*([1-9]\d{0,4})$/i.exec(image.title);
+    if (size) {
+      image.width = Number(size[1]);
+      image.height = Number(size[2]);
+      image.style.setProperty('--report-image-width', `${image.width}px`);
+      image.style.setProperty('--report-image-ratio', `${image.width} / ${image.height}`);
+      image.removeAttribute('title');
+    }
+  });
   styleAttachments(template.content);
   return {
     title: /^title:\s*(.+)$/m.exec(sections[1])?.[1].trim(),

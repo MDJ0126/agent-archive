@@ -20,6 +20,11 @@ export function addReportImageActions(body, {zoom = true} = {}) {
     frame.className = 'report-image-frame';
     frame.dataset.imageUrl = image.src;
     frame.dataset.imageAlt = image.alt;
+    if (image.classList.contains('report-media-image')) {
+      frame.classList.add('report-image-reserved');
+      const width = image.style.getPropertyValue('--report-image-width');
+      if (width) frame.style.setProperty('--report-image-width', width);
+    }
     if (image.dataset.spriteSheet) frame.dataset.spriteSheet = image.dataset.spriteSheet;
     const actions = document.createElement('span');
     actions.className = 'report-image-actions';
