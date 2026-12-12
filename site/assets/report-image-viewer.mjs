@@ -1,5 +1,5 @@
-import {playReportGifs} from './report-gif-player.mjs?v=overlay';
-import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=format';
+import {playReportGifs} from './report-gif-player.mjs?v=clipboard';
+import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=clipboard';
 
 export function openReportImageViewer(parent, media, trigger, {startWithSheet = false} = {}) {
   const {imageUrl, imageAlt, spriteSheet} = media.dataset;

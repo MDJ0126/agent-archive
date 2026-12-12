@@ -1,4 +1,4 @@
-import {createImageFormatBadge} from './report-image-actions.mjs?v=format';
+import {createImageFormatBadge} from './report-image-actions.mjs?v=clipboard';
 
 const framesPerPage = 24;
 const motionIcons = {

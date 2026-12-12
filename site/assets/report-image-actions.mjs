@@ -68,8 +68,13 @@ async function fetchImage(url, signal) {
   return response.blob();
 }
 
-async function pngImage(url, signal) {
-  const blob = await fetchImage(url, signal);
+function canvasPng(canvas) {
+  return new Promise((resolve, reject) => canvas.toBlob(
+    png => png ? resolve(png) : reject(new Error('PNG conversion failed')), 'image/png',
+  ));
+}
+
+async function pngImage(blob) {
   if (blob.type === 'image/png') return blob;
   const bitmap = await createImageBitmap(blob);
   try {
@@ -77,9 +82,7 @@ async function pngImage(url, signal) {
     canvas.width = bitmap.width;
     canvas.height = bitmap.height;
     canvas.getContext('2d').drawImage(bitmap, 0, 0);
-    return await new Promise((resolve, reject) => canvas.toBlob(
-      png => png ? resolve(png) : reject(new Error('PNG conversion failed')), 'image/png',
-    ));
+    return await canvasPng(canvas);
   } finally {
     bitmap.close();
   }
@@ -97,17 +100,23 @@ export async function runReportImageAction(button, status, signal) {
   try {
     if (copy) {
       if (!navigator.clipboard?.write || !globalThis.ClipboardItem) throw new Error('Clipboard unavailable');
-      const type = action === 'gif'
-        ? ClipboardItem.supports?.('image/gif') ? 'image/gif' : 'web image/gif'
-        : 'image/png';
-      if (ClipboardItem.supports && !ClipboardItem.supports(type)) throw new Error('Clipboard format unavailable');
-      const data = action === 'gif' ? fetchImage(url, signal).then(blob => new Blob([blob], {type: 'image/gif'}))
-        : action === 'frame' ? new Promise((resolve, reject) => frame.querySelector('canvas').toBlob(
-          png => png ? resolve(png) : reject(new Error('PNG conversion failed')), 'image/png',
-        )) : pngImage(url, signal);
+      const canvas = action !== 'copy' && frame.querySelector('.report-gif-canvas');
+      const gifType = action === 'gif' && ['image/gif', 'web image/gif'].find(type => ClipboardItem.supports?.(type));
+      const source = !canvas || gifType ? fetchImage(url, signal) : undefined;
+      const formats = {'image/png': canvas ? canvasPng(canvas) : source.then(pngImage)};
+      if (action === 'gif') {
+        // Match the browser's image paste formats and additionally preserve the GIF bytes where supported.
+        if (ClipboardItem.supports?.('text/html') !== false) {
+          const image = document.createElement('img');
+          image.src = url.href;
+          image.alt = frame.dataset.imageAlt;
+          formats['text/html'] = new Blob([image.outerHTML], {type: 'text/html'});
+        }
+        if (gifType) formats[gifType] = source.then(blob => new Blob([blob], {type: 'image/gif'}));
+      }
       // Submit the pending data while the click still grants clipboard access.
-      await Promise.all([navigator.clipboard.write([new ClipboardItem({[type]: data})]), data]);
-      message = action === 'gif' ? '원본 GIF를 복사했습니다.'
+      await Promise.all([navigator.clipboard.write([new ClipboardItem(formats)]), ...Object.values(formats)]);
+      message = action === 'gif' ? (gifType ? 'GIF와 붙여넣기용 이미지를 복사했습니다.' : '붙여넣기용 이미지를 복사했습니다.')
         : action === 'frame' ? '현재 프레임을 PNG로 복사했습니다.' : '이미지를 복사했습니다.';
     } else {
       const blob = await fetchImage(url, signal);
