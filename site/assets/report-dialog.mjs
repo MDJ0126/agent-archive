@@ -1,9 +1,9 @@
 import {loadReportContent} from './report-content.mjs?v=gif-player';
 import {exactTime} from './relative-time.mjs';
 import {journalMarkdownURL, projectIcon, reportMarkdownURL} from './report-source.mjs?v=journal';
-import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=clipboard';
-import {playReportGifs} from './report-gif-player.mjs?v=clipboard';
-import {openReportImageViewer} from './report-image-viewer.mjs?v=clipboard';
+import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=hit-areas';
+import {playReportGifs} from './report-gif-player.mjs?v=hit-areas';
+import {openReportImageViewer} from './report-image-viewer.mjs?v=hit-areas';
 
 const archive = new URL('../', import.meta.url);
 
@@ -278,7 +278,7 @@ export function bindReportDialog(board, dialog, registry) {
   back.addEventListener('click', () => move(position - 1));
   forward.addEventListener('click', () => move(position + 1));
   content.addEventListener('click', event => {
-    const zoom = event.target.closest('.report-image-zoom');
+    const zoom = event.target.closest('.report-image-zoom, .report-image-enlarge');
     if (zoom && normalClick(event)) {
       event.preventDefault();
       openReportImageViewer(dialog, zoom.closest('.report-image-frame'), zoom);

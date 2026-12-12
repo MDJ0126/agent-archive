@@ -43,8 +43,20 @@ export function addReportImageActions(body, {zoom = true} = {}) {
       button.append(icon, label);
       actions.append(button);
     }
-    media.replaceWith(frame);
     if (zoom) {
+      const enlarge = document.createElement('button');
+      enlarge.className = 'report-image-enlarge';
+      enlarge.type = 'button';
+      enlarge.setAttribute('aria-haspopup', 'dialog');
+      const icon = document.createElement('span');
+      icon.className = 'report-image-enlarge-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '↗';
+      enlarge.append(icon, '이미지 크게 보기');
+      actions.append(enlarge);
+    }
+    media.replaceWith(frame);
+    if (zoom && !gif) {
       const trigger = link || document.createElement('button');
       if (!link) {
         trigger.type = 'button';

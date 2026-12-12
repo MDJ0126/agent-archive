@@ -180,11 +180,13 @@ html:has(.report-dialog[open]) {
 
 .report-image-frame:is(:hover, :focus-within) .report-image-actions {
   opacity: 1;
-  pointer-events: auto;
 }
 
+.report-image-frame:is(:hover, :focus-within) .report-image-actions button { pointer-events: auto; }
+
 @media (hover: none) {
-  .report-image-actions { opacity: 1; pointer-events: auto; }
+  .report-image-actions { opacity: 1; }
+  .report-image-actions button { pointer-events: auto; }
 }
 
 .report-image-actions button {
@@ -216,6 +218,12 @@ html:has(.report-dialog[open]) {
   --action-ink: color-mix(in srgb, #a855f7 55%, var(--ink));
 }
 
+.report-image-actions .report-image-enlarge {
+  --action-bg: var(--paper);
+  --action-ink: var(--ink);
+}
+.report-image-enlarge-icon { font-size: 1rem; line-height: 1; }
+
 .report-gif-canvas { max-width: 100%; height: auto; }
 
 .report-gif-controls {
@@ -228,31 +236,39 @@ html:has(.report-dialog[open]) {
 .report-gif-controls :is(button, input) { pointer-events: auto; }
 .report-gif-controls :is(.report-gif-toggle, .report-gif-previous, .report-gif-next):not([hidden]) {
   position: absolute;
-  inset-block-start: 50%;
+  inset-block: 0;
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: calc(100% / 3);
   place-items: center;
   padding: 0;
   border: 0;
+  border-radius: 0;
   background: transparent;
   color: #fff;
-  transform: translateY(-50%);
   cursor: pointer;
 }
 .report-gif-controls .report-gif-toggle:not([hidden]) {
-  inset-inline-start: 50%;
+  inset-inline-start: calc(100% / 3);
+}
+.report-gif-controls[data-playing] .report-gif-toggle:not([hidden]) {
+  inset-inline-start: 0;
+  width: 100%;
+}
+.report-gif-toggle::before {
+  content: '';
+  grid-area: 1 / 1;
   width: 44px;
-  height: 44px;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: #141a23d9;
-  transform: translate(-50%, -50%);
 }
-.report-gif-controls .report-gif-toggle:is(:hover, :focus-visible) { background: #141a23; }
-.report-gif-previous { inset-inline-start: 4px; }
-.report-gif-next { inset-inline-end: 4px; }
-.report-gif-controls :is(.report-gif-previous, .report-gif-next) { filter: drop-shadow(0 1px 2px #000); }
+.report-gif-toggle:is(:hover, :focus-visible)::before { background: #141a23; }
+.report-gif-toggle svg { grid-area: 1 / 1; position: relative; }
+.report-gif-controls .report-gif-previous:not([hidden]) { inset-inline-start: 0; justify-items: start; padding-inline-start: 8px; }
+.report-gif-controls .report-gif-next:not([hidden]) { inset-inline-end: 0; justify-items: end; padding-inline-end: 8px; }
+.report-gif-controls :is(.report-gif-previous, .report-gif-next) svg { filter: drop-shadow(0 1px 2px #000); }
 .report-gif-controls :is(.report-gif-previous, .report-gif-next):hover { color: #8de9ea; }
+.report-gif-controls :is(.report-gif-toggle, .report-gif-previous, .report-gif-next):focus-visible { outline-offset: -3px; }
 .report-gif-controls button svg { display: block; width: 19px; height: 19px; fill: currentColor; }
 .report-gif-controls input {
   position: absolute;
@@ -290,9 +306,9 @@ html:has(.report-dialog[open]) {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .report-image-frame:not(:hover):not(:focus-within) .report-gif-controls[data-playing] .report-gif-toggle {
+  .report-image-frame:not(:hover):not(:focus-within) .report-gif-controls[data-playing] .report-gif-toggle svg,
+  .report-image-frame:not(:hover):not(:focus-within) .report-gif-controls[data-playing] .report-gif-toggle::before {
     opacity: 0;
-    pointer-events: none;
   }
 }
 
