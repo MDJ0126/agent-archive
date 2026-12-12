@@ -82,6 +82,7 @@ export function bindReportDialog(board, dialog, registry) {
   const date = dialog.querySelector('.report-published');
   const content = dialog.querySelector('.post-body');
   const scrollArea = dialog.querySelector('.report-dialog-scroll');
+  const viewport = scrollArea.closest('.report-dialog-viewport');
   const status = dialog.querySelector('.report-dialog-status');
   const statusText = status.querySelector('[data-report-status]');
   const copy = dialog.querySelector('[data-copy-url]');
@@ -97,6 +98,19 @@ export function bindReportDialog(board, dialog, registry) {
   let entries = [];
   let position = 0;
   const reportTitles = new Map();
+
+  function updateScrollFades() {
+    const {scrollTop, scrollHeight, clientHeight, offsetWidth, clientWidth} = scrollArea;
+    viewport.toggleAttribute('data-scroll-above', scrollTop > 1);
+    viewport.toggleAttribute('data-scroll-below', scrollHeight - clientHeight - scrollTop > 1);
+    viewport.style.setProperty('--report-scrollbar-width', `${offsetWidth - clientWidth}px`);
+  }
+
+  scrollArea.addEventListener('scroll', updateScrollFades, {passive: true});
+  const scrollResize = new ResizeObserver(updateScrollFades);
+  scrollResize.observe(scrollArea);
+  scrollResize.observe(content);
+  scrollResize.observe(status);
 
   function loadReportTitle(source) {
     if (!reportTitles.has(source)) {
@@ -201,6 +215,7 @@ export function bindReportDialog(board, dialog, registry) {
     });
     statusText.textContent = '';
     scrollArea.scrollTop = entry.scroll;
+    updateScrollFades();
     if (!entry.related?.length) return;
     const visibleLinks = [...content.querySelectorAll('.report-related a')];
     entry.related.forEach((link, index) => {
@@ -227,6 +242,7 @@ export function bindReportDialog(board, dialog, registry) {
     imageStatus.hidden = true;
     content.replaceChildren();
     scrollArea.scrollTop = 0;
+    updateScrollFades();
 
     if (entry.report) {
       showBody(entry);

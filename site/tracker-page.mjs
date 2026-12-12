@@ -29,13 +29,15 @@ const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labe
         </div>
       </div>
     </div>
-    <div class="report-dialog-scroll" tabindex="0" role="region" aria-label="게시물 본문">
-      <div class="report-dialog-status" role="status">
-        <span class="page-loading-spinner" aria-hidden="true"></span>
-        <span data-report-status></span>
+    <div class="report-dialog-viewport">
+      <div class="report-dialog-scroll" tabindex="0" role="region" aria-label="게시물 본문">
+        <div class="report-dialog-status" role="status">
+          <span class="page-loading-spinner" aria-hidden="true"></span>
+          <span data-report-status></span>
+        </div>
+        <div class="post-body"></div>
+        <span class="report-image-status" data-report-image-status role="status" hidden></span>
       </div>
-      <div class="post-body"></div>
-      <span class="report-image-status" data-report-image-status role="status" hidden></span>
     </div>
     <div class="report-dialog-footer">
       <button type="button" data-report-close>닫기</button>

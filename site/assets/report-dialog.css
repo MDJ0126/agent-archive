@@ -432,12 +432,46 @@ html:has(.report-dialog[open]) {
 
 .report-dialog-history button:focus-visible { outline-offset: -3px; }
 
+.report-dialog-viewport {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.report-dialog-viewport::before,
+.report-dialog-viewport::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0 var(--report-scrollbar-width, 0px);
+  height: min(24px, 20%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.report-dialog-viewport::before {
+  top: 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 85%, transparent), transparent);
+}
+
+.report-dialog-viewport::after {
+  bottom: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--paper) 85%, transparent), transparent);
+}
+
+.report-dialog-viewport[data-scroll-above]::before,
+.report-dialog-viewport[data-scroll-below]::after {
+  opacity: 1;
+}
+
 .report-dialog-scroll {
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   min-height: 0;
+  min-width: 0;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
