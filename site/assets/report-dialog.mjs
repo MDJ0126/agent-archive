@@ -1,6 +1,7 @@
 import {loadReportContent} from './report-content.mjs?v=file-icons';
 import {exactTime} from './relative-time.mjs';
 import {journalMarkdownURL, projectIcon, reportMarkdownURL} from './report-source.mjs?v=journal';
+import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs';
 
 const archive = new URL('../', import.meta.url);
 
@@ -83,6 +84,8 @@ export function bindReportDialog(board, dialog, registry) {
   const statusText = status.querySelector('[data-report-status]');
   const copy = dialog.querySelector('[data-copy-url]');
   const copyText = copy.querySelector('[data-copy-text]');
+  const repository = dialog.querySelector('[data-report-source]');
+  const imageStatus = dialog.querySelector('[data-report-image-status]');
   const back = dialog.querySelector('[data-report-back]');
   const forward = dialog.querySelector('[data-report-forward]');
   let opener;
@@ -174,6 +177,10 @@ export function bindReportDialog(board, dialog, registry) {
   }
 
   function updateHeading(entry) {
+    repository.href = entry.source.replace(
+      'https://raw.githubusercontent.com/MDJ0126/agent-archive-reports/refs/heads/main/',
+      'https://github.com/MDJ0126/agent-archive-reports/blob/main/',
+    );
     heading.textContent = entry.title;
     const id = entry.projectId === 'dotaction' ? 'camp-guardian' : entry.projectId;
     const name = entry.row?.dataset.projectName || registry[id]?.name || id;
@@ -211,6 +218,7 @@ export function bindReportDialog(board, dialog, registry) {
     copy.removeAttribute('data-copied');
     status.dataset.state = 'loading';
     statusText.textContent = '불러오는 중';
+    imageStatus.hidden = true;
     content.replaceChildren();
     scrollArea.scrollTop = 0;
 
@@ -222,6 +230,7 @@ export function bindReportDialog(board, dialog, registry) {
       const report = await loadReportContent(entry.path, AbortSignal.any([signal, AbortSignal.timeout(10000)]), {journal: entry.key === 'journal'});
       if (signal.aborted) return;
       entry.related = groupRelatedReports(report.body);
+      addReportImageActions(report.body);
       entry.report = report;
       entry.title = report.title || entry.title;
       entry.date = report.date || entry.date;
@@ -247,6 +256,11 @@ export function bindReportDialog(board, dialog, registry) {
   back.addEventListener('click', () => move(position - 1));
   forward.addEventListener('click', () => move(position + 1));
   content.addEventListener('click', event => {
+    const imageAction = event.target.closest('button[data-image-action]');
+    if (imageAction) {
+      void runReportImageAction(imageAction, imageStatus, request.signal);
+      return;
+    }
     const link = event.target.closest('a[href]');
     if (!link || !normalClick(event)) return;
     const target = targetOf(link);

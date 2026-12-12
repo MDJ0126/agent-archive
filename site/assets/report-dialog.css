@@ -76,9 +76,121 @@ html:has(.report-dialog[open]) {
 
 .report-dialog-actions {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   flex: none;
   gap: 10px;
+}
+
+.report-dialog-links {
+  display: grid;
+  gap: 5px;
+}
+
+.report-dialog-source {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 24px;
+  color: var(--info-ink);
+  font-size: .75rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.report-dialog-source:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+
+.report-image-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.report-image-actions {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 7px;
+  inset-inline-end: 7px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 130ms ease;
+}
+
+.report-image-frame:is(:hover, :focus-within) .report-image-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .report-image-actions { opacity: 1; pointer-events: auto; }
+}
+
+.report-image-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding-inline: 8px;
+  border: 1px solid color-mix(in srgb, var(--action-ink) 38%, var(--line));
+  border-radius: 7px;
+  background: var(--action-bg);
+  box-shadow: 0 2px 8px #0004;
+  color: var(--action-ink);
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.report-image-actions [data-image-action="copy"] {
+  --action-bg: var(--info-bg);
+  --action-ink: var(--info-ink);
+}
+
+.report-image-actions [data-image-action="download"] {
+  --action-bg: var(--success-bg);
+  --action-ink: var(--success-ink);
+}
+
+.report-image-actions button:is(:hover, :focus-visible) {
+  border-color: var(--action-ink);
+  background: color-mix(in srgb, var(--action-ink) 13%, var(--action-bg));
+}
+
+.report-image-actions .report-dialog-copy-icon::after { background: var(--action-bg); }
+
+.report-image-actions button:disabled { opacity: .55; cursor: progress; }
+.report-image-download-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border-bottom: 1px solid currentColor;
+  background:
+    linear-gradient(currentColor, currentColor) center top / 1px 9px no-repeat,
+    linear-gradient(45deg, transparent 43%, currentColor 43% 57%, transparent 57%) 2px 5px / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent 43%, currentColor 43% 57%, transparent 57%) 6px 5px / 5px 5px no-repeat;
+}
+
+.report-image-status:not([hidden]) {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 16px;
+  inset-block-end: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .8rem;
+  pointer-events: none;
 }
 
 .report-dialog-history {

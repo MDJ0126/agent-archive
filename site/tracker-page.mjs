@@ -18,10 +18,15 @@ const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labe
           <button type="button" data-report-back aria-label="뒤로 가기" title="뒤로 가기" disabled></button>
           <button type="button" data-report-forward aria-label="앞으로 가기" title="앞으로 가기" disabled></button>
         </div>
-        <button type="button" class="copy-link" data-copy-url>
-          <span class="report-dialog-copy-icon" aria-hidden="true"></span>
-          <span data-copy-text aria-live="polite">링크 복사</span>
-        </button>
+        <div class="report-dialog-links">
+          <button type="button" class="copy-link" data-copy-url>
+            <span class="report-dialog-copy-icon" aria-hidden="true"></span>
+            <span data-copy-text aria-live="polite">링크 복사</span>
+          </button>
+          <a class="report-dialog-source" data-report-source target="_blank" rel="noopener noreferrer">
+            저장소에서 열기 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </div>
     <div class="report-dialog-scroll" tabindex="0" role="region" aria-label="게시물 본문">
@@ -30,6 +35,7 @@ const reportDialog = `<dialog id="report-dialog" class="report-dialog" aria-labe
         <span data-report-status></span>
       </div>
       <div class="post-body"></div>
+      <span class="report-image-status" data-report-image-status role="status" hidden></span>
     </div>
     <div class="report-dialog-footer">
       <button type="button" data-report-close>닫기</button>
