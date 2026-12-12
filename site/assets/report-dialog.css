@@ -434,19 +434,19 @@ html:has(.report-dialog[open]) {
   position: absolute;
   z-index: 1;
   inset-inline: 0 var(--report-scrollbar-width, 0px);
-  height: min(24px, 20%);
+  height: min(44px, 25%);
   pointer-events: none;
   opacity: 0;
 }
 
 .report-dialog-viewport::before {
   top: 0;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 85%, transparent), transparent);
+  background: linear-gradient(to bottom, var(--paper) 10%, transparent);
 }
 
 .report-dialog-viewport::after {
   bottom: 0;
-  background: linear-gradient(to top, color-mix(in srgb, var(--paper) 85%, transparent), transparent);
+  background: linear-gradient(to top, var(--paper) 10%, transparent);
 }
 
 .report-dialog-viewport[data-scroll-above]::before,
