@@ -1,4 +1,4 @@
-import {loadReportContent} from './report-content.mjs?v=journal';
+import {loadReportContent} from './report-content.mjs?v=file-icons';
 import {exactTime} from './relative-time.mjs';
 import {journalMarkdownURL, projectIcon, reportMarkdownURL} from './report-source.mjs?v=journal';
 

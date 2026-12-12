@@ -127,6 +127,53 @@ html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-arc
   color: #8ec5ff;
 }
 
+.post-body > :is(h2, h3, h4):has(+ .report-attachments) { margin-bottom: 10px; }
+.post-body .report-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.post-body a.report-attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 4px 8px 4px 5px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.post-body .report-attachments > li { min-width: 0; max-width: 100%; }
+.post-body .report-attachments > li > p { margin: 0; }
+.post-body .report-attachment-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.post-body .report-attachment-arrow { color: var(--muted); }
+.post-body a.report-attachment:is(:hover, :focus-visible) {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, var(--paper));
+}
+.post-body a.report-attachment:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.report-attachment-icon {
+  flex: 0 0 24px;
+  height: 24px;
+  background: url("./report-file-icons.png") 100% 100% / 200% 200% no-repeat;
+}
+.report-attachment-icon[data-file-type="image"] { background-position: 0 0; }
+.report-attachment-icon[data-file-type="program"] { background-position: 100% 0; }
+.report-attachment-icon[data-file-type="document"] { background-position: 0 100%; }
+
 .archive-refresh {
   position: fixed;
   right: max(12px, env(safe-area-inset-right));

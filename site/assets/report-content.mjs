@@ -3,6 +3,47 @@ import {journalMarkdownURL,reportMarkdownURL} from './report-source.mjs?v=journa
 
 const parser = new Marked({gfm: true, renderer: {html: () => ''}});
 
+const attachmentTypes = {
+  image: /\.(avif|bmp|gif|heic|ico|jpe?g|png|svg|tiff?|webp)$/i,
+  program: /\.(apk|app|appimage|bat|cmd|com|deb|dmg|exe|jar|msi|msix|pkg|ps1|rpm|sh)$/i,
+  document: /\.(csv|docx?|epub|hwp[x]?|md|od[fpst]|pdf|pptx?|rtf|txt|xlsx?)$/i,
+};
+
+function styleAttachments(body) {
+  for (const heading of body.children) {
+    if (!heading.matches('h2,h3,h4') || !/^(첨부(?:\s*(?:파일|자료))?|attachments?)$/iu.test(heading.textContent.trim())) continue;
+    for (let block = heading.nextElementSibling; block && !block.matches('h1,h2,h3,h4,h5,h6'); block = block.nextElementSibling) {
+      if (!block.matches('ul, ol')) continue;
+      for (const item of block.children) {
+        const link = item.querySelector(':scope > a[href], :scope > p > a[href]');
+        if (!link || link.querySelector('img')) continue;
+        link.classList.add('report-attachment');
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const icon = document.createElement('span');
+        icon.className = 'report-attachment-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        const pathname = new URL(link.getAttribute('href')).pathname;
+        icon.dataset.fileType = Object.keys(attachmentTypes).find(type => attachmentTypes[type].test(pathname)) || 'file';
+        const label = document.createElement('span');
+        label.className = 'report-attachment-label';
+        label.append(...link.childNodes);
+        const arrow = document.createElement('span');
+        arrow.className = 'report-attachment-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↗';
+        link.append(icon, label, arrow);
+        if (item.textContent.trim() === link.textContent.trim() && !item.querySelector('ul, ol')) {
+          item.classList.add('report-attachment-item');
+        }
+      }
+      if (Array.from(block.children).every(item => item.classList.contains('report-attachment-item'))) {
+        block.classList.add('report-attachments');
+      }
+    }
+  }
+}
+
 export async function loadReportContent(path, signal = AbortSignal.timeout(10000), {journal = false} = {}) {
   const source = journal ? journalMarkdownURL(path) : reportMarkdownURL(path);
   const response = await fetch(source, {cache: 'no-cache', signal});
@@ -32,6 +73,7 @@ export async function loadReportContent(path, signal = AbortSignal.timeout(10000
       element.removeAttribute(attribute);
     }
   }
+  styleAttachments(template.content);
   return {
     title: /^title:\s*(.+)$/m.exec(sections[1])?.[1].trim(),
     date: /^date:[ \t]*(.+)$/m.exec(sections[1])?.[1].trim(),
