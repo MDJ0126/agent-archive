@@ -267,6 +267,9 @@ html:has(.report-dialog[open]) {
 .report-gif-controls .report-gif-previous:not([hidden]) { inset-inline-start: 0; justify-items: start; padding-inline-start: 8px; }
 .report-gif-controls .report-gif-next:not([hidden]) { inset-inline-end: 0; justify-items: end; padding-inline-end: 8px; }
 .report-gif-controls :is(.report-gif-previous, .report-gif-next) svg { filter: drop-shadow(0 1px 2px #000); }
+.report-image-frame .report-gif-controls button:is(.report-gif-toggle, .report-gif-previous, .report-gif-next):is(:hover, :active, :focus-visible) {
+  background: transparent;
+}
 .report-gif-controls :is(.report-gif-previous, .report-gif-next):hover { color: #8de9ea; }
 .report-gif-controls :is(.report-gif-toggle, .report-gif-previous, .report-gif-next):focus-visible { outline-offset: -3px; }
 .report-gif-controls button svg { display: block; width: 19px; height: 19px; fill: currentColor; }
