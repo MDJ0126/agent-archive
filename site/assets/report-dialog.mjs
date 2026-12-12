@@ -2,8 +2,9 @@ import {loadReportContent} from './report-content.mjs?v=media-space';
 import {exactTime} from './relative-time.mjs';
 import {journalMarkdownURL, projectIcon, reportMarkdownURL} from './report-source.mjs?v=journal';
 import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=media-space';
-import {playReportGifs} from './report-gif-player.mjs?v=media-space';
-import {openReportImageViewer} from './report-image-viewer.mjs?v=media-space';
+import {playReportGifs} from './report-gif-player.mjs?v=image-loading';
+import {openReportImageViewer} from './report-image-viewer.mjs?v=image-loading';
+import {observeReportImageLoading} from './report-image-loading.mjs';
 
 const archive = new URL('../', import.meta.url);
 
@@ -209,7 +210,9 @@ export function bindReportDialog(board, dialog, registry) {
   }
 
   function showBody(entry) {
-    content.append(entry.report.body.cloneNode(true));
+    const body = entry.report.body.cloneNode(true);
+    observeReportImageLoading(body);
+    content.append(body);
     playReportGifs(content, scrollArea, request.signal, {
       openSheet: (frame, trigger) => openReportImageViewer(dialog, frame, trigger, {startWithSheet: true}),
     });

@@ -1,4 +1,5 @@
 import {createImageFormatBadge} from './report-image-actions.mjs?v=media-space';
+import {finishReportImageLoading} from './report-image-loading.mjs';
 
 const framesPerPage = 24;
 const motionIcons = {
@@ -102,6 +103,7 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
   const context = canvas.getContext('2d');
   context.drawImage(first, 0, 0);
   image.replaceWith(canvas);
+  finishReportImageLoading(frame);
   copy.disabled = false;
 
   const controls = document.createElement('span');

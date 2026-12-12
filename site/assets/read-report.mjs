@@ -2,6 +2,7 @@ import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {projectIcon} from './report-source.mjs';
 import {loadReportContent} from './report-content.mjs?v=media-space';
 import {exactTime} from './relative-time.mjs?v=absolute-date';
+import {observeReportImageLoading} from './report-image-loading.mjs';
 
 const title = document.querySelector('#report-title');
 const params = new URL(location.href).searchParams;
@@ -24,6 +25,7 @@ try {
     published.textContent = exactTime(report.date);
     title.after(published);
   }
+  observeReportImageLoading(report.body);
   document.querySelector('#report-body').replaceChildren(report.body);
   const project = journal ? report.project : source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1];
   const registry = !project ? {} : await fetch(new URL('./project-registry.json', import.meta.url), {signal:AbortSignal.timeout(5000)})

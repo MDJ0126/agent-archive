@@ -110,7 +110,7 @@ html:has(.report-dialog[open]) {
   vertical-align: middle;
 }
 
-.post-body :is(.report-image-reserved, .report-media-image) {
+.post-body :is(.report-image-reserved, .report-media-image, .report-media-loading-shell) {
   width: min(100%, var(--report-image-width, 100%));
 }
 
@@ -122,6 +122,47 @@ html:has(.report-dialog[open]) {
 }
 
 .report-image-reserved .report-image-zoom { width: 100%; }
+
+.report-media-loading-shell { position: relative; display: block; }
+.report-image-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--paper) 92%, var(--ink));
+  pointer-events: none;
+}
+.report-image-loading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 25%, color-mix(in srgb, var(--ink) 9%, transparent) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: report-image-loading-sweep 1.55s ease-in-out infinite;
+}
+.report-image-loading > span {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font: 600 .75rem/1.3 system-ui, sans-serif;
+}
+.report-image-loading > span::before {
+  content: '';
+  width: 19px;
+  height: 19px;
+  border: 2px solid color-mix(in srgb, var(--green) 22%, var(--line));
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: report-image-loading-spin .75s linear infinite;
+}
+.post-body [aria-busy="true"] .report-media-image { visibility: hidden; }
+
+@keyframes report-image-loading-sweep { to { transform: translateX(100%); } }
+@keyframes report-image-loading-spin { to { transform: rotate(360deg); } }
 
 .report-image-format {
   position: absolute;
