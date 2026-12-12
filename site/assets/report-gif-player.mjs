@@ -1,4 +1,4 @@
-import {createImageFormatBadge} from './report-image-actions.mjs?v=media-space';
+import {createImageFormatBadge} from './report-image-actions.mjs?v=mobile-gif';
 import {finishReportImageLoading} from './report-image-loading.mjs';
 
 const framesPerPage = 24;
@@ -36,7 +36,6 @@ function button(label, icon = label) {
 }
 
 export function playReportGifs(body, scrollArea, signal, options = {}) {
-  if (!globalThis.ImageDecoder) return;
   const players = new WeakMap();
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
@@ -58,6 +57,11 @@ export function playReportGifs(body, scrollArea, signal, options = {}) {
   }
 }
 
+function drawGifFrame(context, frame, width, height) {
+  if (frame.draw) frame.draw(context, width, height);
+  else context.drawImage(frame, 0, 0, width, height);
+}
+
 async function loadPlayer(frame, player, signal, options) {
   const image = frame.querySelector('img');
   const copy = frame.querySelector('[data-image-action="frame"]');
@@ -65,18 +69,35 @@ async function loadPlayer(frame, player, signal, options) {
   const dispose = () => decoder?.close();
   try {
     const response = await fetch(image.src, {signal});
-    if (!response.ok || !response.body) throw new Error('GIF unavailable');
+    if (!response.ok) throw new Error('GIF unavailable');
+    const supportsNative = response.body && globalThis.ImageDecoder &&
+      await ImageDecoder.isTypeSupported('image/gif').catch(() => false);
     signal.throwIfAborted();
-    decoder = new ImageDecoder({type: 'image/gif', data: response.body});
-    signal.addEventListener('abort', dispose, {once: true});
-    await decoder.completed;
+    if (supportsNative) {
+      const native = new ImageDecoder({type: 'image/gif', data: response.body});
+      decoder = {
+        get frameCount() { return native.tracks.selectedTrack.frameCount; },
+        decode: async frameIndex => (await native.decode({frameIndex})).image,
+        close: () => native.close(),
+      };
+      signal.addEventListener('abort', dispose, {once: true});
+      await native.completed;
+    } else {
+      const [{createGifDecoder}, bytes] = await Promise.all([
+        import('./report-gif-decoder.mjs'),
+        response.arrayBuffer(),
+      ]);
+      signal.throwIfAborted();
+      decoder = createGifDecoder(bytes);
+      signal.addEventListener('abort', dispose, {once: true});
+    }
     signal.throwIfAborted();
-    const first = await decoder.decode({frameIndex: 0});
+    const first = await decoder.decode(0);
     try {
       signal.throwIfAborted();
-      mountPlayer(frame, image, copy, player, decoder, first.image, signal, options);
+      mountPlayer(frame, image, copy, player, decoder, first, signal, options);
     } finally {
-      first.image.close();
+      first.close?.();
     }
   } catch {
     if (!signal.aborted) {
@@ -88,7 +109,7 @@ async function loadPlayer(frame, player, signal, options) {
 }
 
 function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSheet, startWithSheet}) {
-  const {frameCount} = decoder.tracks.selectedTrack;
+  const {frameCount} = decoder;
   const original = image.dataset.spriteSheet;
   const canvas = document.createElement('canvas');
   canvas.className = 'report-gif-canvas';
@@ -101,7 +122,7 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
     canvas.style.cssText = image.style.cssText;
   }
   const context = canvas.getContext('2d');
-  context.drawImage(first, 0, 0);
+  drawGifFrame(context, first, canvas.width, canvas.height);
   image.replaceWith(canvas);
   finishReportImageLoading(frame);
   copy.disabled = false;
@@ -184,16 +205,16 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
     target = index;
     sync();
     try {
-      const {image: picture} = await decoder.decode({frameIndex: index});
+      const picture = await decoder.decode(index);
       try {
         if (signal.aborted || token !== revision) return;
         context.clearRect(0, 0, canvas.width, canvas.height);
-        context.drawImage(picture, 0, 0);
+        drawGifFrame(context, picture, canvas.width, canvas.height);
         displayed = index;
         sync();
         queue(picture.duration / 1000 || 100);
       } finally {
-        picture.close();
+        picture.close?.();
       }
     } catch {
       if (!signal.aborted && token === revision) pause();
@@ -237,14 +258,14 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
     const end = Math.min(frameCount, (page + 1) * framesPerPage);
     try {
       for (let index = page * framesPerPage; index < end; index += 1) {
-        const {image: picture} = await decoder.decode({frameIndex: index});
+        const picture = await decoder.decode(index);
         try {
           if (signal.aborted || token !== revision) return;
           const cell = button(`${index + 1}번 프레임 보기`, String(index + 1));
           const thumbnail = document.createElement('canvas');
           thumbnail.width = Math.min(canvas.width, 220);
           thumbnail.height = Math.max(1, Math.round(canvas.height * thumbnail.width / canvas.width));
-          thumbnail.getContext('2d').drawImage(picture, 0, 0, thumbnail.width, thumbnail.height);
+          drawGifFrame(thumbnail.getContext('2d'), picture, thumbnail.width, thumbnail.height);
           thumbnail.setAttribute('aria-hidden', 'true');
           cell.prepend(thumbnail);
           cell.onclick = () => {
@@ -253,7 +274,7 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
           };
           grid.append(cell);
         } finally {
-          picture.close();
+          picture.close?.();
         }
       }
     } catch {

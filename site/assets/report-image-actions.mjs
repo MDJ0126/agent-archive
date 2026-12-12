@@ -41,7 +41,6 @@ export function addReportImageActions(body, {zoom = true} = {}) {
       const accessibleLabel = kind === 'frame' ? '현재 프레임을 PNG로 복사' : label;
       if (kind === 'frame') {
         button.disabled = true;
-        if (!globalThis.ImageDecoder) button.setAttribute('aria-description', '이 브라우저에서는 현재 프레임을 복사할 수 없습니다.');
       }
       button.setAttribute('aria-label', image.alt ? `${accessibleLabel}, ${image.alt}` : accessibleLabel);
       const icon = document.createElement('span');

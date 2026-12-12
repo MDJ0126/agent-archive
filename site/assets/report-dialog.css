@@ -248,6 +248,24 @@ html:has(.report-dialog[open]) {
   .report-image-actions button { pointer-events: auto; }
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .report-image-frame:not([hidden]):has(> .report-image-actions) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .report-image-frame > :is(img, canvas, a, .report-image-zoom, .report-image-format, .report-gif-controls, .report-image-loading) {
+    grid-area: 1 / 1 / 2 / 2;
+  }
+  .report-image-frame > .report-image-actions {
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 1;
+    justify-self: end;
+    margin-top: 5px;
+  }
+}
+
 .report-image-actions button {
   display: flex;
   align-items: center;
@@ -294,6 +312,7 @@ html:has(.report-dialog[open]) {
 }
 
 .report-gif-controls :is(button, input) { pointer-events: auto; }
+.report-gif-controls button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .report-gif-controls :is(.report-gif-toggle, .report-gif-previous, .report-gif-next):not([hidden]) {
   position: absolute;
   inset-block: 0;
