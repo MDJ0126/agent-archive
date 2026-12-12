@@ -33,12 +33,12 @@ export function addReportImageActions(body, {zoom = true} = {}) {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.imageAction = kind;
-      button.title = kind === 'frame' ? '현재 프레임을 PNG로 복사' : label;
+      button.dataset.tooltip = kind === 'frame' ? '현재 프레임을 PNG로 복사' : label;
       if (kind === 'frame') {
         button.disabled = true;
-        if (!globalThis.ImageDecoder) button.title = '이 브라우저에서는 현재 프레임을 복사할 수 없습니다.';
+        if (!globalThis.ImageDecoder) button.dataset.tooltip = '이 브라우저에서는 현재 프레임을 복사할 수 없습니다.';
       }
-      button.setAttribute('aria-label', image.alt ? `${button.title}, ${image.alt}` : button.title);
+      button.setAttribute('aria-label', image.alt ? `${button.dataset.tooltip}, ${image.alt}` : button.dataset.tooltip);
       const icon = document.createElement('span');
       if (kind === 'frame' || kind === 'gif') {
         icon.className = 'report-image-action-type';
@@ -54,8 +54,8 @@ export function addReportImageActions(body, {zoom = true} = {}) {
       const enlarge = document.createElement('button');
       enlarge.className = 'report-image-enlarge';
       enlarge.type = 'button';
-      enlarge.title = '이미지 크게 보기';
-      enlarge.setAttribute('aria-label', enlarge.title);
+      enlarge.dataset.tooltip = '이미지 크게 보기';
+      enlarge.setAttribute('aria-label', enlarge.dataset.tooltip);
       enlarge.setAttribute('aria-haspopup', 'dialog');
       const icon = document.createElement('span');
       icon.className = 'report-image-enlarge-icon';

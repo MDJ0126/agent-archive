@@ -1,4 +1,4 @@
-import {createImageFormatBadge} from './report-image-actions.mjs?v=image-toolbar';
+import {createImageFormatBadge} from './report-image-actions.mjs?v=image-tooltip';
 
 const framesPerPage = 24;
 const motionIcons = {
@@ -81,7 +81,7 @@ async function loadPlayer(frame, player, signal, options) {
     if (!signal.aborted) {
       dispose();
       signal.removeEventListener('abort', dispose);
-      copy.title = '이 GIF의 프레임을 불러오지 못했습니다.';
+      copy.dataset.tooltip = '이 GIF의 프레임을 불러오지 못했습니다.';
     }
   }
 }
