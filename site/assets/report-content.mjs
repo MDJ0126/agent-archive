@@ -18,8 +18,7 @@ function styleAttachments(body) {
         const link = item.querySelector(':scope > a[href], :scope > p > a[href]');
         if (!link || link.querySelector('img')) continue;
         link.classList.add('report-attachment');
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
+        link.download = '';
         const icon = document.createElement('span');
         icon.className = 'report-attachment-icon';
         icon.setAttribute('aria-hidden', 'true');
@@ -28,11 +27,10 @@ function styleAttachments(body) {
         const label = document.createElement('span');
         label.className = 'report-attachment-label';
         label.append(...link.childNodes);
-        const arrow = document.createElement('span');
-        arrow.className = 'report-attachment-arrow';
-        arrow.setAttribute('aria-hidden', 'true');
-        arrow.textContent = '↗';
-        link.append(icon, label, arrow);
+        const download = document.createElement('span');
+        download.className = 'report-attachment-arrow report-image-download-icon';
+        download.setAttribute('aria-hidden', 'true');
+        link.append(icon, label, download);
         if (item.textContent.trim() === link.textContent.trim() && !item.querySelector('ul, ol')) {
           item.classList.add('report-attachment-item');
         }

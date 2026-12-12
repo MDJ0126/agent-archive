@@ -164,6 +164,7 @@ html[data-theme="dark"] .post-body a[href^="https://github.com/MDJ0126/agent-arc
   background: color-mix(in srgb, var(--green) 10%, var(--paper));
 }
 .post-body a.report-attachment:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.post-body a.report-attachment[aria-busy="true"] { cursor: progress; opacity: .7; }
 
 .report-attachment-icon {
   flex: 0 0 24px;

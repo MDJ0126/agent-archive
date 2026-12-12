@@ -1,4 +1,4 @@
-import {createImageFormatBadge} from './report-image-actions.mjs?v=mobile-gif';
+import {createImageFormatBadge} from './report-image-actions.mjs?v=attachment-download';
 import {finishReportImageLoading} from './report-image-loading.mjs';
 
 const framesPerPage = 24;

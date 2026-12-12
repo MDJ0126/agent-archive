@@ -1,8 +1,11 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {projectIcon} from './report-source.mjs';
-import {loadReportContent} from './report-content.mjs?v=media-space';
+import {loadReportContent} from './report-content.mjs?v=attachment-download';
 import {exactTime} from './relative-time.mjs?v=absolute-date';
 import {observeReportImageLoading} from './report-image-loading.mjs';
+import {bindReportAttachmentDownloads} from './report-download.mjs';
+
+bindReportAttachmentDownloads();
 
 const title = document.querySelector('#report-title');
 const params = new URL(location.href).searchParams;

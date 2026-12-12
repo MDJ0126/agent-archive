@@ -1,3 +1,5 @@
+import {downloadReportAsset, showReportActionStatus} from './report-download.mjs';
+
 const isGif = url => /\.gif$/i.test(new URL(url).pathname);
 
 export function createImageFormatBadge(url) {
@@ -106,8 +108,6 @@ async function pngImage(blob) {
   }
 }
 
-const notices = new WeakMap();
-
 export async function runReportImageAction(button, status, signal) {
   const frame = button.closest('.report-image-frame');
   const url = new URL(frame.dataset.imageUrl);
@@ -137,13 +137,7 @@ export async function runReportImageAction(button, status, signal) {
       message = action === 'gif' ? (gifType ? 'GIF와 붙여넣기용 이미지를 복사했습니다.' : '붙여넣기용 이미지를 복사했습니다.')
         : action === 'frame' ? '현재 프레임을 PNG로 복사했습니다.' : '이미지를 복사했습니다.';
     } else {
-      const blob = await fetchImage(url, signal);
-      signal.throwIfAborted();
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = decodeURIComponent(url.pathname.split('/').at(-1)) || 'image';
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      await downloadReportAsset(url, signal);
       message = '이미지 다운로드를 시작했습니다.';
     }
   } catch {
@@ -152,8 +146,5 @@ export async function runReportImageAction(button, status, signal) {
     button.disabled = false;
   }
   if (signal.aborted) return;
-  clearTimeout(notices.get(status));
-  status.hidden = false;
-  status.textContent = message;
-  notices.set(status, setTimeout(() => { status.hidden = true; }, 2500));
+  showReportActionStatus(status, message);
 }
