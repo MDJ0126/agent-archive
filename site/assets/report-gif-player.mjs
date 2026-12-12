@@ -1,4 +1,4 @@
-import {createImageFormatBadge} from './report-image-actions.mjs?v=hit-areas';
+import {createImageFormatBadge} from './report-image-actions.mjs?v=image-toolbar';
 
 const framesPerPage = 24;
 const motionIcons = {

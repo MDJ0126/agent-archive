@@ -23,6 +23,8 @@ export function addReportImageActions(body, {zoom = true} = {}) {
     if (image.dataset.spriteSheet) frame.dataset.spriteSheet = image.dataset.spriteSheet;
     const actions = document.createElement('span');
     actions.className = 'report-image-actions';
+    actions.setAttribute('role', 'group');
+    actions.setAttribute('aria-label', '이미지 작업');
     const gif = isGif(image.src);
     const controls = gif
       ? [['frame', '현재 프레임 복사'], ['gif', 'GIF 복사'], ['download', '다운로드']]
@@ -38,21 +40,28 @@ export function addReportImageActions(body, {zoom = true} = {}) {
       }
       button.setAttribute('aria-label', image.alt ? `${button.title}, ${image.alt}` : button.title);
       const icon = document.createElement('span');
-      icon.className = kind === 'download' ? 'report-image-download-icon' : 'report-dialog-copy-icon';
+      if (kind === 'frame' || kind === 'gif') {
+        icon.className = 'report-image-action-type';
+        icon.textContent = kind === 'frame' ? 'PNG' : 'GIF';
+      } else {
+        icon.className = kind === 'download' ? 'report-image-download-icon' : 'report-dialog-copy-icon';
+      }
       icon.setAttribute('aria-hidden', 'true');
-      button.append(icon, label);
+      button.append(icon);
       actions.append(button);
     }
     if (zoom) {
       const enlarge = document.createElement('button');
       enlarge.className = 'report-image-enlarge';
       enlarge.type = 'button';
+      enlarge.title = '이미지 크게 보기';
+      enlarge.setAttribute('aria-label', enlarge.title);
       enlarge.setAttribute('aria-haspopup', 'dialog');
       const icon = document.createElement('span');
       icon.className = 'report-image-enlarge-icon';
       icon.setAttribute('aria-hidden', 'true');
       icon.textContent = '↗';
-      enlarge.append(icon, '이미지 크게 보기');
+      enlarge.append(icon);
       actions.append(enlarge);
     }
     media.replaceWith(frame);

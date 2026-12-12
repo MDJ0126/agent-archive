@@ -168,14 +168,23 @@ html:has(.report-dialog[open]) {
   z-index: 1;
   inset-block-start: 7px;
   inset-inline-end: 7px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  max-width: calc(100% - 14px);
-  gap: 8px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 30px;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  box-shadow: 0 2px 8px #0004;
   opacity: 0;
   pointer-events: none;
   transition: opacity 130ms ease;
+}
+
+.report-image-actions:has(> :nth-child(4)) {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, 30px);
 }
 
 .report-image-frame:is(:hover, :focus-within) .report-image-actions {
@@ -190,15 +199,14 @@ html:has(.report-dialog[open]) {
 }
 
 .report-image-actions button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 30px;
-  padding-inline: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
   border: 1px solid color-mix(in srgb, var(--action-ink) 38%, var(--line));
-  border-radius: 7px;
+  border-radius: 5px;
   background: var(--action-bg);
-  box-shadow: 0 2px 8px #0004;
   color: var(--action-ink);
   font: inherit;
   font-size: .75rem;
@@ -223,6 +231,7 @@ html:has(.report-dialog[open]) {
   --action-ink: var(--ink);
 }
 .report-image-enlarge-icon { font-size: 1rem; line-height: 1; }
+.report-image-action-type { font-size: .625rem; line-height: 1; }
 
 .report-gif-canvas { max-width: 100%; height: auto; }
 
