@@ -87,7 +87,7 @@ async function loadPlayer(frame, player, signal, options) {
 }
 
 function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSheet, startWithSheet}) {
-  const {frameCount, repetitionCount} = decoder.tracks.selectedTrack;
+  const {frameCount} = decoder.tracks.selectedTrack;
   const original = image.dataset.spriteSheet;
   const canvas = document.createElement('canvas');
   canvas.className = 'report-gif-canvas';
@@ -105,10 +105,13 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
   controls.setAttribute('role', 'group');
   controls.setAttribute('aria-label', 'GIF 재생');
   const previous = button('이전 프레임', '');
+  previous.className = 'report-gif-previous';
   previous.append(motionIcon('previous'));
   const toggle = button('재생', '');
+  toggle.className = 'report-gif-toggle';
   toggle.append(motionIcon('play'));
   const next = button('다음 프레임', '');
+  next.className = 'report-gif-next';
   next.append(motionIcon('next'));
   const range = document.createElement('input');
   range.type = 'range';
@@ -119,20 +122,22 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
   const count = document.createElement('span');
   count.className = 'report-gif-count';
   const sheetToggle = button(original ? '스프라이트 시트 원본 보기' : '전체 프레임 보기');
+  sheetToggle.className = 'report-gif-sheet-toggle';
   controls.append(previous, toggle, next, range, count, sheetToggle);
-  frame.after(controls);
+  frame.append(controls);
 
+  const sheetBack = button('재생 화면으로');
+  sheetBack.className = 'report-gif-sheet-back';
+  sheetBack.hidden = true;
   const sheet = document.createElement('span');
   sheet.className = 'report-gif-sheet';
   sheet.hidden = true;
-  controls.after(sheet);
+  frame.after(sheetBack, sheet);
   let displayed = 0;
   let target = 0;
-  let repetitions = 0;
-  let playing = frameCount > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing = frameCount > 1;
   let timer;
   let revision = 0;
-  let ended = false;
 
   function sync() {
     const label = playing ? '일시정지' : '재생';
@@ -141,12 +146,14 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
       toggle.setAttribute('aria-label', label);
       toggle.replaceChildren(motionIcon(playing ? 'pause' : 'play'));
     }
+    controls.toggleAttribute('data-playing', playing);
+    const hideSteps = playing || frameCount < 2;
+    if (hideSteps && [previous, next, range].includes(document.activeElement)) toggle.focus();
+    previous.hidden = next.hidden = range.hidden = hideSteps;
     range.value = String(target + 1);
     count.textContent = `${displayed + 1} / ${frameCount}`;
-    range.disabled = previous.disabled = next.disabled = frameCount < 2 || !sheet.hidden;
-    toggle.disabled = frameCount < 2 || !sheet.hidden;
-    sheetToggle.setAttribute('aria-pressed', String(!sheet.hidden));
-    sheetToggle.textContent = sheet.hidden ? sheetToggle.title : '재생 화면으로';
+    count.hidden = frameCount < 2;
+    toggle.hidden = frameCount < 2;
   }
 
   function pause() {
@@ -162,14 +169,6 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
     if (!playing || !player.visible || signal.aborted) return;
     timer = setTimeout(() => {
       if (!player.visible) return;
-      if (displayed + 1 === frameCount) {
-        if (repetitions >= repetitionCount) {
-          ended = true;
-          pause();
-          return;
-        }
-        repetitions += 1;
-      }
       void draw((displayed + 1) % frameCount);
     }, duration);
   }
@@ -198,7 +197,6 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
   function seek(index) {
     const nextIndex = (index + frameCount) % frameCount;
     pause();
-    ended = false;
     void draw(nextIndex);
   }
 
@@ -208,10 +206,7 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
       return;
     }
     playing = true;
-    repetitions = 0;
-    const index = ended ? 0 : displayed;
-    ended = false;
-    void draw(index);
+    void draw(displayed);
   }
 
   async function showFrames(page) {
@@ -249,7 +244,6 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
           cell.onclick = () => {
             closeSheet();
             seek(index);
-            sheetToggle.focus({preventScroll: true});
           };
           grid.append(cell);
         } finally {
@@ -265,8 +259,10 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
     revision += 1;
     sheet.replaceChildren();
     sheet.hidden = true;
+    sheetBack.hidden = true;
     frame.hidden = false;
     sync();
+    sheetToggle.focus({preventScroll: true});
   }
 
   sheetToggle.onclick = () => {
@@ -274,13 +270,11 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
       openSheet(frame, sheetToggle);
       return;
     }
-    if (!sheet.hidden) {
-      closeSheet();
-      return;
-    }
     pause();
     sheet.hidden = false;
+    sheetBack.hidden = false;
     frame.hidden = true;
+    sheetBack.focus({preventScroll: true});
     if (original) {
       const link = document.createElement('a');
       link.className = 'report-image-frame report-gif-sheet-source';
@@ -300,10 +294,16 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
     sync();
   };
 
+  sheetBack.onclick = closeSheet;
   previous.onclick = () => seek(target - 1);
   next.onclick = () => seek(target + 1);
   range.oninput = () => seek(Number(range.value) - 1);
   toggle.onclick = togglePlayback;
+  controls.addEventListener('keydown', event => {
+    if (playing || event.target === range || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    seek(target + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
   frame.addEventListener('report-gif-pause', pause, {signal});
   player.update = () => queue(0);
   signal.addEventListener('abort', () => clearTimeout(timer), {once: true});

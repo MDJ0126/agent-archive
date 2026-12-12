@@ -1,4 +1,4 @@
-import {playReportGifs} from './report-gif-player.mjs?v=format';
+import {playReportGifs} from './report-gif-player.mjs?v=overlay';
 import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=format';
 
 export function openReportImageViewer(parent, media, trigger, {startWithSheet = false} = {}) {

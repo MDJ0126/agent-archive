@@ -219,17 +219,84 @@ html:has(.report-dialog[open]) {
 .report-gif-canvas { max-width: 100%; height: auto; }
 
 .report-gif-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  max-width: 100%;
-  margin-block: 7px 0;
+  position: absolute;
+  inset: 0;
   line-height: 1.35;
+  pointer-events: none;
 }
 
-:is(.report-gif-controls, .report-gif-sheet) button {
+.report-gif-controls :is(button, input) { pointer-events: auto; }
+.report-gif-controls :is(.report-gif-toggle, .report-gif-previous, .report-gif-next):not([hidden]) {
+  position: absolute;
+  inset-block-start: 50%;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.report-gif-controls .report-gif-toggle:not([hidden]) {
+  inset-inline-start: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #141a23d9;
+  transform: translate(-50%, -50%);
+}
+.report-gif-controls .report-gif-toggle:is(:hover, :focus-visible) { background: #141a23; }
+.report-gif-previous { inset-inline-start: 4px; }
+.report-gif-next { inset-inline-end: 4px; }
+.report-gif-controls :is(.report-gif-previous, .report-gif-next) { filter: drop-shadow(0 1px 2px #000); }
+.report-gif-controls :is(.report-gif-previous, .report-gif-next):hover { color: #8de9ea; }
+.report-gif-controls button svg { display: block; width: 19px; height: 19px; fill: currentColor; }
+.report-gif-controls input {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 6px;
+  width: clamp(52px, 20%, 146px);
+  margin: 0;
+  accent-color: var(--green);
+  transform: translateX(-50%);
+}
+
+.report-gif-count {
+  position: absolute;
+  inset-inline-end: 48px;
+  inset-block-end: 7px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  background: #11161bdc;
+  color: #f3f5f8;
+  font: 650 .65rem/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-gif-controls .report-gif-sheet-toggle {
+  position: absolute;
+  inset-inline-start: 7px;
+  inset-block-end: 7px;
+  padding: 3px 5px;
+  border: 1px solid #ffffff42;
+  border-radius: 5px;
+  background: #111720dc;
+  color: #fff;
+  font: 650 .65rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .report-image-frame:not(:hover):not(:focus-within) .report-gif-controls[data-playing] .report-gif-toggle {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+:is(.report-gif-sheet-back, .report-gif-sheet button) {
   min-width: 30px;
   min-height: 30px;
   padding: 3px 8px;
@@ -243,16 +310,12 @@ html:has(.report-dialog[open]) {
   cursor: pointer;
 }
 
-:is(.report-gif-controls, .report-gif-sheet) button:enabled:is(:hover, :focus-visible) {
+:is(.report-gif-sheet-back, .report-gif-sheet button):enabled:is(:hover, :focus-visible) {
   border-color: var(--green);
   color: var(--green);
 }
 
-:is(.report-gif-controls, .report-gif-sheet) button:disabled { opacity: .5; cursor: default; }
-.report-gif-controls button:has(> svg) { display: grid; place-items: center; padding-inline: 5px; }
-.report-gif-controls button svg { display: block; width: 16px; height: 16px; fill: currentColor; }
-.report-gif-controls input { width: clamp(64px, 20vw, 146px); margin-inline: 3px; accent-color: var(--green); }
-.report-gif-count { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.report-gif-sheet button:disabled { opacity: .5; cursor: default; }
 .report-image-frame[hidden], .report-gif-sheet[hidden] { display: none; }
 .report-gif-sheet:not([hidden]) { display: block; margin-top: 8px; }
 .report-gif-pages { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .75rem; }
