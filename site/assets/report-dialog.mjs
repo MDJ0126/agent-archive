@@ -1,9 +1,9 @@
 import {loadReportContent} from './report-content.mjs?v=gif-player';
 import {exactTime} from './relative-time.mjs';
 import {journalMarkdownURL, projectIcon, reportMarkdownURL} from './report-source.mjs?v=journal';
-import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=gif-player';
-import {playReportGifs} from './report-gif-player.mjs';
-import {openReportImageViewer} from './report-image-viewer.mjs';
+import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=format';
+import {playReportGifs} from './report-gif-player.mjs?v=format';
+import {openReportImageViewer} from './report-image-viewer.mjs?v=format';
 
 const archive = new URL('../', import.meta.url);
 

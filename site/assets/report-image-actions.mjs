@@ -1,5 +1,15 @@
 const isGif = url => /\.gif$/i.test(new URL(url).pathname);
 
+export function createImageFormatBadge(url) {
+  const extension = /\.(apng|avif|bmp|gif|heic|heif|ico|jpe?g|jxl|png|svg|tiff?|webp)$/i.exec(new URL(url).pathname)?.[1].toUpperCase();
+  if (!extension) return;
+  const format = {JPG: 'JPEG', TIF: 'TIFF'}[extension] || extension;
+  const badge = document.createElement('span');
+  badge.className = 'report-image-format';
+  badge.textContent = format;
+  return badge;
+}
+
 export function addReportImageActions(body, {zoom = true} = {}) {
   for (const image of body.querySelectorAll('img[src]')) {
     const link = image.closest('a');
@@ -47,6 +57,8 @@ export function addReportImageActions(body, {zoom = true} = {}) {
     } else {
       frame.append(media, actions);
     }
+    const format = createImageFormatBadge(image.src);
+    if (format) frame.append(format);
   }
 }
 

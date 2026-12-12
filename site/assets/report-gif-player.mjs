@@ -1,4 +1,29 @@
+import {createImageFormatBadge} from './report-image-actions.mjs?v=format';
+
 const framesPerPage = 24;
+const motionIcons = {
+  play: 'M8 5l11 7-11 7z',
+  pause: 'M8 5h3v14H8z M14 5h3v14h-3z',
+  previous: 'M15 5l-7 7 7 7',
+  next: 'M9 5l7 7-7 7',
+};
+
+function motionIcon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  path.setAttribute('d', motionIcons[name]);
+  if (name === 'previous' || name === 'next') {
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+  }
+  svg.append(path);
+  return svg;
+}
 
 function button(label, icon = label) {
   const element = document.createElement('button');
@@ -79,9 +104,12 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
   controls.className = 'report-gif-controls';
   controls.setAttribute('role', 'group');
   controls.setAttribute('aria-label', 'GIF 재생');
-  const previous = button('이전 프레임', '‹');
-  const toggle = button('재생', '▶');
-  const next = button('다음 프레임', '›');
+  const previous = button('이전 프레임', '');
+  previous.append(motionIcon('previous'));
+  const toggle = button('재생', '');
+  toggle.append(motionIcon('play'));
+  const next = button('다음 프레임', '');
+  next.append(motionIcon('next'));
   const range = document.createElement('input');
   range.type = 'range';
   range.min = '1';
@@ -108,9 +136,11 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
 
   function sync() {
     const label = playing ? '일시정지' : '재생';
-    toggle.title = label;
-    toggle.setAttribute('aria-label', label);
-    toggle.textContent = playing ? 'Ⅱ' : '▶';
+    if (toggle.title !== label) {
+      toggle.title = label;
+      toggle.setAttribute('aria-label', label);
+      toggle.replaceChildren(motionIcon(playing ? 'pause' : 'play'));
+    }
     range.value = String(target + 1);
     count.textContent = `${displayed + 1} / ${frameCount}`;
     range.disabled = previous.disabled = next.disabled = frameCount < 2 || !sheet.hidden;
@@ -253,6 +283,7 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
     frame.hidden = true;
     if (original) {
       const link = document.createElement('a');
+      link.className = 'report-image-frame report-gif-sheet-source';
       link.href = original;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
@@ -260,6 +291,8 @@ function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSh
       source.src = original;
       source.alt = '스프라이트 시트 원본';
       link.append(source);
+      const format = createImageFormatBadge(original);
+      if (format) link.append(format);
       sheet.replaceChildren(link);
     } else {
       void showFrames(Math.floor(displayed / framesPerPage));
