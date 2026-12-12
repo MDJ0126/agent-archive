@@ -169,8 +169,9 @@ html:has(.report-dialog[open]) {
   inset-block-start: 7px;
   inset-inline-end: 7px;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 30px;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  inline-size: 124px;
   gap: 3px;
   padding: 3px;
   border: 1px solid var(--line);
@@ -180,11 +181,6 @@ html:has(.report-dialog[open]) {
   opacity: 0;
   pointer-events: none;
   transition: opacity 130ms ease;
-}
-
-.report-image-actions:has(> :nth-child(4)) {
-  grid-auto-flow: row;
-  grid-template-columns: repeat(2, 30px);
 }
 
 .report-image-frame:is(:hover, :focus-within) .report-image-actions {
@@ -199,43 +195,24 @@ html:has(.report-dialog[open]) {
 }
 
 .report-image-actions button {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 28px;
-  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 2px 6px;
   border: 1px solid color-mix(in srgb, var(--action-ink) 38%, var(--line));
   border-radius: 5px;
   background: var(--action-bg);
   color: var(--action-ink);
   font: inherit;
-  font-size: .75rem;
+  font-size: .6875rem;
   font-weight: 650;
   line-height: 1.25;
   white-space: nowrap;
   cursor: pointer;
 }
 
-.report-image-actions button[data-tooltip]:hover::after,
-.report-image-actions:not(:has(button:hover)) button[data-tooltip]:focus-visible::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  inset-block-start: calc(100% + 5px);
-  inset-inline-end: 0;
-  z-index: 1;
-  width: max-content;
-  max-width: min(190px, calc(100vw - 32px));
-  padding: 5px 8px;
-  border: 1px solid #ffffff30;
-  border-radius: 6px;
-  background: #141a23;
-  box-shadow: 0 3px 10px #0005;
-  color: #f6f8fa;
-  font: 600 .72rem/1.35 system-ui, sans-serif;
-  text-align: left;
-  white-space: normal;
-  pointer-events: none;
-}
+.report-image-actions button > span { flex: 0 0 15px; text-align: center; }
 
 .report-image-actions :is([data-image-action="copy"], [data-image-action="frame"]) {
   --action-bg: var(--info-bg);
@@ -252,7 +229,6 @@ html:has(.report-dialog[open]) {
   --action-ink: var(--ink);
 }
 .report-image-enlarge-icon { font-size: 1rem; line-height: 1; }
-.report-image-action-type { font-size: .625rem; line-height: 1; }
 
 .report-gif-canvas { max-width: 100%; height: auto; }
 
