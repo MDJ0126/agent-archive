@@ -1,7 +1,7 @@
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js?v=today-outline';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs?v=image-actions';
+import {bindReportDialog} from './report-dialog.mjs?v=scroll-fades';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs?v=visibility-refresh';
 import {fetchJournalRecords} from './journal-records.mjs?v=visibility-refresh';
 

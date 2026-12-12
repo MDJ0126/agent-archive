@@ -1,7 +1,9 @@
-import {loadReportContent} from './report-content.mjs?v=file-icons';
+import {loadReportContent} from './report-content.mjs?v=gif-player';
 import {exactTime} from './relative-time.mjs';
 import {journalMarkdownURL, projectIcon, reportMarkdownURL} from './report-source.mjs?v=journal';
-import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs';
+import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=gif-player';
+import {playReportGifs} from './report-gif-player.mjs';
+import {openReportImageViewer} from './report-image-viewer.mjs';
 
 const archive = new URL('../', import.meta.url);
 
@@ -145,6 +147,7 @@ export function bindReportDialog(board, dialog, registry) {
   });
   function scrollFromOutsideBody(event) {
     if (!dialog.contains(event.target) || scrollArea.contains(event.target) ||
+        event.target.closest('.report-image-viewer') ||
         event.ctrlKey || !event.deltaY) return;
     const unit = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? scrollArea.clientHeight
       : event.deltaMode === WheelEvent.DOM_DELTA_LINE ? parseFloat(getComputedStyle(scrollArea).lineHeight) || 16
@@ -193,6 +196,9 @@ export function bindReportDialog(board, dialog, registry) {
 
   function showBody(entry) {
     content.append(entry.report.body.cloneNode(true));
+    playReportGifs(content, scrollArea, request.signal, {
+      openSheet: (frame, trigger) => openReportImageViewer(dialog, frame, trigger, {startWithSheet: true}),
+    });
     statusText.textContent = '';
     scrollArea.scrollTop = entry.scroll;
     if (!entry.related?.length) return;
@@ -256,6 +262,12 @@ export function bindReportDialog(board, dialog, registry) {
   back.addEventListener('click', () => move(position - 1));
   forward.addEventListener('click', () => move(position + 1));
   content.addEventListener('click', event => {
+    const zoom = event.target.closest('.report-image-zoom');
+    if (zoom && normalClick(event)) {
+      event.preventDefault();
+      openReportImageViewer(dialog, zoom.closest('.report-image-frame'), zoom);
+      return;
+    }
     const imageAction = event.target.closest('button[data-image-action]');
     if (imageAction) {
       void runReportImageAction(imageAction, imageStatus, request.signal);

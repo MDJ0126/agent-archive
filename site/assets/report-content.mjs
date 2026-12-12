@@ -73,6 +73,17 @@ export async function loadReportContent(path, signal = AbortSignal.timeout(10000
       element.removeAttribute(attribute);
     }
   }
+  for (const image of template.content.querySelectorAll('img[src][title^="sprite-sheet:"]')) {
+    if (!/\.gif$/i.test(new URL(image.src).pathname)) continue;
+    try {
+      const sheet = new URL(image.title.slice('sprite-sheet:'.length).trim(), source);
+      if (!['http:', 'https:'].includes(sheet.protocol) || !attachmentTypes.image.test(sheet.pathname)) continue;
+      image.dataset.spriteSheet = sheet.href;
+      image.removeAttribute('title');
+    } catch {
+      // Keep the GIF usable when its optional sheet URL is malformed.
+    }
+  }
   styleAttachments(template.content);
   return {
     title: /^title:\s*(.+)$/m.exec(sections[1])?.[1].trim(),

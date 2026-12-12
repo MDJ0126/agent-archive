@@ -1,4 +1,6 @@
-export function addReportImageActions(body) {
+const isGif = url => /\.gif$/i.test(new URL(url).pathname);
+
+export function addReportImageActions(body, {zoom = true} = {}) {
   for (const image of body.querySelectorAll('img[src]')) {
     const link = image.closest('a');
     const media = link || image;
@@ -6,23 +8,45 @@ export function addReportImageActions(body) {
 
     const frame = document.createElement('span');
     frame.className = 'report-image-frame';
+    frame.dataset.imageUrl = image.src;
+    frame.dataset.imageAlt = image.alt;
+    if (image.dataset.spriteSheet) frame.dataset.spriteSheet = image.dataset.spriteSheet;
     const actions = document.createElement('span');
     actions.className = 'report-image-actions';
-    for (const [kind, label] of [['copy', '복사'], ['download', '다운로드']]) {
+    const gif = isGif(image.src);
+    const controls = gif
+      ? [['frame', '현재 프레임 복사'], ['gif', 'GIF 복사'], ['download', '다운로드']]
+      : [['copy', '복사'], ['download', '다운로드']];
+    for (const [kind, label] of controls) {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.imageAction = kind;
-      button.title = kind === 'copy' && /\.gif$/i.test(new URL(image.src).pathname)
-        ? 'GIF 첫 프레임 복사' : `이미지 ${label}`;
+      button.title = kind === 'frame' ? '현재 프레임을 PNG로 복사' : label;
+      if (kind === 'frame') {
+        button.disabled = true;
+        if (!globalThis.ImageDecoder) button.title = '이 브라우저에서는 현재 프레임을 복사할 수 없습니다.';
+      }
       button.setAttribute('aria-label', image.alt ? `${button.title}, ${image.alt}` : button.title);
       const icon = document.createElement('span');
-      icon.className = kind === 'copy' ? 'report-dialog-copy-icon' : 'report-image-download-icon';
+      icon.className = kind === 'download' ? 'report-image-download-icon' : 'report-dialog-copy-icon';
       icon.setAttribute('aria-hidden', 'true');
       button.append(icon, label);
       actions.append(button);
     }
     media.replaceWith(frame);
-    frame.append(media, actions);
+    if (zoom) {
+      const trigger = link || document.createElement('button');
+      if (!link) {
+        trigger.type = 'button';
+        trigger.append(image);
+      }
+      trigger.classList.add('report-image-zoom');
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-label', image.alt ? `${image.alt} 확대 보기` : '이미지 확대 보기');
+      frame.append(trigger, actions);
+    } else {
+      frame.append(media, actions);
+    }
   }
 }
 
@@ -52,19 +76,27 @@ async function pngImage(url, signal) {
 const notices = new WeakMap();
 
 export async function runReportImageAction(button, status, signal) {
-  const image = button.closest('.report-image-frame').querySelector('img[src]');
-  const url = new URL(image.currentSrc || image.src);
-  const copy = button.dataset.imageAction === 'copy';
-  const animated = /\.gif$/i.test(url.pathname);
+  const frame = button.closest('.report-image-frame');
+  const url = new URL(frame.dataset.imageUrl);
+  const action = button.dataset.imageAction;
+  const copy = action !== 'download';
   button.disabled = true;
   let message;
   try {
     if (copy) {
       if (!navigator.clipboard?.write || !globalThis.ClipboardItem) throw new Error('Clipboard unavailable');
-      const png = pngImage(url, signal);
-      // Hand the pending image to the clipboard during the user's click.
-      await Promise.all([navigator.clipboard.write([new ClipboardItem({'image/png': png})]), png]);
-      message = animated ? 'GIF 첫 프레임을 복사했습니다.' : '이미지를 복사했습니다.';
+      const type = action === 'gif'
+        ? ClipboardItem.supports?.('image/gif') ? 'image/gif' : 'web image/gif'
+        : 'image/png';
+      if (ClipboardItem.supports && !ClipboardItem.supports(type)) throw new Error('Clipboard format unavailable');
+      const data = action === 'gif' ? fetchImage(url, signal).then(blob => new Blob([blob], {type: 'image/gif'}))
+        : action === 'frame' ? new Promise((resolve, reject) => frame.querySelector('canvas').toBlob(
+          png => png ? resolve(png) : reject(new Error('PNG conversion failed')), 'image/png',
+        )) : pngImage(url, signal);
+      // Submit the pending data while the click still grants clipboard access.
+      await Promise.all([navigator.clipboard.write([new ClipboardItem({[type]: data})]), data]);
+      message = action === 'gif' ? '원본 GIF를 복사했습니다.'
+        : action === 'frame' ? '현재 프레임을 PNG로 복사했습니다.' : '이미지를 복사했습니다.';
     } else {
       const blob = await fetchImage(url, signal);
       signal.throwIfAborted();

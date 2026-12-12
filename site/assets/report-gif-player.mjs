@@ -1,0 +1,280 @@
+const framesPerPage = 24;
+
+function button(label, icon = label) {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.title = label;
+  element.setAttribute('aria-label', label);
+  element.textContent = icon;
+  return element;
+}
+
+export function playReportGifs(body, scrollArea, signal, options = {}) {
+  if (!globalThis.ImageDecoder) return;
+  const players = new WeakMap();
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      const player = players.get(target);
+      player.visible = isIntersecting;
+      if (!isIntersecting) continue;
+      if (player.update) player.update();
+      else if (!player.started) {
+        player.started = true;
+        void loadPlayer(target, player, signal, options);
+      }
+    }
+  }, {root: scrollArea});
+  signal.addEventListener('abort', () => observer.disconnect(), {once: true});
+  for (const copy of body.querySelectorAll('[data-image-action="frame"]')) {
+    const frame = copy.closest('.report-image-frame');
+    players.set(frame, {visible: false});
+    observer.observe(frame);
+  }
+}
+
+async function loadPlayer(frame, player, signal, options) {
+  const image = frame.querySelector('img');
+  const copy = frame.querySelector('[data-image-action="frame"]');
+  let decoder;
+  const dispose = () => decoder?.close();
+  try {
+    const response = await fetch(image.src, {signal});
+    if (!response.ok || !response.body) throw new Error('GIF unavailable');
+    signal.throwIfAborted();
+    decoder = new ImageDecoder({type: 'image/gif', data: response.body});
+    signal.addEventListener('abort', dispose, {once: true});
+    await decoder.completed;
+    signal.throwIfAborted();
+    const first = await decoder.decode({frameIndex: 0});
+    try {
+      signal.throwIfAborted();
+      mountPlayer(frame, image, copy, player, decoder, first.image, signal, options);
+    } finally {
+      first.image.close();
+    }
+  } catch {
+    if (!signal.aborted) {
+      dispose();
+      signal.removeEventListener('abort', dispose);
+      copy.title = '이 GIF의 프레임을 불러오지 못했습니다.';
+    }
+  }
+}
+
+function mountPlayer(frame, image, copy, player, decoder, first, signal, {openSheet, startWithSheet}) {
+  const {frameCount, repetitionCount} = decoder.tracks.selectedTrack;
+  const original = image.dataset.spriteSheet;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'report-gif-canvas';
+  canvas.width = first.displayWidth;
+  canvas.height = first.displayHeight;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', image.alt || 'GIF');
+  const context = canvas.getContext('2d');
+  context.drawImage(first, 0, 0);
+  image.replaceWith(canvas);
+  copy.disabled = false;
+
+  const controls = document.createElement('span');
+  controls.className = 'report-gif-controls';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', 'GIF 재생');
+  const previous = button('이전 프레임', '‹');
+  const toggle = button('재생', '▶');
+  const next = button('다음 프레임', '›');
+  const range = document.createElement('input');
+  range.type = 'range';
+  range.min = '1';
+  range.max = String(frameCount);
+  range.value = '1';
+  range.setAttribute('aria-label', '이동할 프레임');
+  const count = document.createElement('span');
+  count.className = 'report-gif-count';
+  const sheetToggle = button(original ? '스프라이트 시트 원본 보기' : '전체 프레임 보기');
+  controls.append(previous, toggle, next, range, count, sheetToggle);
+  frame.after(controls);
+
+  const sheet = document.createElement('span');
+  sheet.className = 'report-gif-sheet';
+  sheet.hidden = true;
+  controls.after(sheet);
+  let displayed = 0;
+  let target = 0;
+  let repetitions = 0;
+  let playing = frameCount > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer;
+  let revision = 0;
+  let ended = false;
+
+  function sync() {
+    const label = playing ? '일시정지' : '재생';
+    toggle.title = label;
+    toggle.setAttribute('aria-label', label);
+    toggle.textContent = playing ? 'Ⅱ' : '▶';
+    range.value = String(target + 1);
+    count.textContent = `${displayed + 1} / ${frameCount}`;
+    range.disabled = previous.disabled = next.disabled = frameCount < 2 || !sheet.hidden;
+    toggle.disabled = frameCount < 2 || !sheet.hidden;
+    sheetToggle.setAttribute('aria-pressed', String(!sheet.hidden));
+    sheetToggle.textContent = sheet.hidden ? sheetToggle.title : '재생 화면으로';
+  }
+
+  function pause() {
+    playing = false;
+    clearTimeout(timer);
+    revision += 1;
+    target = displayed;
+    sync();
+  }
+
+  function queue(duration) {
+    clearTimeout(timer);
+    if (!playing || !player.visible || signal.aborted) return;
+    timer = setTimeout(() => {
+      if (!player.visible) return;
+      if (displayed + 1 === frameCount) {
+        if (repetitions >= repetitionCount) {
+          ended = true;
+          pause();
+          return;
+        }
+        repetitions += 1;
+      }
+      void draw((displayed + 1) % frameCount);
+    }, duration);
+  }
+
+  async function draw(index) {
+    const token = ++revision;
+    target = index;
+    sync();
+    try {
+      const {image: picture} = await decoder.decode({frameIndex: index});
+      try {
+        if (signal.aborted || token !== revision) return;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(picture, 0, 0);
+        displayed = index;
+        sync();
+        queue(picture.duration / 1000 || 100);
+      } finally {
+        picture.close();
+      }
+    } catch {
+      if (!signal.aborted && token === revision) pause();
+    }
+  }
+
+  function seek(index) {
+    const nextIndex = (index + frameCount) % frameCount;
+    pause();
+    ended = false;
+    void draw(nextIndex);
+  }
+
+  function togglePlayback() {
+    if (playing) {
+      pause();
+      return;
+    }
+    playing = true;
+    repetitions = 0;
+    const index = ended ? 0 : displayed;
+    ended = false;
+    void draw(index);
+  }
+
+  async function showFrames(page) {
+    const token = ++revision;
+    const grid = document.createElement('span');
+    grid.className = 'report-gif-grid';
+    const pages = Math.ceil(frameCount / framesPerPage);
+    if (pages > 1) {
+      const navigation = document.createElement('span');
+      navigation.className = 'report-gif-pages';
+      const back = button('이전 프레임 페이지', '‹');
+      const forward = button('다음 프레임 페이지', '›');
+      back.disabled = page === 0;
+      forward.disabled = page === pages - 1;
+      back.onclick = () => void showFrames(page - 1);
+      forward.onclick = () => void showFrames(page + 1);
+      navigation.append(back, `${page + 1} / ${pages}`, forward);
+      sheet.replaceChildren(navigation, grid);
+    } else {
+      sheet.replaceChildren(grid);
+    }
+    const end = Math.min(frameCount, (page + 1) * framesPerPage);
+    try {
+      for (let index = page * framesPerPage; index < end; index += 1) {
+        const {image: picture} = await decoder.decode({frameIndex: index});
+        try {
+          if (signal.aborted || token !== revision) return;
+          const cell = button(`${index + 1}번 프레임 보기`, String(index + 1));
+          const thumbnail = document.createElement('canvas');
+          thumbnail.width = Math.min(canvas.width, 220);
+          thumbnail.height = Math.max(1, Math.round(canvas.height * thumbnail.width / canvas.width));
+          thumbnail.getContext('2d').drawImage(picture, 0, 0, thumbnail.width, thumbnail.height);
+          thumbnail.setAttribute('aria-hidden', 'true');
+          cell.prepend(thumbnail);
+          cell.onclick = () => {
+            closeSheet();
+            seek(index);
+            sheetToggle.focus({preventScroll: true});
+          };
+          grid.append(cell);
+        } finally {
+          picture.close();
+        }
+      }
+    } catch {
+      if (!signal.aborted && token === revision) grid.textContent = '프레임을 불러오지 못했습니다.';
+    }
+  }
+
+  function closeSheet() {
+    revision += 1;
+    sheet.replaceChildren();
+    sheet.hidden = true;
+    frame.hidden = false;
+    sync();
+  }
+
+  sheetToggle.onclick = () => {
+    if (openSheet) {
+      openSheet(frame, sheetToggle);
+      return;
+    }
+    if (!sheet.hidden) {
+      closeSheet();
+      return;
+    }
+    pause();
+    sheet.hidden = false;
+    frame.hidden = true;
+    if (original) {
+      const link = document.createElement('a');
+      link.href = original;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const source = document.createElement('img');
+      source.src = original;
+      source.alt = '스프라이트 시트 원본';
+      link.append(source);
+      sheet.replaceChildren(link);
+    } else {
+      void showFrames(Math.floor(displayed / framesPerPage));
+    }
+    sync();
+  };
+
+  previous.onclick = () => seek(target - 1);
+  next.onclick = () => seek(target + 1);
+  range.oninput = () => seek(Number(range.value) - 1);
+  toggle.onclick = togglePlayback;
+  frame.addEventListener('report-gif-pause', pause, {signal});
+  player.update = () => queue(0);
+  signal.addEventListener('abort', () => clearTimeout(timer), {once: true});
+  sync();
+  if (startWithSheet) sheetToggle.click();
+  else queue(first.duration / 1000 || 100);
+}
