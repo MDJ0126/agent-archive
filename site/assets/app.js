@@ -188,9 +188,16 @@ try {
   }
 
   function renderRows(reports) {
+    const focusedHref = board.contains(document.activeElement) ? document.activeElement.href : undefined;
     const rows = document.createDocumentFragment();
-    for (const report of reports) rows.append(reportRow(report));
+    let focusTarget;
+    for (const report of reports) {
+      const row = reportRow(report);
+      if (row.href === focusedHref) focusTarget = row;
+      rows.append(row);
+    }
     board.replaceChildren(rows);
+    focusTarget?.focus({preventScroll: true});
   }
 
   async function openSharedPost(url) {
@@ -297,7 +304,7 @@ try {
   let refreshProgress;
   let refreshRequest;
   const refreshInterval = 10000;
-  let refreshDueAt = performance.now() + refreshInterval;
+  let refreshDueAt = enteredAt.getTime() + refreshInterval;
   const refreshStatus = document.createElement('aside');
   refreshStatus.className = 'archive-refresh';
   refreshStatus.setAttribute('aria-label', '자동 갱신 상태');
@@ -316,9 +323,16 @@ try {
   }
   markRefreshed(enteredAt);
   const differs = (next, previous) => next !== null && JSON.stringify(next) !== JSON.stringify(previous);
+  let away = document.hidden || !document.hasFocus();
   function scheduleRefresh() {
+    clearTimeout(refreshTimer);
+    if (away || refreshRequest) return;
     if (mobile.matches || document.hidden) return;
-    const remaining = Math.max(0, refreshDueAt - performance.now());
+    const remaining = Math.max(0, refreshDueAt - Date.now());
+    if (!remaining) {
+      void refresh();
+      return;
+    }
     const elapsed = refreshInterval - remaining;
     refreshProgress?.cancel();
     refreshProgress = progressIcon.animate(
@@ -328,12 +342,13 @@ try {
     refreshTimer = setTimeout(refresh, remaining);
   }
   async function refresh() {
-    if (mobile.matches || document.hidden || refreshRequest) return;
-    refreshProgress.finish();
+    if (away || mobile.matches || document.hidden || refreshRequest) return;
+    refreshProgress?.finish();
     const request = refreshRequest = new AbortController();
-    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(5000)]);
-    const started = performance.now();
+    const timeout = setTimeout(() => request.abort(), 5000);
+    const started = Date.now();
     try {
+      const signal = request.signal;
       const previousFull = allReports;
       const [nextRecent, nextJournals, nextActivity, nextFull, previousPosts] = await Promise.all([
         fetchReportRecords([], 'tracker-summary.json', signal).catch(() => null),
@@ -343,9 +358,12 @@ try {
           .then(posts => decorate(mergeReportRecords([], posts))).catch(() => null) : null,
         previousFull?.catch(() => null),
       ]);
-      if (request.signal.aborted || mobile.matches || document.hidden) return;
+      if (refreshRequest !== request || mobile.matches || document.hidden) return;
+      if ([nextRecent, nextJournals, nextActivity, nextFull].some(result => result !== null)) {
+        markRefreshed(new Date());
+      }
       // Keep the dialog's return focus target and the expanded list intact.
-      if (dialog.open || more.disabled || board.contains(document.activeElement)) return;
+      if (dialog.open || more.disabled) return;
       const fullChanged = differs(nextFull, previousPosts);
       const recentChanged = differs(nextRecent, recent);
       const journalsChanged = differs(nextJournals, journals);
@@ -399,22 +417,32 @@ try {
         top: replacement ? window.scrollY + replacement.getBoundingClientRect().top - rowTop : scrollY,
         behavior: 'instant',
       });
-      markRefreshed(new Date());
     } finally {
+      clearTimeout(timeout);
       if (refreshRequest === request) {
         refreshRequest = undefined;
         refreshDueAt = started + refreshInterval;
+        if (refreshDueAt <= Date.now()) refreshDueAt = Date.now() + refreshInterval;
         scheduleRefresh();
       }
     }
   }
-  document.addEventListener('visibilitychange', () => {
+  function updatePresence() {
+    const inactive = document.hidden || !document.hasFocus();
+    if (inactive === away) return;
+    away = inactive;
+    if (!away) {
+      scheduleRefresh();
+      return;
+    }
     clearTimeout(refreshTimer);
     refreshRequest?.abort();
     refreshRequest = undefined;
-    if (document.hidden) refreshProgress?.pause();
-    scheduleRefresh();
-  });
+    refreshProgress?.pause();
+  }
+  document.addEventListener('visibilitychange', updatePresence);
+  window.addEventListener('blur', updatePresence);
+  window.addEventListener('focus', updatePresence);
   function updateRefreshMode() {
     if (mobile.matches) {
       clearTimeout(refreshTimer);
@@ -425,7 +453,7 @@ try {
       return;
     }
     document.body.append(refreshStatus);
-    refreshDueAt = performance.now() + refreshInterval;
+
     scheduleRefresh();
   }
   mobile.addEventListener('change', updateRefreshMode);
