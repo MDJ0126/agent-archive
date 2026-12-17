@@ -4,10 +4,63 @@ import {journalMarkdownURL,reportMarkdownURL} from './report-source.mjs?v=journa
 const parser = new Marked({gfm: true, renderer: {html: () => ''}});
 
 const attachmentTypes = {
+  video: /\.(mp4|webm|mov|m4v|ogv)$/i,
   image: /\.(avif|bmp|gif|heic|ico|jpe?g|png|svg|tiff?|webp)$/i,
   program: /\.(apk|app|appimage|bat|cmd|com|deb|dmg|exe|jar|msi|msix|pkg|ps1|rpm|sh)$/i,
   document: /\.(csv|docx?|epub|hwp[x]?|md|od[fpst]|pdf|pptx?|rtf|txt|xlsx?)$/i,
 };
+
+function arrangeSections(body) {
+  const boundary = 'h1,h2,h3,h4,h5,h6,hr';
+  for (const heading of [...body.children].filter(el => el.matches('h1,h2,h3,h4,h5,h6'))) {
+    if (/^(첨부(?:\s*(?:파일|자료))?|attachments?)$/iu.test(heading.textContent.trim())) continue;
+    const blocks = [];
+    let end = heading.nextElementSibling;
+    while (end && !end.matches(boundary) && !/^#[^\s#]/u.test(end.textContent.trim())) {
+      blocks.push(end);
+      end = end.nextElementSibling;
+    }
+
+    const related = [];
+    const content = [];
+    for (const block of blocks) {
+      const links = [...block.querySelectorAll(':scope > a[href]')].filter(a => !a.querySelector('img'));
+      if (block.matches('p') && links.some(a => a.textContent.trim() === '관련 보고서') &&
+          [...block.childNodes].every(n => links.includes(n) || n.matches?.('br,img') ||
+            (n.nodeType === Node.TEXT_NODE && /^[\s·]*$/u.test(n.textContent)))) {
+        if (!block.querySelector('img')) {
+          related.push(block);
+          continue;
+        }
+        const group = document.createElement('p');
+        group.append(...links);
+        related.push(group);
+        block.replaceChildren(...block.querySelectorAll('img'));
+      }
+      content.push(block);
+    }
+
+    // Older sections put each description before its media. Keep consecutive
+    // galleries together and leave already media-first sections in source order.
+    const media = block => block.matches('p') && (
+      (!block.textContent.trim() && block.querySelector('img')) ||
+      (block.childNodes.length === 1 && block.firstElementChild?.matches('a[href]') &&
+        attachmentTypes.video.test(new URL(block.firstElementChild.href).pathname)));
+    if (content.length && !media(content[0])) {
+      let start = 0;
+      for (let i = 0; i < content.length; i++) {
+        if (!media(content[i])) continue;
+        const first = i;
+        while (i + 1 < content.length && media(content[i + 1])) i++;
+        if (first > start) {
+          for (const item of content.slice(first, i + 1)) body.insertBefore(item, content[start]);
+        }
+        start = i + 1;
+      }
+    }
+    for (const link of related) body.insertBefore(link, end);
+  }
+}
 
 function styleAttachments(body) {
   for (const heading of body.children) {
@@ -82,6 +135,7 @@ export async function loadReportContent(path, signal = AbortSignal.timeout(10000
       // Keep the GIF usable when its optional sheet URL is malformed.
     }
   }
+  arrangeSections(template.content);
   const images = [...template.content.querySelectorAll('img[src]')];
   images.forEach((image, index) => {
     image.decoding = 'async';

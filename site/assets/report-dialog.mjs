@@ -1,5 +1,5 @@
 import {journalReportCommits} from './journal-report-commits.mjs';
-import {loadReportContent} from './report-content.mjs?v=attachment-download';
+import {loadReportContent} from './report-content.mjs?v=media-first';
 import {exactTime} from './relative-time.mjs';
 import {journalMarkdownURL, projectIcon, reportMarkdownURL} from './report-source.mjs?v=journal';
 import {bindImageMenus, addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=touch-menu';
