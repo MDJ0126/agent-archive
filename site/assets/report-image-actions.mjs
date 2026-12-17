@@ -12,6 +12,15 @@ export function createImageFormatBadge(url) {
   return badge;
 }
 
+export function bindImageMenus(container) {
+  container.addEventListener('click', event => {
+    const toggle = event.target.closest('.report-image-menu');
+    const open = container.querySelector('.report-image-menu[aria-expanded="true"]');
+    open?.setAttribute('aria-expanded', 'false');
+    if (toggle && toggle !== open) toggle.setAttribute('aria-expanded', 'true');
+  });
+}
+
 export function addReportImageActions(body, {zoom = true} = {}) {
   for (const image of body.querySelectorAll('img[src]')) {
     const link = image.closest('a');
@@ -77,6 +86,13 @@ export function addReportImageActions(body, {zoom = true} = {}) {
     } else {
       frame.append(media, actions);
     }
+    const menu = document.createElement('button');
+    menu.type = 'button';
+    menu.className = 'report-image-menu';
+    menu.textContent = '•••';
+    menu.setAttribute('aria-label', '이미지 작업');
+    menu.setAttribute('aria-expanded', 'false');
+    actions.before(menu);
     const format = createImageFormatBadge(image.src);
     if (format) frame.append(format);
   }

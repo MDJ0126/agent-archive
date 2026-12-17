@@ -1,9 +1,10 @@
+import {journalReportCommits} from './journal-report-commits.mjs';
 import {loadReportContent} from './report-content.mjs?v=attachment-download';
 import {exactTime} from './relative-time.mjs';
 import {journalMarkdownURL, projectIcon, reportMarkdownURL} from './report-source.mjs?v=journal';
-import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=attachment-download';
+import {bindImageMenus, addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=touch-menu';
 import {playReportGifs} from './report-gif-player.mjs?v=attachment-download';
-import {openReportImageViewer} from './report-image-viewer.mjs?v=attachment-download';
+import {openReportImageViewer} from './report-image-viewer.mjs?v=touch-menu';
 import {observeReportImageLoading} from './report-image-loading.mjs';
 
 const archive = new URL('../', import.meta.url);
@@ -50,13 +51,27 @@ function normalClick(event) {
 function groupRelatedReports(body) {
   const related = [];
   for (const paragraph of body.querySelectorAll('p')) {
+    for (const link of paragraph.querySelectorAll('a[href]')) {
+      const commit = /^https:\/\/github\.com\/MDJ0126\/agent-archive-reports\/commit\/([a-f0-9]{10,40})$/i.exec(link.href);
+      if (commit && journalReportCommits[commit[1]] && link.textContent.trim() === '관련 보고서') {
+        link.href = 'https://github.com/MDJ0126/agent-archive-reports/blob/main/' + journalReportCommits[commit[1]];
+      }
+    }
     const children = [...paragraph.children];
     const links = children.filter(element => element.matches('a[href]') &&
-      element.textContent.trim() === '관련 보고서' && targetOf(element)?.key === 'report');
-    if (!links.length ||
-        [...paragraph.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim()) ||
+      targetOf(element)?.key === 'report');
+    if (!links.some(link => link.textContent.trim() === '관련 보고서') ||
+        [...paragraph.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim() && node.textContent.trim() !== '·') ||
         children.some(element => !links.includes(element) && !element.matches('img, br'))) continue;
 
+    const previous = paragraph.previousElementSibling;
+    if (previous?.matches('.report-related') && !paragraph.querySelector('img')) {
+      previous.append(...links);
+      [...previous.querySelectorAll('a')].forEach((link, i) => { link.textContent = '보고서 ' + (i + 1); });
+      related.push(...links);
+      paragraph.remove();
+      continue;
+    }
     const group = document.createElement('div');
     group.className = 'report-related';
     group.setAttribute('role', 'group');
@@ -82,6 +97,7 @@ export function bindReportDialog(board, dialog, registry) {
   const project = dialog.querySelector('.report-project-label');
   const date = dialog.querySelector('.report-published');
   const content = dialog.querySelector('.post-body');
+  bindImageMenus(content);
   const scrollArea = dialog.querySelector('.report-dialog-scroll');
   const viewport = scrollArea.closest('.report-dialog-viewport');
   const status = dialog.querySelector('.report-dialog-status');

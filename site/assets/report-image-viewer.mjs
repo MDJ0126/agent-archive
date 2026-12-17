@@ -1,5 +1,5 @@
 import {playReportGifs} from './report-gif-player.mjs?v=attachment-download';
-import {addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=attachment-download';
+import {bindImageMenus, addReportImageActions, runReportImageAction} from './report-image-actions.mjs?v=touch-menu';
 
 export function openReportImageViewer(parent, media, trigger, {startWithSheet = false} = {}) {
   const {imageUrl, imageAlt, spriteSheet} = media.dataset;
@@ -17,6 +17,7 @@ export function openReportImageViewer(parent, media, trigger, {startWithSheet = 
   image.alt = imageAlt;
   if (spriteSheet) image.dataset.spriteSheet = spriteSheet;
   scroll.append(image);
+  bindImageMenus(scroll);
   addReportImageActions(scroll, {zoom: false});
 
   const status = document.createElement('span');
