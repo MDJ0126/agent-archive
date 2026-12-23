@@ -10,5 +10,9 @@
   "sampleprojectforunity": {
     "name": "SampleProjectForUnity",
     "logo": null
+  },
+  "lumern": {
+    "name": "루멜른",
+    "logo": "projects/lumern/assets/lumern-icon.png"
   }
 }
