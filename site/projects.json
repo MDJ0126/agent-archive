@@ -14,5 +14,9 @@
   "lumern": {
     "name": "루멜른",
     "logo": "projects/lumern/assets/lumern-icon.png"
+  },
+  "runekra-engine": {
+    "name": "루네크라 엔진",
+    "logo": "projects/runekra-engine/assets/runekra-logo.png"
   }
 }
