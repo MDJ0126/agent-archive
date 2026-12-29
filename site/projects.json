@@ -18,5 +18,9 @@
   "runekra-engine": {
     "name": "루네크라 엔진",
     "logo": "projects/runekra-engine/assets/runekra-logo.png"
+  },
+  "runekra-motion-studio": {
+    "name": "루네크라 모션 스튜디오",
+    "logo": null
   }
 }
