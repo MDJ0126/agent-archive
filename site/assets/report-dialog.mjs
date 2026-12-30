@@ -1,3 +1,4 @@
+import {boardProject} from './project-identity.mjs';
 import {journalReportCommits} from './journal-report-commits.mjs';
 import {loadReportContent} from './report-content.mjs?v=media-first';
 import {exactTime} from './relative-time.mjs';
@@ -205,7 +206,7 @@ export function bindReportDialog(board, dialog, registry) {
     const time = row?.querySelector('time');
     return {
       ...target, row, title: row?.querySelector('.report-list-title').textContent || label,
-      projectId: /^projects\/([^/]+)/.exec(target.path)?.[1],
+      projectId: row?.dataset.project || /^projects\/([^/]+)/.exec(target.path)?.[1],
       date: time?.dateTime, scroll: 0,
     };
   }
@@ -216,7 +217,7 @@ export function bindReportDialog(board, dialog, registry) {
       'https://github.com/MDJ0126/agent-archive-reports/blob/main/',
     );
     heading.textContent = entry.title;
-    const id = entry.projectId === 'dotaction' ? 'camp-guardian' : entry.projectId;
+    const id = boardProject(entry.projectId);
     const name = entry.row?.dataset.projectName || registry[id]?.name || id;
     project.hidden = !name;
     if (name) project.replaceChildren(projectIcon(registry[id], name), name);

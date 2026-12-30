@@ -1,3 +1,4 @@
+import {boardProject} from './project-identity.mjs';
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {projectIcon} from './report-source.mjs';
 import {loadReportContent} from './report-content.mjs?v=media-first';
@@ -30,8 +31,8 @@ try {
   }
   observeReportImageLoading(report.body);
   document.querySelector('#report-body').replaceChildren(report.body);
-  const project = journal ? report.project : source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1];
-  const registry = !project ? {} : await fetch(new URL('./project-registry.json', import.meta.url), {signal:AbortSignal.timeout(5000)})
+  const project = boardProject(journal ? report.project : source.pathname.match(/\/projects\/([^/]+)\/posts\//u)?.[1]);
+  const registry = !project ? {} : await fetch(new URL('./project-registry.json?v=project-icons', import.meta.url), {signal:AbortSignal.timeout(5000)})
     .then(response => response.ok ? response.json() : {}).catch(() => ({}));
   const info = registry[project];
   const label = document.createElement('div');

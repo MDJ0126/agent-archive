@@ -1,7 +1,8 @@
+import {boardProject, boardActivity} from './project-identity.mjs';
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js?v=today-outline';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs?v=media-first';
+import {bindReportDialog} from './report-dialog.mjs?v=project-icons';
 import {bindReportAttachmentDownloads} from './report-download.mjs';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs?v=visibility-refresh';
 import {fetchJournalRecords} from './journal-records.mjs?v=visibility-refresh';
@@ -22,7 +23,7 @@ const enteredAt = new Date();
 const isJournal = () => location.pathname.startsWith(journalURL.pathname);
 const dialog = document.querySelector('#report-dialog');
 try {
-  const labelsURL = new URL('./project-registry.json', import.meta.url);
+  const labelsURL = new URL('./project-registry.json?v=project-icons', import.meta.url);
   const [registry, initialRecent, initialJournals] = await Promise.all([
     fetch(labelsURL).then(response => response.ok ? response.json() : {}),
     fetchReportRecords([], 'tracker-summary.json').catch(() => null),
@@ -30,11 +31,14 @@ try {
   ]);
   const openReport = bindReportDialog(board, dialog, registry);
   let recent = initialRecent, journals = initialJournals;
-  const decorate = posts => posts.map(post => ({
-    ...post,
-    href: new URL(post.href, archiveURL).href,
-    projectName: registry[post.project]?.name || post.project || '일지',
-  }));
+  const decorate = posts => posts.map(post => {
+    const project = boardProject(post.project);
+    return {
+      ...post, project,
+      href: new URL(post.href, archiveURL).href,
+      projectName: registry[project]?.name || project || '일지',
+    };
+  });
   const projects = new Map(Object.keys(registry).map(project => [project, []]));
   let recentReports, journalEntries, activityPosts;
   function updatePosts() {
@@ -86,7 +90,7 @@ try {
   let activityIndex;
   function updateActivityCounts() {
     if (!activityIndex) return;
-    const data = structuredClone(activityIndex);
+    const data = {all: {...activityIndex.all}, projects: boardActivity(activityIndex.projects)};
     for (const {date,project} of journalEntries) {
       data.all[date] = (data.all[date] || 0) + 1;
       if (Object.hasOwn(registry, project)) {
@@ -178,6 +182,7 @@ try {
       link.setAttribute('aria-haspopup', 'dialog');
       link.href = report.href;
       link.toggleAttribute('data-last-opened', link.href === board.dataset.lastOpenedHref);
+      link.dataset.project = report.project;
       link.dataset.projectName = report.projectName;
       label.className = 'report-list-title';
       label.textContent = report.title;
@@ -344,7 +349,12 @@ try {
     search.value = '';
     day = '';
     const url = new URL(location.href);
-    const project = url.searchParams.get('project');
+    const requested = url.searchParams.get('project');
+    const project = boardProject(requested);
+    if (project !== requested) {
+      url.searchParams.set('project', project);
+      history.replaceState(history.state, '', url);
+    }
     document.title = (isJournal() ? '일지' : '프로젝트 보고서') + ' · 에이전트 아카이브';
     if (extraProjects.contains(buttons.get(project) || null)) showExtra(true);
     show(project);

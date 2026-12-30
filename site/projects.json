@@ -1,26 +1,30 @@
 {
   "codex-config": {
     "name": "에이전트 아카이브",
-    "logo": "assets/brand/tracefolio-mark.png"
+    "logo": "assets/brand/archive.png"
   },
-  "camp-guardian": {
-    "name": "캠프 가디언",
-    "logo": "projects/camp-guardian/assets/camp-guardian-symbol.png"
+  "iron-dirge": {
+    "name": "아이언 더지",
+    "logo": "assets/brand/iron-dirge.png"
   },
   "sampleprojectforunity": {
     "name": "SampleProjectForUnity",
-    "logo": null
+    "logo": "assets/brand/sample-cube.svg"
   },
   "lumern": {
     "name": "루멜른",
-    "logo": "projects/lumern/assets/lumern-icon.png"
+    "logo": "assets/brand/lumern.png"
   },
   "runekra-engine": {
     "name": "루네크라 엔진",
-    "logo": "projects/runekra-engine/assets/runekra-logo.png"
+    "logo": "assets/brand/runekra-engine.png"
   },
   "runekra-motion-studio": {
     "name": "루네크라 모션 스튜디오",
-    "logo": null
+    "logo": "assets/brand/motion-studio.png"
+  },
+  "reddit": {
+    "name": "Reddit",
+    "logo": "assets/brand/discussion.svg"
   }
 }
