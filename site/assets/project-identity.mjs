@@ -1,5 +1,6 @@
 // These IDs share a board. Source paths still identify the original files.
 export function boardProject(id) {
+  if (id === 'runekra-motion-studio') return 'runekra-pixel-studio';
   return id === 'camp-guardian' || id === 'dotaction' ? 'iron-dirge' : id;
 }
 

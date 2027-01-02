@@ -1,4 +1,4 @@
-import {boardProject} from './project-identity.mjs';
+import {boardProject} from './project-identity.mjs?v=pixel-studio';
 import {journalReportCommits} from './journal-report-commits.mjs';
 import {loadReportContent} from './report-content.mjs?v=media-first';
 import {exactTime} from './relative-time.mjs';

@@ -1,8 +1,8 @@
-import {boardProject, boardActivity} from './project-identity.mjs';
+import {boardProject, boardActivity} from './project-identity.mjs?v=pixel-studio';
 import {finishPageLoading} from './page-loading.mjs?v=external-ready';
 import {createActivityGrass} from './activity-grass.js?v=today-outline';
 import {exactTime} from './relative-time.mjs';
-import {bindReportDialog} from './report-dialog.mjs?v=project-icons';
+import {bindReportDialog} from './report-dialog.mjs?v=pixel-studio';
 import {bindReportAttachmentDownloads} from './report-download.mjs';
 import {fetchReportRecords,mergeReportRecords,projectIcon,reportSourceURL} from './report-source.mjs?v=visibility-refresh';
 import {fetchJournalRecords} from './journal-records.mjs?v=visibility-refresh';
@@ -23,7 +23,7 @@ const enteredAt = new Date();
 const isJournal = () => location.pathname.startsWith(journalURL.pathname);
 const dialog = document.querySelector('#report-dialog');
 try {
-  const labelsURL = new URL('./project-registry.json?v=project-icons', import.meta.url);
+  const labelsURL = new URL('./project-registry.json?v=pixel-studio', import.meta.url);
   const [registry, initialRecent, initialJournals] = await Promise.all([
     fetch(labelsURL).then(response => response.ok ? response.json() : {}),
     fetchReportRecords([], 'tracker-summary.json').catch(() => null),

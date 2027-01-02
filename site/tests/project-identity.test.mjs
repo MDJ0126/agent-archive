@@ -15,6 +15,22 @@ test('historical filters use one board without rewriting source locations', () =
   assert.equal(boardProject('lumern'), 'lumern');
 });
 
+test('Pixel Studio unifies both categories while preserving original report URLs', async () => {
+  const oldId = 'runekra-motion-studio';
+  const id = 'runekra-pixel-studio';
+  const registry = JSON.parse(await readFile(new URL('../projects.json', import.meta.url)));
+  assert.equal(registry[id].name, '루네크라 픽셀 스튜디오');
+  assert.ok(!Object.hasOwn(registry, oldId));
+  for (const source of [oldId, id]) {
+    assert.equal(boardProject(source), id);
+    const url = reportMarkdownURL(`projects/${source}/reports/example.html`);
+    assert.ok(url.pathname.endsWith(`/projects/${source}/posts/example.md`));
+  }
+  const totals = boardActivity({[oldId]: {'2027-01-02': 2}, [id]: {'2027-01-02': 1}});
+  assert.deepEqual(Object.keys(totals), [id]);
+  assert.equal(totals[id]['2027-01-02'], 3);
+});
+
 test('overlapping dates add together once, including after auto refresh', () => {
   const input = {
     'iron-dirge': {'2026-12-30': 2},
